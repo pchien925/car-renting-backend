@@ -1,0 +1,1510 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="base" id="1697783111984-1">
+        <createTable tableName="db_base_account">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="username" type="VARCHAR(255)"/>
+            <column name="email" type="VARCHAR(255)"/>
+            <column name="password" type="VARCHAR(255)"/>
+            <column name="is_super_admin" type="BIT(1)"/>
+            <column name="otp_code" type="VARCHAR(255)"/>
+            <column name="otp_expires_at" type="datetime"/>
+            <column name="reset_pwd_code" type="VARCHAR(255)"/>
+            <column name="reset_pwd_time" type="datetime"/>
+            <column name="role_id" type="BIGINT"/>
+            <column name="status" type="INT"><constraints nullable="false"/></column>
+            <column name="created_by" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="created_date" type="datetime"><constraints nullable="false"/></column>
+            <column name="modified_by" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="modified_date" type="datetime"><constraints nullable="false"/></column>
+        </createTable>
+        <addUniqueConstraint columnNames="username" constraintName="UC_account_username" tableName="db_base_account"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-2">
+        <createTable tableName="db_base_role">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints unique="true"/>
+            </column>
+            <column name="description" type="VARCHAR(1000)"/>
+            <column name="kind" type="INT"/>
+            <column name="is_system_role" type="BIT(1)"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-3">
+        <createTable tableName="db_base_permission">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints unique="true"/>
+            </column>
+            <column name="action" type="VARCHAR(255)"/>
+            <column name="show_menu" type="BIT(1)"/>
+            <column name="description" type="VARCHAR(255)"/>
+            <column name="name_group" type="VARCHAR(255)"/>
+            <column name="p_code" type="VARCHAR(255)"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-4">
+        <createTable tableName="db_base_role_permission">
+            <column name="role_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="permission_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-5">
+        <createTable tableName="db_base_user">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_userPK"/>
+            </column>
+            <column name="full_name" type="VARCHAR(255)"/>
+            <column name="phone" type="VARCHAR(255)"/>
+            <column name="avatar_url" type="VARCHAR(255)"/>
+            <column name="kind" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="birthday" type="datetime"/>
+            <column name="gender" type="INT"/>
+            <column name="bio" type="VARCHAR(1000)"/>
+            <column name="account_id" type="bigint">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="status" type="INT"><constraints nullable="false"/></column>
+            <column name="created_by" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="created_date" type="datetime"><constraints nullable="false"/></column>
+            <column name="modified_by" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="modified_date" type="datetime"><constraints nullable="false"/></column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="db_base_user" baseColumnNames="account_id"
+                                 referencedTableName="db_base_account" referencedColumnNames="id"
+                                 constraintName="FK_USER_ACCOUNT"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-6">
+        <createTable tableName="db_base_address">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_addressPK"/>
+            </column>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="province_id" type="BIGINT"/>
+            <column name="district_id" type="BIGINT"/>
+            <column name="ward_id" type="BIGINT"/>
+            <column name="user_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-7">
+        <createTable tableName="db_base_location">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_locationPK"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="kind" type="INT"/>
+            <column name="postal_code" type="VARCHAR(255)"/>
+            <column name="parent_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-8">
+        <addForeignKeyConstraint baseColumnNames="ward_id" baseTableName="db_base_address"
+                                 constraintName="FK8qmry5dwhndr3nd58d8tc4gas" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="db_base_location" validate="true"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-9">
+        <addForeignKeyConstraint baseColumnNames="province_id" baseTableName="db_base_address"
+                                 constraintName="FKim4vth9cpbdrqunanc0h5oh5c" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="db_base_location" validate="true"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-10">
+        <addForeignKeyConstraint baseColumnNames="district_id" baseTableName="db_base_address"
+                                 constraintName="FKo4m6xptceftxjfepiy01e1k0i" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="db_base_location" validate="true"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-11">
+        <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="db_base_user"
+                                 constraintName="FK30tks1lqufixlmk8b08gti667" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="db_base_account" validate="true"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-12">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="db_base_address"
+                                 constraintName="FK20mqlhry7ck664s85wk1eq1qn" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="db_base_user" validate="true"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-13">
+        <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="db_base_role_permission"
+                                 constraintName="FKkwktf6145nb9dqrgemft4isdi" deferrable="false"
+                                 initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT"
+                                 referencedColumnNames="id" referencedTableName="db_base_role" validate="true"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-14">
+        <addForeignKeyConstraint baseColumnNames="permission_id" baseTableName="db_base_role_permission"
+                                 constraintName="FK3fhlobbbeuhf2o9rji0hos6ul" deferrable="false"
+                                 initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT"
+                                 referencedColumnNames="id" referencedTableName="db_base_permission" validate="true"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-15">
+        <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="db_base_account"
+                                 constraintName="FKt24ved32tlgedttymq32ojjj4" deferrable="false"
+                                 initiallyDeferred="false" onDelete="RESTRICT" onUpdate="RESTRICT"
+                                 referencedColumnNames="id" referencedTableName="db_base_role" validate="true"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-16">
+        <addForeignKeyConstraint baseColumnNames="parent_id" baseTableName="db_base_location"
+                                 constraintName="FKfm7hrua7hasbf38ienyysm4ts" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="db_base_location" validate="true"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-17">
+        <createIndex indexName="FKi109re56lruai5trbtbtwswu6" tableName="db_base_role_permission">
+            <column name="permission_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-18">
+        <createIndex indexName="FKkwktf6145nb9dqrgemft4isdi" tableName="db_base_role_permission">
+            <column name="role_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-19">
+        <createIndex indexName="FKkwktf123adqw1ad14aat4iac4" tableName="db_base_account">
+            <column name="role_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-20">
+        <createTable tableName="oauth2_registered_client">
+            <column name="id" type="varchar(100)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="client_id" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="client_id_issued_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="client_secret" type="varchar(200)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="client_secret_expires_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="client_name" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="client_authentication_methods" type="varchar(1000)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="authorization_grant_types" type="varchar(1000)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="redirect_uris" type="varchar(1000)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="post_logout_redirect_uris" type="varchar(1000)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="scopes" type="varchar(1000)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="client_settings" type="varchar(2000)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token_settings" type="varchar(2000)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-21">
+        <createTable tableName="oauth2_authorization_consent">
+            <column name="registered_client_id" type="varchar(100)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="principal_name" type="varchar(200)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="authorities" type="varchar(1000)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-22">
+        <createTable tableName="oauth2_authorization">
+            <column name="id" type="varchar(100)">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="registered_client_id" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="principal_name" type="varchar(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="authorization_grant_type" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="authorized_scopes" type="varchar(1000)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="attributes" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="state" type="varchar(500)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="authorization_code_value" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="authorization_code_issued_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="authorization_code_expires_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="authorization_code_metadata" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="access_token_value" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="access_token_issued_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="access_token_expires_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="access_token_metadata" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="access_token_type" type="varchar(100)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="access_token_scopes" type="varchar(1000)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="oidc_id_token_value" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="oidc_id_token_issued_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="oidc_id_token_expires_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="oidc_id_token_metadata" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="refresh_token_value" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="refresh_token_issued_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="refresh_token_expires_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="refresh_token_metadata" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="user_code_value" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="user_code_issued_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="user_code_expires_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="user_code_metadata" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="device_code_value" type="blob">
+                <constraints nullable="true"/>
+            </column>
+            <column name="device_code_issued_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="device_code_expires_at" type="timestamp">
+                <constraints nullable="true"/>
+            </column>
+            <column name="device_code_metadata" type="blob">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-23">
+        <insert tableName="db_base_role">
+            <column name="id" valueNumeric="15"/>
+            <column name="name" value="ROLE ADMIN"/>
+            <column name="description" value="Role for administrator"/>
+            <column name="kind" valueNumeric="1"/>
+            <column name="is_system_role" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T07:33:00"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2023-04-10T06:47:43"/>
+        </insert>
+        <insert tableName="db_base_role">
+            <column name="id" valueNumeric="16"/>
+            <column name="name" value="ROLE STAFF"/>
+            <column name="description" value="Role for staff account"/>
+            <column name="kind" valueNumeric="2"/>
+            <column name="is_system_role" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T08:21:54"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2023-06-28T16:22:25"/>
+        </insert>
+        <insert tableName="db_base_role">
+            <column name="id" valueNumeric="17"/>
+            <column name="name" value="ROLE OWNER"/>
+            <column name="description" value="Role for owner"/>
+            <column name="kind" valueNumeric="3"/>
+            <column name="is_system_role" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T07:33:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T07:33:00"/>
+        </insert>
+        <insert tableName="db_base_role">
+            <column name="id" valueNumeric="18"/>
+            <column name="name" value="ROLE RENTER"/>
+            <column name="description" value="Role for renter"/>
+            <column name="kind" valueNumeric="4"/>
+            <column name="is_system_role" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T07:33:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T07:33:00"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-24">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024257"/>
+            <column name="name" value="Create account"/>
+            <column name="action" value="/v1/account/create"/>
+            <column name="description" value="Create account"/>
+            <column name="name_group" value="Account"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ACC_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024258"/>
+            <column name="name" value="Get account detail"/>
+            <column name="action" value="/v1/account/get"/>
+            <column name="description" value="Get account detail bold customer and admin"/>
+            <column name="name_group" value="Account"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ACC_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:19:16"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:19:16"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024259"/>
+            <column name="name" value="Get list account"/>
+            <column name="action" value="/v1/account/list"/>
+            <column name="description" value="Get list account both customer and admin"/>
+            <column name="name_group" value="Account"/>
+            <column name="show_menu" valueBoolean="true"/>
+            <column name="p_code" value="ACC_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:21:13"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:21:13"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024260"/>
+            <column name="name" value="Delete an account"/>
+            <column name="action" value="/v1/account/delete"/>
+            <column name="description" value="Delete account both customer and admin"/>
+            <column name="name_group" value="Account"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ACC_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:21:34"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:21:34"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024261"/>
+            <column name="name" value="Create admin account"/>
+            <column name="action" value="/v1/account/create_admin"/>
+            <column name="description" value="Create an admin account"/>
+            <column name="name_group" value="Account"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ACC_C_AD"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:24:17"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:24:17"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024263"/>
+            <column name="name" value="Update a admin account"/>
+            <column name="action" value="/v1/account/update_admin"/>
+            <column name="description" value="Update a admin account"/>
+            <column name="name_group" value="Account"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ACC_U_AD"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T05:09:14"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T05:09:14"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024264"/>
+            <column name="name" value="Create db config"/>
+            <column name="action" value="/v1/db-config/create"/>
+            <column name="description" value="Create db config"/>
+            <column name="name_group" value="DbConfig"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="DB_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2022-09-11T14:52:26"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2022-09-11T14:52:26"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024265"/>
+            <column name="name" value="Delete db config"/>
+            <column name="action" value="/v1/db-config/delete"/>
+            <column name="description" value="Delete db config"/>
+            <column name="name_group" value="DbConfig"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="DB_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2022-09-16T01:53:37"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2022-09-16T01:53:37"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024267"/>
+            <column name="name" value="Update db config"/>
+            <column name="action" value="/v1/db-config/update"/>
+            <column name="description" value="Update db config"/>
+            <column name="name_group" value="DbConfig"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="DB_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2022-09-16T01:53:49"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2022-09-16T01:53:49"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024268"/>
+            <column name="name" value="Get db config"/>
+            <column name="action" value="/v1/db-config/get"/>
+            <column name="description" value="Get db config"/>
+            <column name="name_group" value="DbConfig"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="DB_V_ST"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2022-09-11T14:52:26"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2022-09-11T14:52:26"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024269"/>
+            <column name="name" value="Get by name"/>
+            <column name="action" value="/v1/db-config/get_by_name"/>
+            <column name="description" value="Get by name"/>
+            <column name="name_group" value="DbConfig"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="DB_V_NAME"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2022-09-16T01:53:49"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2022-09-16T01:53:49"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024270"/>
+            <column name="name" value="upload file"/>
+            <column name="action" value="/v1/file/upload"/>
+            <column name="description" value="upload file"/>
+            <column name="name_group" value="file"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="FILE_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2022-09-21T04:34:33"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2022-09-21T04:34:33"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024271"/>
+            <column name="name" value="Create role permission"/>
+            <column name="action" value="/v1/role/create"/>
+            <column name="description" value="Create a role"/>
+            <column name="name_group" value="Permission"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ROL_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T04:57:08"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T04:57:08"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024272"/>
+            <column name="name" value="Get detail role permission"/>
+            <column name="action" value="/v1/role/get"/>
+            <column name="description" value="Get detail a role permission"/>
+            <column name="name_group" value="Permission"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ROL_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T04:57:34"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T04:57:34"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024273"/>
+            <column name="name" value="Get list role permission"/>
+            <column name="action" value="/v1/role/list"/>
+            <column name="description" value="Get list role permission"/>
+            <column name="name_group" value="Permission"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ROL_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T04:58:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T04:58:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024274"/>
+            <column name="name" value="Update a role permission"/>
+            <column name="action" value="/v1/role/update"/>
+            <column name="description" value="Update a role permission"/>
+            <column name="name_group" value="Permission"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ROL_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T04:58:21"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T04:58:21"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024275"/>
+            <column name="name" value="Delete a role permission"/>
+            <column name="action" value="/v1/role/delete"/>
+            <column name="description" value="Delete a role permission"/>
+            <column name="name_group" value="Permission"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ROL_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T04:58:45"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T04:58:45"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024276"/>
+            <column name="name" value="List permission"/>
+            <column name="action" value="/v1/permission/list"/>
+            <column name="description" value="List permission"/>
+            <column name="name_group" value="Permission"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PER_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-09-13T04:48:58"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-09-13T04:48:58"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024277"/>
+            <column name="name" value="Create permission"/>
+            <column name="action" value="/v1/permission/create"/>
+            <column name="description" value="Create permission"/>
+            <column name="name_group" value="Permission"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PER_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-09-13T04:49:13"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-09-13T04:49:13"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349760"/>
+            <column name="name" value="Get category"/>
+            <column name="action" value="/v1/category/get"/>
+            <column name="description" value="Get category"/>
+            <column name="name_group" value="Category"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CA_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2023-10-20T06:06:27"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:24:17"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349761"/>
+            <column name="name" value="Create category"/>
+            <column name="action" value="/v1/category/create"/>
+            <column name="description" value="Create new category"/>
+            <column name="name_group" value="Category"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CA_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2023-10-20T06:06:27"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:24:17"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349762"/>
+            <column name="name" value="Update category"/>
+            <column name="action" value="/v1/category/update"/>
+            <column name="description" value="Update existing category"/>
+            <column name="name_group" value="Category"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CA_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2023-10-20T06:06:27"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:24:17"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349763"/>
+            <column name="name" value="Delete category"/>
+            <column name="action" value="/v1/category/delete"/>
+            <column name="description" value="Delete category"/>
+            <column name="name_group" value="Category"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CA_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2023-10-20T06:06:27"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:24:17"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349764"/>
+            <column name="name" value="List category"/>
+            <column name="action" value="/v1/category/list"/>
+            <column name="description" value="Get list of categories"/>
+            <column name="name_group" value="Category"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CA_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2023-10-20T06:06:27"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:24:17"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702249607168"/>
+            <column name="name" value="Create setting"/>
+            <column name="action" value="/v1/setting/create"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Create setting"/>
+            <column name="name_group" value="Setting"/>
+            <column name="p_code" value="SET_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702252851200"/>
+            <column name="name" value="Get setting"/>
+            <column name="action" value="/v1/setting/get"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Get setting"/>
+            <column name="name_group" value="Setting"/>
+            <column name="p_code" value="SET_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702256193536"/>
+            <column name="name" value="Get list setting"/>
+            <column name="action" value="/v1/setting/list"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Get list setting"/>
+            <column name="name_group" value="Setting"/>
+            <column name="p_code" value="SET_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125696"/>
+            <column name="name" value="Update setting"/>
+            <column name="action" value="/v1/setting/update"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Update setting"/>
+            <column name="name_group" value="Setting"/>
+            <column name="p_code" value="SET_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125697"/>
+            <column name="name" value="Delete setting"/>
+            <column name="action" value="/v1/setting/delete"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Delete setting"/>
+            <column name="name_group" value="Setting"/>
+            <column name="p_code" value="SET_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125700"/>
+            <column name="name" value="Create location"/>
+            <column name="action" value="/v1/location/create"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Create location"/>
+            <column name="name_group" value="Location"/>
+            <column name="p_code" value="LOC_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125701"/>
+            <column name="name" value="Get location"/>
+            <column name="action" value="/v1/location/get"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Get location"/>
+            <column name="name_group" value="Location"/>
+            <column name="p_code" value="LOC_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125702"/>
+            <column name="name" value="Get list location"/>
+            <column name="action" value="/v1/location/list"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Get list location"/>
+            <column name="name_group" value="Location"/>
+            <column name="p_code" value="LOC_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125703"/>
+            <column name="name" value="Update location"/>
+            <column name="action" value="/v1/location/update"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Update location"/>
+            <column name="name_group" value="Location"/>
+            <column name="p_code" value="LOC_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125704"/>
+            <column name="name" value="Delete location"/>
+            <column name="action" value="/v1/location/delete"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Delete location"/>
+            <column name="name_group" value="Location"/>
+            <column name="p_code" value="LOC_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125710"/>
+            <column name="name" value="Create address"/>
+            <column name="action" value="/v1/address/create"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Create address"/>
+            <column name="name_group" value="Address"/>
+            <column name="p_code" value="ADD_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125711"/>
+            <column name="name" value="Get address"/>
+            <column name="action" value="/v1/address/get"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Get address"/>
+            <column name="name_group" value="Address"/>
+            <column name="p_code" value="ADD_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125712"/>
+            <column name="name" value="Get list address"/>
+            <column name="action" value="/v1/address/list"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Get list address"/>
+            <column name="name_group" value="Address"/>
+            <column name="p_code" value="ADD_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125713"/>
+            <column name="name" value="Update address"/>
+            <column name="action" value="/v1/address/update"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Update address"/>
+            <column name="name_group" value="Address"/>
+            <column name="p_code" value="ADD_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="7750702260125714"/>
+            <column name="name" value="Delete address"/>
+            <column name="action" value="/v1/address/delete"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Delete address"/>
+            <column name="name_group" value="Address"/>
+            <column name="p_code" value="ADD_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349800"/>
+            <column name="name" value="Get user detail"/>
+            <column name="action" value="/v1/user/get"/>
+            <column name="description" value="Get detail information of a user"/>
+            <column name="name_group" value="User"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="US_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349801"/>
+            <column name="name" value="Create user"/>
+            <column name="action" value="/v1/user/create"/>
+            <column name="description" value="Create a new user and account"/>
+            <column name="name_group" value="User"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="US_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349802"/>
+            <column name="name" value="Update user"/>
+            <column name="action" value="/v1/user/update"/>
+            <column name="description" value="Update user profile information"/>
+            <column name="name_group" value="User"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="US_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349803"/>
+            <column name="name" value="Delete user"/>
+            <column name="action" value="/v1/user/delete"/>
+            <column name="description" value="Delete user and related account"/>
+            <column name="name_group" value="User"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="US_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349804"/>
+            <column name="name" value="List user"/>
+            <column name="action" value="/v1/user/list"/>
+            <column name="description" value="Get list of users with pagination and filter"/>
+            <column name="name_group" value="User"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="US_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6837710895349805"/>
+            <column name="name" value="Lock/Unlock user"/>
+            <column name="action" value="/v1/user/change-status"/>
+            <column name="description" value="Lock or unlock user account"/>
+            <column name="name_group" value="User"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="US_ST"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+    </changeSet>
+    <changeSet author="Authentication" id="1697783111984-18">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024270"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024267"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024264"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024269"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024268"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024265"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024276"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024277"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024273"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024275"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024272"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024274"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024271"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024263"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024260"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024257"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024259"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024261"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6778614941024258"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349760"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349761"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349762"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349763"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349764"/>
+        </insert>
+
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349800"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349801"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349802"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349803"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349804"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="6837710895349805"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702249607168"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702252851200"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702256193536"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702260125696"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702260125697"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-25">
+        <insert tableName="db_base_account">
+            <column name="id" valueNumeric="2"/>
+            <column name="username" value="admin"/>
+            <column name="email" value="example@gmail.com"/>
+            <column name="password" value="{bcrypt}$2a$10$YMZFAA1FLQQzz29qLCtHG.8oBvq0g/6tpX0ODh269rckAU9lsgrrS"/>
+            <column name="is_super_admin" valueBoolean="true"/>
+            <column name="role_id" valueNumeric="15"/>
+            <column name="otp_code" value="123456"/>
+            <column name="otp_expires_at" valueDate="2024-09-28T05:09:36"/>
+            <column name="reset_pwd_code" value="0622"/>
+            <column name="reset_pwd_time" valueDate="2024-09-28T04:09:36"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+
+        <insert tableName="db_base_user">
+            <column name="id" valueNumeric="2"/>
+            <column name="account_id" valueNumeric="2"/>
+            <column name="full_name" value="Super Admin"/>
+            <column name="phone" value="0979859559"/>
+            <column name="kind" valueNumeric="1"/>
+            <column name="avatar_url" value=""/>
+            <column name="birthday" valueDate="1990-01-01T00:00:00"/>
+            <column name="gender" valueNumeric="1"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-26">
+        <insert tableName="oauth2_registered_client">
+            <column name="id" value="ef54cb88-d722-4222-8b7d-84fc9bbe21a1"/>
+            <column name="client_id" value="abc_client"/>
+            <column name="client_secret" value="{bcrypt}$2a$12$zlKHpSw7.8asgQFCexLLkudLYkd9wQGElMps2yVG5p4vm2f.CTYcy"/>
+            <column name="client_authentication_methods" value="client_secret_basic"/>
+            <column name="authorization_grant_types" value="refresh_token,password,phone,otp,email"/>
+            <column name="redirect_uris" value="http://127.0.0.1:8787/login/oauth2/code/abc-client-oidc,http://127.0.0.1:8787/authorized"/>
+            <column name="post_logout_redirect_uris" value="http://127.0.0.1:8787/logged-out"/>
+            <column name="scopes" value="read,openid,profile,write"/>
+            <column name="client_settings" value='{"@class":"java.util.Collections$UnmodifiableMap","settings.client.require-proof-key":false,"settings.client.require-authorization-consent":true}'/>
+            <column name="token_settings" value='{"@class":"java.util.Collections$UnmodifiableMap","settings.token.reuse-refresh-tokens":true,"settings.token.x509-certificate-bound-access-tokens":false,"settings.token.id-token-signature-algorithm":["org.springframework.security.oauth2.jose.jws.SignatureAlgorithm","RS256"],"settings.token.access-token-time-to-live":["java.time.Duration",2592000.000000000],"settings.token.access-token-format":{"@class":"org.springframework.security.oauth2.server.authorization.settings.OAuth2TokenFormat","value":"self-contained"},"settings.token.refresh-token-time-to-live":["java.time.Duration",5184000.000000000],"settings.token.authorization-code-time-to-live":["java.time.Duration",300.000000000],"settings.token.device-code-time-to-live":["java.time.Duration",300.000000000]}'/>
+            <column name="client_id_issued_at" valueComputed="CURRENT_TIMESTAMP"/>
+            <column name="client_secret_expires_at" value="NULL"/>
+            <column name="client_name" value="ef54cb88-d722-4222-8b7d-84fc9bbe21a1"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-27">
+        <createTable tableName="db_base_category">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_categoryPK"/>
+            </column>
+            <column name="parent_id" type="BIGINT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="image_url" type="VARCHAR(255)"/>
+            <column name="kind" type="INT"/>
+            <column name="description" type="TEXT"/>
+            <column name="ordering" type="INT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="parent_id"
+                                 baseTableName="db_base_category"
+                                 constraintName="fk_category_parent"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_category"
+                                 onDelete="RESTRICT"/>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-28">
+        <createTable tableName="db_base_setting">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_settingPK"/>
+            </column>
+            <column name="group_name" type="VARCHAR(255)"/>
+            <column name="key_name" type="VARCHAR(255)"/>
+            <column name="value_data" type="TEXT"/>
+            <column name="data_type" type="VARCHAR(255)"/>
+            <column name="is_system" type="BIT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="1697783111984-29">
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398544850944"/>
+            <column name="group_name" value="general"/>
+            <column name="key_name" value="money_unit"/>
+            <column name="value_data" value="$"/>
+            <column name="data_type" value="string"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398548160512"/>
+            <column name="group_name" value="general"/>
+            <column name="key_name" value="usd_rate"/>
+            <column name="value_data" value="23000"/>
+            <column name="data_type" value="int"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398551109632"/>
+            <column name="group_name" value="general"/>
+            <column name="key_name" value="group_separator"/>
+            <column name="value_data" value=","/>
+            <column name="data_type" value="string"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398553796608"/>
+            <column name="group_name" value="general"/>
+            <column name="key_name" value="decimal_separator"/>
+            <column name="value_data" value="."/>
+            <column name="data_type" value="string"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398556352512"/>
+            <column name="group_name" value="general"/>
+            <column name="key_name" value="date_format"/>
+            <column name="value_data" value="dd.MM.yyyy"/>
+            <column name="data_type" value="date"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398558941184"/>
+            <column name="group_name" value="general"/>
+            <column name="key_name" value="date_time_format"/>
+            <column name="value_data" value="dd.MM.yyyy HH:mm:ss"/>
+            <column name="data_type" value="date"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398561464320"/>
+            <column name="group_name" value="general"/>
+            <column name="key_name" value="notification_timeout"/>
+            <column name="value_data" value="30"/>
+            <column name="data_type" value="int"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398561464400"/>
+            <column name="group_name" value="rental_config"/>
+            <column name="key_name" value="commission_rate"/>
+            <column name="value_data" value="15"/>
+            <column name="data_type" value="int"/>
+            <column name="is_system" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398561464401"/>
+            <column name="group_name" value="rental_config"/>
+            <column name="key_name" value="default_deposit"/>
+            <column name="value_data" value="15000000"/>
+            <column name="data_type" value="int"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398561464402"/>
+            <column name="group_name" value="rental_config"/>
+            <column name="key_name" value="daily_km_limit"/>
+            <column name="value_data" value="250"/>
+            <column name="data_type" value="int"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398561464403"/>
+            <column name="group_name" value="rental_config"/>
+            <column name="key_name" value="over_km_fee"/>
+            <column name="value_data" value="3000"/>
+            <column name="data_type" value="int"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398561464406"/>
+            <column name="group_name" value="rental_config"/>
+            <column name="key_name" value="free_cancel_window"/>
+            <column name="value_data" value="24"/>
+            <column name="data_type" value="int"/>
+            <column name="is_system" valueBoolean="false"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-06T17:37:52"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-06T17:37:52"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

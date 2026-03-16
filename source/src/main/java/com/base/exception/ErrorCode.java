@@ -1,0 +1,95 @@
+package com.base.exception;
+
+public class ErrorCode {
+    /**
+     * General error code
+     * */
+    public static final String GENERAL_ERROR_REQUIRE_PARAMS = "ERROR-GENERAL-0000";
+    public static final String GENERAL_ERROR_NOT_HAS_PERMISSION = "ERROR-GENERAL-0001";
+
+    /**
+     * Starting error code Account
+     * */
+    public static final String ACCOUNT_ERROR_UNKNOWN = "ERROR-ACCOUNT-0000";
+    public static final String ACCOUNT_ERROR_USERNAME_EXIST = "ERROR-ACCOUNT-0001";
+    public static final String ACCOUNT_ERROR_NOT_FOUND = "ERROR-ACCOUNT-0002";
+    public static final String ACCOUNT_ERROR_EMAIL_EXISTS = "ERROR-ACCOUNT-0003";
+    public static final String ACCOUNT_ERROR_WRONG_HASH_RESET_PASS = "ERROR-ACCOUNT-0004";
+    public static final String ACCOUNT_ERROR_LOCKED = "ERROR-ACCOUNT-0005";
+    public static final String ACCOUNT_ERROR_OPT_INVALID = "ERROR-ACCOUNT-0006";
+    public static final String ACCOUNT_ERROR_LOGIN = "ERROR-ACCOUNT-0007";
+    public static final String ACCOUNT_ERROR_MERCHANT_LOGIN_ERROR_DEVICE = "ERROR-ACCOUNT-0008";
+    public static final String ACCOUNT_ERROR_MERCHANT_LOGIN_ERROR_STORE = "ERROR-ACCOUNT-0009";
+    public static final String ACCOUNT_ERROR_MERCHANT_LOGIN_WRONG_STORE = "ERROR-ACCOUNT-0010";
+    public static final String ACCOUNT_ERROR_MERCHANT_SERVICE_NOT_REGISTER = "ERROR-ACCOUNT-0011";
+    public static final String ACCOUNT_ERROR_NOT_ALLOW_DELETE_SUPPER_ADMIN = "ERROR-ACCOUNT-0012";
+
+    /**
+     * Starting error code role
+     * */
+    public static final String ROLE_ERROR_NOT_FOUND = "ERROR-ROLE-0000";
+    public static final String ROLE_ERROR_EXIST = "ERROR-ROLE-0001";
+    public static final String ROLE_ERROR_NOT_ALLOW_DELETE_SYSTEM_ROLE = "ERROR-ROLE-0002";
+    public static final String ROLE_ERROR_EXISTED_ACCOUNT = "ERROR-ROLE-0003";
+
+    /**
+     * Starting error code category
+     * */
+    public static final String CATEGORY_ERROR_NOT_FOUND = "ERROR-CATEGORY-0000";
+    public static final String CATEGORY_ERROR_INVALID_PARENT = "ERROR-CATEGORY-0001";
+    public static final String CATEGORY_ERROR_KIND_INVALID = "ERROR-CATEGORY-0003";
+    public static final String CATEGORY_ERROR_HAS_CHILDREN = "ERROR-CATEGORY-0004";
+
+    /**
+     * Starting error code user
+     * */
+    public static final String USER_ERROR_NOT_FOUND = "ERROR-USER-0000";
+    public static final String USER_ERROR_CANNOT_DELETE_SUPER_ADMIN = "ERROR-USER-0003";
+
+    /**
+     * Starting error code location
+     * */
+    public static final String LOCATION_ERROR_NOT_FOUND = "ERROR-LOCATION-0000";
+    public static final String LOCATION_ERROR_EXISTED = "ERROR-LOCATION-0001";
+    public static final String LOCATION_ERROR_INVALID = "ERROR-LOCATION-0002";
+
+    /**
+     * Authentication error code
+     */
+    public static final String AUTH_GRANT_TYPE_PASSWORD_ERROR_USERNAME_BLANK = "ERROR-AUTH-0003";
+    public static final String AUTH_GRANT_TYPE_PASSWORD_ERROR_PASSWORD_BLANK = "ERROR-AUTH-0004";
+    /**
+     * Starting error code DATABASE_ERROR
+     *
+     */
+    public static final String ERROR_DB_QUERY = "ERROR-DB-QUERY-0000";
+    /**
+     * Starting error code AUTH
+     *
+     */
+    public static final String ERROR_FORBIDDEN = "ERROR-AUTH-0000";
+    public static final String ERROR_INVALID_TOKEN = "ERROR-AUTH-0001";
+    public static final String ERROR_UNAUTHORIZED = "ERROR-AUTH-0002";
+    /**
+     * Starting error code INTERNAL
+     */
+    public static final String ERROR_INTERNAL_SERVER = "ERROR_INTERNAL_SERVER";
+    /**
+     * Starting error code INTERNAL
+     */
+    public static final String ERROR_NOT_FOUND = "ERROR_NOT_FOUND";
+    public static final String ERROR_VALIDATION = "ERROR_VALIDATION";
+    public static final String ERROR_BAD_REQUEST = "ERROR_BAD_REQUEST";
+    /**
+     * Starting error code FILE
+     */
+    public static final String FILE_ERROR_UPLOAD_TYPE_INVALID = "ERROR-FILE_0000";
+    /**
+     * Starting error code UNVALID FORM
+     *
+     */
+    public static final String FORM_ERROR_UNVALID = "ERROR-FORM-0000";
+    public static final String SETTING_ERROR_NOT_FOUND = "ERROR-SETTING-0000";
+    public static final String SETTING_ERROR_CANNOT_DELETE_SYSTEM = "ERROR-SETTING-0001";
+    public static final String SETTING_ERROR_EXISTED_ROLE_NAME_AND_KEY_NAME = "ERROR-SETTING-0004";
+}

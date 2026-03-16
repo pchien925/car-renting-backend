@@ -1,0 +1,39 @@
+package com.base.constant;
+
+public class BaseConstant {
+    public static final String DATE_FORMAT = "dd/MM/yyyy";
+    public static final String DATE_TIME_FORMAT = "dd/MM/yyyy HH:mm:ss";
+
+    public static final String X_CLIENT_WEB = "WEB";
+
+    public static final Integer USER_KIND_ADMIN = 1;
+    public static final Integer USER_KIND_STAFF = 2;
+    public static final Integer USER_KIND_OWNER = 3;
+    public static final Integer USER_KIND_RENTER = 4;
+
+    public static final Integer STATUS_ACTIVE = 1;
+    public static final Integer STATUS_PENDING = 0;
+    public static final Integer STATUS_LOCK = -1;
+    public static final Integer STATUS_DELETE = -2;
+
+    public static final int LOCATION_KIND_PROVINCE = 1; // Tỉnh / Thành phố
+    public static final int LOCATION_KIND_DISTRICT = 2; // Quận / Huyện
+    public static final int LOCATION_KIND_WARD = 3;
+
+    public static final Integer ROLE_KIND_ADMIN = 1;
+    public static final Integer ROLE_KIND_STAFF = 2;
+    public static final Integer ROLE_KIND_OWNER = 3;
+    public static final Integer ROLE_KIND_RENTER = 4;
+
+    public static final Integer MAX_ATTEMPT_FORGET_PWD = 5;
+    public static final int MAX_TIME_FORGET_PWD = 5 * 60 * 1000; //5 minutes
+    public static final Integer MAX_ATTEMPT_LOGIN = 5;
+
+    public static final String SETTING_DATA_TYPE_INT = "int";
+    public static final String SETTING_DATA_TYPE_STRING = "string";
+    public static final String SETTING_DATA_TYPE_BOOLEAN = "boolean";
+    public static final String SETTING_DATA_TYPE_DOUBLE = "double";
+    public static final String SETTING_DATA_TYPE_RICH_TEXT = "richText";
+    public static final String SETTING_DATA_TYPE_JSON = "json";
+    public static final String SETTING_DATA_TYPE_FILE = "file";
+}

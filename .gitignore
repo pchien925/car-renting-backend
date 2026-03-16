@@ -1,0 +1,32 @@
+### Java/Maven ###
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.stackdump
+
+### IDE Specific (IntelliJ, VS Code) ###
+.idea/
+*.iml
+*.iws
+.project
+.settings/
+.classpath
+.factorypath
+.vscode/
+.mvn/wrapper/
+.mvn/
+
+api.tar.gz
+*.log
+
+deploy/
+
+### OS Files ###
+.DS_Store
+Thumbs.db
+
+source/src/main/resources/key/private-key.pem
+source/src/main/resources/key/public-key.pem

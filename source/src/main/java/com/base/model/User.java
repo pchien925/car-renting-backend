@@ -1,0 +1,36 @@
+package com.base.model;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.GenericGenerator;
+
+import java.util.Date;
+
+@Entity
+@Table(name = TablePrefix.PREFIX_TABLE + "user")
+@Getter
+@Setter
+public class User extends Auditable<String>{
+    @Id
+    @GenericGenerator(name = "idGenerator", strategy = "com.base.service.id.IdGenerator")
+    @GeneratedValue(generator = "idGenerator")
+    private Long id;
+
+    @Column(name = "full_name")
+    private String fullName;
+
+    private String phone;
+    private String bio;
+    private Date birthday;
+
+    @Column(name = "avatar_url")
+    private String avatarUrl;
+
+    private Integer gender; // 1: male, 2: female, 3: other
+    private Integer kind;   // 1: admin, 2: staff, 3: owner, 4: renter
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "account_id")
+    private Account account;
+}
