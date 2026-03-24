@@ -35,7 +35,12 @@ public class ResourceServerConfig {
                 .addFilterAfter(jsonFilter, BasicAuthenticationFilter.class)
                 .authorizeHttpRequests(authorize -> authorize
                                 .requestMatchers("/public/**", "/swagger-ui/**", "/v3/api-docs/**", "/actuator/health", "/api/token", "/api/auth/logout").permitAll()
-                                .requestMatchers("/api/v1/user/profile").permitAll()
+                                .requestMatchers(
+                                        "/api/v1/auth/login",
+                                        "/api/v1/auth/register/**",
+                                        "/api/v1/auth/forget-password",
+                                        "/api/v1/auth/reset-password"
+                                ).permitAll()
                                 .requestMatchers("/api/v1/file/download/**").permitAll()
 //                        .requestMatchers("/api/v1/*/auto-complete").permitAll()
                                 .anyRequest().authenticated()
