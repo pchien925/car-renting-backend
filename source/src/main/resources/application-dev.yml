@@ -1,5 +1,6 @@
 server:
   port: 8787
+  forward-headers-strategy: framework
   error:
     whitelabel:
       enabled: false
@@ -38,16 +39,17 @@ spring:
       add-mappings: true
   mail:
     default-encoding: UTF-8
-    host: smtp.mailgun.org
+    host: smtp.gmail.com
     port: 587
-    username: aaaa
-    password: aaaa
+    username: phamchienit9254@gmail.com
+    password: qiwq ueex wgad hfgq
     properties:
       mail:
         smtp:
           auth: true
           starttls:
             enable: true
+            required: true
   jackson:
     default-property-inclusion: non_null
   servlet:
@@ -63,7 +65,6 @@ thread:
 openapi:
   service:
     api-docs: base-project
-    server: http://localhost:${server.port}
     title: base project
     version: 1.0.0
 

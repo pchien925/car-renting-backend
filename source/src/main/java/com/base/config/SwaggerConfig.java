@@ -34,7 +34,6 @@ public class SwaggerConfig {
             @Value("${openapi.service.server}") String serverUrl) {
         final String securitySchemeName = "bearerAuth";
         return new OpenAPI()
-                .servers(List.of(new Server().url(serverUrl)))
                 .components(
                         new Components()
                                 .addSecuritySchemes(

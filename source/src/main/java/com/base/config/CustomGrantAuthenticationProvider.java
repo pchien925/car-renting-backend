@@ -144,7 +144,7 @@ public class CustomGrantAuthenticationProvider implements AuthenticationProvider
         } catch (UsernameNotFoundException | BadCredentialsException e) {
             OAuth2Error error = new OAuth2Error(
                     "invalid_grant",
-                    "Invalid phone or password!",
+                    "Invalid email or password!",
                     null
             );
             throw new OAuth2AuthenticationException(error);

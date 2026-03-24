@@ -56,6 +56,10 @@ public class ErrorCode {
     /**
      * Authentication error code
      */
+    public static final String AUTH_ERROR_PASSWORD_INVALID = "ERROR-AUTH-0000";
+    public static final String AUTH_ERROR_NEW_PASSWORD_SAME_AS_OLD = "ERROR-AUTH-0001";
+    public static final String AUTH_ERROR_INVALID_OTP = "ERROR-AUTH-0002";
+    public static final String AUTH_ERROR_OTP_EXPIRED = "ERROR-AUTH-0005";
     public static final String AUTH_GRANT_TYPE_PASSWORD_ERROR_USERNAME_BLANK = "ERROR-AUTH-0003";
     public static final String AUTH_GRANT_TYPE_PASSWORD_ERROR_PASSWORD_BLANK = "ERROR-AUTH-0004";
     /**
