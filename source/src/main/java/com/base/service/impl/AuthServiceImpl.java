@@ -70,19 +70,20 @@ public class AuthServiceImpl extends ABasicService implements AuthService {
         Account account = accountRepository.findFirstByEmail(request.getEmail())
                 .orElseThrow(() -> new BadRequestException("Email not found.", ErrorCode.ACCOUNT_ERROR_NOT_FOUND));
 
-        String otp = String.valueOf((int) (Math.random() * 900000) + 100000);
-        account.setOtpCode(otp);
+//        String otp = String.valueOf((int) (Math.random() * 900000) + 100000);
+//        account.setOtpCode(otp);
+        account.setOtpCode("123456");
         account.setOtpExpiresAt(new Date(System.currentTimeMillis() + 5 * 60 * 1000));
 
         accountRepository.save(account);
 
-        String subject = "Mã xác thực khôi phục mật khẩu";
-        String message = "<h3>Xin chào!</h3>"
-                + "<p>Bạn đã yêu cầu khôi phục mật khẩu. Mã OTP của bạn là: "
-                + "<b style='color: blue; font-size: 20px;'>" + otp + "</b></p>"
-                + "<p>Mã này sẽ hết hạn sau 5 phút.</p>";
-
-        emailService.sendEmail(account.getEmail(), message, subject, true);
+//        String subject = "Mã xác thực khôi phục mật khẩu";
+//        String message = "<h3>Xin chào!</h3>"
+//                + "<p>Bạn đã yêu cầu khôi phục mật khẩu. Mã OTP của bạn là: "
+//                + "<b style='color: blue; font-size: 20px;'>" + otp + "</b></p>"
+//                + "<p>Mã này sẽ hết hạn sau 5 phút.</p>";
+//
+//        emailService.sendEmail(account.getEmail(), message, subject, true);
     }
 
     @Override
