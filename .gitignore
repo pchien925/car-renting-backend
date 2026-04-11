@@ -30,3 +30,6 @@ Thumbs.db
 
 source/src/main/resources/key/private-key.pem
 source/src/main/resources/key/public-key.pem
+
+.postman
+postman

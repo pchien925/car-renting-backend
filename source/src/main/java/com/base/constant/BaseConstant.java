@@ -16,6 +16,10 @@ public class BaseConstant {
     public static final Integer STATUS_LOCK = -1;
     public static final Integer STATUS_DELETE = -2;
 
+    public static final Integer REGISTRATION_PENDING = 1;
+    public static final Integer REGISTRATION_VERIFIED = 2;
+    public static final Integer REGISTRATION_REJECTED = 3;
+
     public static final int LOCATION_KIND_PROVINCE = 1; // Tỉnh / Thành phố
     public static final int LOCATION_KIND_DISTRICT = 2; // Quận / Huyện
     public static final int LOCATION_KIND_WARD = 3;

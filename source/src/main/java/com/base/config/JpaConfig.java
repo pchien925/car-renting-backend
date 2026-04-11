@@ -17,7 +17,11 @@ public class JpaConfig {
             if (authentication == null || !authentication.isAuthenticated()) {
                 return Optional.of("anonymousUser");
             }
-            return Optional.of(authentication.getName());
+            String name = authentication.getName();
+            if (name == null || name.isBlank()) {
+                return Optional.of("anonymousUser");
+            }
+            return Optional.of(name);
         };
     }
 }

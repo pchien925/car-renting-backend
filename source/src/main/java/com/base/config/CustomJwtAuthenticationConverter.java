@@ -31,6 +31,15 @@ public class CustomJwtAuthenticationConverter implements Converter<Jwt, Abstract
         ).collect(Collectors.toSet());
 
         String principalName = jwt.getClaimAsString("user_name");
+        if (principalName == null || principalName.isBlank()) {
+            principalName = jwt.getClaimAsString("email");
+        }
+        if (principalName == null || principalName.isBlank()) {
+            principalName = jwt.getSubject();
+        }
+        if (principalName == null || principalName.isBlank()) {
+            principalName = "anonymousUser";
+        }
 
         return new JwtAuthenticationToken(jwt, combinedAuthorities, principalName);
     }
