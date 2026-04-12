@@ -12,9 +12,9 @@ import java.util.List;
 public class LocationKindValidation implements ConstraintValidator<LocationKind,Integer> {
 
     private final List<Integer> validLocationKinds = Arrays.asList(
-            BaseConstant.LOCATION_KIND_PROVINCE,
-            BaseConstant.LOCATION_KIND_DISTRICT,
-            BaseConstant.LOCATION_KIND_WARD
+            BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE,
+            BaseConstant.ADMINISTRATIVE_AREA_KIND_DISTRICT,
+            BaseConstant.ADMINISTRATIVE_AREA_KIND_WARD
     );
 
     @Override

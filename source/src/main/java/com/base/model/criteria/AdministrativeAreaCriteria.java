@@ -1,6 +1,6 @@
 package com.base.model.criteria;
 
-import com.base.model.Location;
+import com.base.model.AdministrativeArea;
 import jakarta.persistence.criteria.Predicate;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +13,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public class LocationCriteria implements Serializable {
+public class AdministrativeAreaCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String name;
@@ -22,7 +22,7 @@ public class LocationCriteria implements Serializable {
     private Integer kind;
     private Integer status;
 
-    public Specification<Location> getCriteria() {
+    public Specification<AdministrativeArea> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (StringUtils.hasText(getName())) {

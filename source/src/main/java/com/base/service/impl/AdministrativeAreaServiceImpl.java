@@ -1,0 +1,138 @@
+package com.base.service.impl;
+
+import com.base.constant.BaseConstant;
+import com.base.dto.ResponseListDto;
+import com.base.dto.administrativeArea.AdministrativeAreaDto;
+import com.base.exception.BadRequestException;
+import com.base.exception.ErrorCode;
+import com.base.exception.NotFoundException;
+import com.base.mapper.AdministrativeAreaMapper;
+import com.base.model.AdministrativeArea;
+import com.base.model.criteria.AdministrativeAreaCriteria;
+import com.base.repository.AdministrativeAreaRepository;
+import com.base.request.administrativeArea.CreateAdministrativeAreaRequest;
+import com.base.request.administrativeArea.UpdateAdministrativeAreaRequest;
+import com.base.service.ABasicService;
+import com.base.service.AdministrativeAreaService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class AdministrativeAreaServiceImpl extends ABasicService implements AdministrativeAreaService {
+    private final AdministrativeAreaRepository administrativeAreaRepository;
+    private final AdministrativeAreaMapper administrativeAreaMapper;
+
+    @Transactional
+    @Override
+    public AdministrativeAreaDto create(CreateAdministrativeAreaRequest request) {
+        if (request.getPostalCode() != null && administrativeAreaRepository.findFirstByPostalCode(request.getPostalCode()).isPresent()) {
+            throw new BadRequestException("Administrative area code already exists", ErrorCode.ADMINISTRATIVE_AREA_ERROR_EXISTED);
+        }
+        validateLocationHierarchy(request.getKind(), request.getParentId());
+        AdministrativeArea location = administrativeAreaMapper.fromCreateAdministrativeAreaRequestToEntity(request);
+
+        if (request.getParentId() != null) {
+            AdministrativeArea parent = administrativeAreaRepository.findById(request.getParentId())
+                    .orElseThrow(() -> new NotFoundException("Administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
+            location.setParent(parent);
+        }
+        return administrativeAreaMapper.fromEntityToAdministrativeAreaDto(administrativeAreaRepository.save(location));
+    }
+
+    @Transactional
+    @Override
+    public AdministrativeAreaDto update(UpdateAdministrativeAreaRequest request) {
+        AdministrativeArea location = administrativeAreaRepository.findById(request.getId())
+                .orElseThrow(() -> new NotFoundException("Administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
+
+        if (request.getParentId() != null) {
+            if (request.getParentId().equals(location.getId())) {
+                throw new BadRequestException("Administrative area cannot be its own parent", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
+            }
+        }
+
+        validateLocationHierarchy(location.getKind(), request.getParentId());
+
+        administrativeAreaMapper.fromUpdateAdministrativeAreaRequestToEntity(request, location);
+
+        if (request.getParentId() != null) {
+            AdministrativeArea parent = administrativeAreaRepository.findById(request.getParentId())
+                    .orElseThrow(() -> new NotFoundException("Parent location not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
+            location.setParent(parent);
+        } else {
+            location.setParent(null);
+        }
+
+        return administrativeAreaMapper.fromEntityToAdministrativeAreaDto(administrativeAreaRepository.save(location));
+    }
+
+    @Override
+    public AdministrativeAreaDto getById(Long id) {
+        return administrativeAreaRepository.findById(id)
+                .map(administrativeAreaMapper::fromEntityToAdministrativeAreaDto)
+                .orElseThrow(() -> new NotFoundException("Administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
+    }
+
+    @Transactional
+    @Override
+    public void delete(Long id) {
+        AdministrativeArea location = administrativeAreaRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
+
+        administrativeAreaRepository.delete(location);
+    }
+
+    @Override
+    public ResponseListDto<List<AdministrativeAreaDto>> list(AdministrativeAreaCriteria criteria, Pageable pageable) {
+        Page<AdministrativeArea> page = administrativeAreaRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<AdministrativeAreaDto>>builder()
+                .content(administrativeAreaMapper.fromEntityToAdministrativeAreaDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+    @Override
+    public ResponseListDto<List<AdministrativeAreaDto>> autoComplete(AdministrativeAreaCriteria criteria) {
+        Pageable pageable = PageRequest.of(0, 10);
+        criteria.setStatus(BaseConstant.STATUS_ACTIVE);
+
+        Page<AdministrativeArea> page = administrativeAreaRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<AdministrativeAreaDto>>builder()
+                .content(administrativeAreaMapper.fromEntityToAdministrativeAreaDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+    private void validateLocationHierarchy(Integer currentKind, Long parentId) {
+        if (currentKind == BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE) {
+            if (parentId != null) {
+                throw new BadRequestException("Province cannot have a parent administrative area", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
+            }
+            return;
+        }
+
+        if (parentId == null) {
+            throw new BadRequestException("This administrative area kind requires a parent administrative area", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
+        }
+
+        AdministrativeArea parent = administrativeAreaRepository.findById(parentId)
+                .orElseThrow(() -> new NotFoundException("Parent administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
+
+        if (currentKind == BaseConstant.ADMINISTRATIVE_AREA_KIND_DISTRICT && parent.getKind() != BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE) {
+            throw new BadRequestException("District's parent must be a Province", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
+        }
+
+        if (currentKind == BaseConstant.ADMINISTRATIVE_AREA_KIND_WARD && parent.getKind() != BaseConstant.ADMINISTRATIVE_AREA_KIND_DISTRICT) {
+            throw new BadRequestException("Ward's parent must be a District", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
+        }
+    }
+}

@@ -1,4 +1,4 @@
-package com.base.request.location;
+package com.base.request.administrativeArea;
 
 import com.base.validation.LocationKind;
 import jakarta.validation.constraints.NotEmpty;
@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 
 @Getter
-public class CreateLocationRequest {
+public class CreateAdministrativeAreaRequest {
     @NotEmpty(message = "Location name cannot be empty")
     private String name;
 

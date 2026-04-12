@@ -149,9 +149,9 @@
         </createTable>
     </changeSet>
     <changeSet author="base" id="1697783111984-7">
-        <createTable tableName="db_base_location">
+        <createTable tableName="db_base_administrative_area">
             <column name="id" type="BIGINT">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_locationPK"/>
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_administrative_areaPK"/>
             </column>
             <column name="name" type="VARCHAR(255)"/>
             <column name="kind" type="INT"/>
@@ -178,19 +178,19 @@
         <addForeignKeyConstraint baseColumnNames="ward_id" baseTableName="db_base_address"
                                  constraintName="FK8qmry5dwhndr3nd58d8tc4gas" deferrable="false"
                                  initiallyDeferred="false" referencedColumnNames="id"
-                                 referencedTableName="db_base_location" validate="true"/>
+                                 referencedTableName="db_base_administrative_area" validate="true"/>
     </changeSet>
     <changeSet author="base" id="1697783111984-9">
         <addForeignKeyConstraint baseColumnNames="province_id" baseTableName="db_base_address"
                                  constraintName="FKim4vth9cpbdrqunanc0h5oh5c" deferrable="false"
                                  initiallyDeferred="false" referencedColumnNames="id"
-                                 referencedTableName="db_base_location" validate="true"/>
+                                 referencedTableName="db_base_administrative_area" validate="true"/>
     </changeSet>
     <changeSet author="base" id="1697783111984-10">
         <addForeignKeyConstraint baseColumnNames="district_id" baseTableName="db_base_address"
                                  constraintName="FKo4m6xptceftxjfepiy01e1k0i" deferrable="false"
                                  initiallyDeferred="false" referencedColumnNames="id"
-                                 referencedTableName="db_base_location" validate="true"/>
+                                 referencedTableName="db_base_administrative_area" validate="true"/>
     </changeSet>
     <changeSet author="base" id="1697783111984-11">
         <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="db_base_user"
@@ -223,10 +223,10 @@
                                  referencedColumnNames="id" referencedTableName="db_base_role" validate="true"/>
     </changeSet>
     <changeSet author="base" id="1697783111984-16">
-        <addForeignKeyConstraint baseColumnNames="parent_id" baseTableName="db_base_location"
+        <addForeignKeyConstraint baseColumnNames="parent_id" baseTableName="db_base_administrative_area"
                                  constraintName="FKfm7hrua7hasbf38ienyysm4ts" deferrable="false"
                                  initiallyDeferred="false" referencedColumnNames="id"
-                                 referencedTableName="db_base_location" validate="true"/>
+                                 referencedTableName="db_base_administrative_area" validate="true"/>
     </changeSet>
     <changeSet author="base" id="1697783111984-17">
         <createIndex indexName="FKi109re56lruai5trbtbtwswu6" tableName="db_base_role_permission">
@@ -468,10 +468,24 @@
             <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
         </insert>
         <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="6778614941024263"/>
+            <column name="name" value="Update a account"/>
+            <column name="action" value="/v1/account/update"/>
+            <column name="description" value="Update a account"/>
+            <column name="name_group" value="Account"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ACC_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T05:09:14"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T05:09:14"/>
+        </insert>
+        <insert tableName="db_base_permission">
             <column name="id" valueNumeric="6778614941024258"/>
             <column name="name" value="Get account detail"/>
             <column name="action" value="/v1/account/get"/>
-            <column name="description" value="Get account detail bold customer and admin"/>
+            <column name="description" value="Get account detail"/>
             <column name="name_group" value="Account"/>
             <column name="show_menu" valueBoolean="false"/>
             <column name="p_code" value="ACC_V"/>
@@ -485,7 +499,7 @@
             <column name="id" valueNumeric="6778614941024259"/>
             <column name="name" value="Get list account"/>
             <column name="action" value="/v1/account/list"/>
-            <column name="description" value="Get list account both customer and admin"/>
+            <column name="description" value="Get list account"/>
             <column name="name_group" value="Account"/>
             <column name="show_menu" valueBoolean="true"/>
             <column name="p_code" value="ACC_L"/>
@@ -499,7 +513,7 @@
             <column name="id" valueNumeric="6778614941024260"/>
             <column name="name" value="Delete an account"/>
             <column name="action" value="/v1/account/delete"/>
-            <column name="description" value="Delete account both customer and admin"/>
+            <column name="description" value="Delete account"/>
             <column name="name_group" value="Account"/>
             <column name="show_menu" valueBoolean="false"/>
             <column name="p_code" value="ACC_D"/>
@@ -508,34 +522,6 @@
             <column name="created_date" valueDate="2020-06-24T02:21:34"/>
             <column name="modified_by" value="Admin"/>
             <column name="modified_date" valueDate="2020-06-24T02:21:34"/>
-        </insert>
-        <insert tableName="db_base_permission">
-            <column name="id" valueNumeric="6778614941024261"/>
-            <column name="name" value="Create admin account"/>
-            <column name="action" value="/v1/account/create_admin"/>
-            <column name="description" value="Create an admin account"/>
-            <column name="name_group" value="Account"/>
-            <column name="show_menu" valueBoolean="false"/>
-            <column name="p_code" value="ACC_C_AD"/>
-            <column name="status" valueNumeric="1"/>
-            <column name="created_by" value="Admin"/>
-            <column name="created_date" valueDate="2020-06-24T02:24:17"/>
-            <column name="modified_by" value="Admin"/>
-            <column name="modified_date" valueDate="2020-06-24T02:24:17"/>
-        </insert>
-        <insert tableName="db_base_permission">
-            <column name="id" valueNumeric="6778614941024263"/>
-            <column name="name" value="Update a admin account"/>
-            <column name="action" value="/v1/account/update_admin"/>
-            <column name="description" value="Update a admin account"/>
-            <column name="name_group" value="Account"/>
-            <column name="show_menu" valueBoolean="false"/>
-            <column name="p_code" value="ACC_U_AD"/>
-            <column name="status" valueNumeric="1"/>
-            <column name="created_by" value="Admin"/>
-            <column name="created_date" valueDate="2020-06-24T05:09:14"/>
-            <column name="modified_by" value="Admin"/>
-            <column name="modified_date" valueDate="2020-06-24T05:09:14"/>
         </insert>
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="6778614941024264"/>
@@ -865,12 +851,12 @@
         </insert>
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="7750702260125700"/>
-            <column name="name" value="Create location"/>
-            <column name="action" value="/v1/location/create"/>
+            <column name="name" value="Create administrative area"/>
+            <column name="action" value="/v1/administrative-area/create"/>
             <column name="show_menu" valueBoolean="false"/>
-            <column name="description" value="Create location"/>
-            <column name="name_group" value="Location"/>
-            <column name="p_code" value="LOC_C"/>
+            <column name="description" value="Create administrative area"/>
+            <column name="name_group" value="AdministrativeArea"/>
+            <column name="p_code" value="AD_AREA_C"/>
             <column name="status" valueNumeric="1"/>
             <column name="created_by" value="Admin"/>
             <column name="created_date" valueDate="2024-09-06T17:37:52"/>
@@ -879,12 +865,12 @@
         </insert>
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="7750702260125701"/>
-            <column name="name" value="Get location"/>
-            <column name="action" value="/v1/location/get"/>
+            <column name="name" value="Get administrative area"/>
+            <column name="action" value="/v1/administrative-area/get"/>
             <column name="show_menu" valueBoolean="false"/>
-            <column name="description" value="Get location"/>
-            <column name="name_group" value="Location"/>
-            <column name="p_code" value="LOC_V"/>
+            <column name="description" value="Get administrative area"/>
+            <column name="name_group" value="AdministrativeArea"/>
+            <column name="p_code" value="AD_AREA_V"/>
             <column name="status" valueNumeric="1"/>
             <column name="created_by" value="Admin"/>
             <column name="created_date" valueDate="2024-09-06T17:37:52"/>
@@ -893,12 +879,12 @@
         </insert>
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="7750702260125702"/>
-            <column name="name" value="Get list location"/>
-            <column name="action" value="/v1/location/list"/>
+            <column name="name" value="Get list administrative area"/>
+            <column name="action" value="/v1/administrative-area/list"/>
             <column name="show_menu" valueBoolean="false"/>
-            <column name="description" value="Get list location"/>
-            <column name="name_group" value="Location"/>
-            <column name="p_code" value="LOC_L"/>
+            <column name="description" value="Get list administrative area"/>
+            <column name="name_group" value="AdministrativeArea"/>
+            <column name="p_code" value="AD_AREA_L"/>
             <column name="status" valueNumeric="1"/>
             <column name="created_by" value="Admin"/>
             <column name="created_date" valueDate="2024-09-06T17:37:52"/>
@@ -907,12 +893,12 @@
         </insert>
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="7750702260125703"/>
-            <column name="name" value="Update location"/>
-            <column name="action" value="/v1/location/update"/>
+            <column name="name" value="Update administrative area"/>
+            <column name="action" value="/v1/administrative-area/update"/>
             <column name="show_menu" valueBoolean="false"/>
-            <column name="description" value="Update location"/>
-            <column name="name_group" value="Location"/>
-            <column name="p_code" value="LOC_U"/>
+            <column name="description" value="Update administrative area"/>
+            <column name="name_group" value="AdministrativeArea"/>
+            <column name="p_code" value="AD_AREA_U"/>
             <column name="status" valueNumeric="1"/>
             <column name="created_by" value="Admin"/>
             <column name="created_date" valueDate="2024-09-06T17:37:52"/>
@@ -921,12 +907,12 @@
         </insert>
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="7750702260125704"/>
-            <column name="name" value="Delete location"/>
-            <column name="action" value="/v1/location/delete"/>
+            <column name="name" value="Delete administrative area"/>
+            <column name="action" value="/v1/administrative-area/delete"/>
             <column name="show_menu" valueBoolean="false"/>
-            <column name="description" value="Delete location"/>
-            <column name="name_group" value="Location"/>
-            <column name="p_code" value="LOC_D"/>
+            <column name="description" value="Delete administrative area"/>
+            <column name="name_group" value="AdministrativeArea"/>
+            <column name="p_code" value="AD_AREA_D"/>
             <column name="status" valueNumeric="1"/>
             <column name="created_by" value="Admin"/>
             <column name="created_date" valueDate="2024-09-06T17:37:52"/>
@@ -1160,10 +1146,6 @@
         </insert>
         <insert tableName="db_base_role_permission">
             <column name="role_id" valueNumeric="15"/>
-            <column name="permission_id" valueNumeric="6778614941024261"/>
-        </insert>
-        <insert tableName="db_base_role_permission">
-            <column name="role_id" valueNumeric="15"/>
             <column name="permission_id" valueNumeric="6778614941024258"/>
         </insert>
         <insert tableName="db_base_role_permission">
@@ -1231,13 +1213,33 @@
             <column name="role_id" valueNumeric="15"/>
             <column name="permission_id" valueNumeric="7750702260125697"/>
         </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702260125700"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702260125701"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702260125702"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702260125703"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="7750702260125704"/>
+        </insert>
     </changeSet>
     <changeSet author="base" id="1697783111984-25">
         <insert tableName="db_base_account">
             <column name="id" valueNumeric="2"/>
             <column name="username" value="admin"/>
-            <column name="email" value="example@gmail.com"/>
-            <column name="password" value="{bcrypt}$2a$10$YMZFAA1FLQQzz29qLCtHG.8oBvq0g/6tpX0ODh269rckAU9lsgrrS"/>
+            <column name="email" value="admin@gmail.com"/>
+            <column name="password" value="{bcrypt}$2a$10$QQceh8/NwcQ0.uX9Vg99du0uD15lbMHmbzQCpZrcS58QpeCujG9XS"/>
             <column name="is_super_admin" valueBoolean="true"/>
             <column name="role_id" valueNumeric="15"/>
             <column name="otp_code" value="123456"/>

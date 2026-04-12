@@ -16,9 +16,9 @@ public class BaseConstant {
     public static final Integer STATUS_LOCK = -1;
     public static final Integer STATUS_DELETE = -2;
 
-    public static final int LOCATION_KIND_PROVINCE = 1; // Tỉnh / Thành phố
-    public static final int LOCATION_KIND_DISTRICT = 2; // Quận / Huyện
-    public static final int LOCATION_KIND_WARD = 3;
+    public static final int ADMINISTRATIVE_AREA_KIND_PROVINCE = 1; // Tỉnh / Thành phố
+    public static final int ADMINISTRATIVE_AREA_KIND_DISTRICT = 2; // Quận / Huyện
+    public static final int ADMINISTRATIVE_AREA_KIND_WARD = 3;
 
     public static final Integer ROLE_KIND_ADMIN = 1;
     public static final Integer ROLE_KIND_STAFF = 2;
@@ -36,4 +36,11 @@ public class BaseConstant {
     public static final String SETTING_DATA_TYPE_RICH_TEXT = "richText";
     public static final String SETTING_DATA_TYPE_JSON = "json";
     public static final String SETTING_DATA_TYPE_FILE = "file";
+
+    public static final Integer USER_IDENTIFICATION_STATE_PENDING = 1;
+    public static final Integer USER_IDENTIFICATION_STATE_VERIFIED = 2;
+    public static final Integer USER_IDENTIFICATION_STATE_REJECTED = 3;
+
+    public static final Integer USER_IDENTIFICATION_TYPE_CCCD = 1;
+    public static final Integer USER_IDENTIFICATION_TYPE_GPLX = 2;
 }

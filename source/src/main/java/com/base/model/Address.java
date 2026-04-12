@@ -23,13 +23,13 @@ public class Address extends Auditable<String>{
     private String address;
 
     @ManyToOne
-    private Location ward;
+    private AdministrativeArea ward;
 
     @ManyToOne
-    private Location district;
+    private AdministrativeArea district;
 
     @ManyToOne
-    private Location province;
+    private AdministrativeArea province;
 
     @Column(name = "name")
     private String name;
