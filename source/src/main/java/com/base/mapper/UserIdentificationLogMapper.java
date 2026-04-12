@@ -7,11 +7,12 @@ import org.mapstruct.*;
 import java.util.List;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE,
-        nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+        nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
+        uses = {UserMapper.class})
 public interface UserIdentificationLogMapper {
 
     @Mapping(source = "userIdentification.id", target = "licenseId")
-    @Mapping(source = "changeBy.id", target = "changeById")
+    @Mapping(source = "changeBy", target = "changeBy", qualifiedByName = "fromUserToSimpleDto")
     @Named("fromEntityToDto")
     UserIdentificationLogDto fromEntityToDto(UserIdentificationLog entity);
 

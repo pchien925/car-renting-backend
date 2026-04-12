@@ -3,12 +3,17 @@ package com.base.repository;
 import com.base.model.UserIdentification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
 
 @Repository
 public interface UserIdentificationRepository extends JpaRepository<UserIdentification, Long>, JpaSpecificationExecutor<UserIdentification> {
-    boolean existsByUserIdAndType(Long userId, Integer type);
-
-    boolean existsByUserIdAndIdNot(Long userId, Long id);
+    boolean existsByUserAccountIdAndTypeAndIdNot(Long accountId, Integer type, Long id);
+    boolean existsByUserAccountIdAndType(Long accountId, Integer type);
+    @Query("SELECT ui FROM UserIdentification ui JOIN FETCH ui.user WHERE ui.id = :id")
+    Optional<UserIdentification> findByIdWithUser(@Param("id") Long id);
 }
 

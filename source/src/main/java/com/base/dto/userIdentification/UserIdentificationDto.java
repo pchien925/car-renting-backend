@@ -20,6 +20,7 @@ public class UserIdentificationDto {
     private Long verifiedById;
     private Date expiryDate;
     private Integer state;
+    @JsonWebString
     private Long userId;
     private Integer status;
 }

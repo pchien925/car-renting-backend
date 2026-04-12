@@ -100,6 +100,7 @@ public class CustomOAuth2TokenCustomizer implements org.springframework.security
             Integer userKind = accountForTokenDto.getKind(); // kind user là admin hay là gì
             Boolean isSuperAdmin = accountForTokenDto.getIsSuperAdmin();
             additionalInfo.put("user_id", accountId);
+            additionalInfo.put("user_name", email);
             additionalInfo.put("email", email);
             additionalInfo.put("user_kind", kind);
             additionalInfo.put("grant_type", grantType == null ? SecurityConstant.GRANT_TYPE_PASSWORD : grantType);

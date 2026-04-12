@@ -31,12 +31,8 @@ public class UpdateUserIdentificationRequest {
 
     @NotBlank(message = "Image back cannot be blank")
     private String imageBack;
-    private Long verifiedById;
 
     @NotNull(message = "Expiry date cannot be null")
     private Date expiryDate;
-
-    @NotNull(message = "User id cannot be null")
-    private Long userId;
 }
 

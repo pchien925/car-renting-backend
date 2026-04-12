@@ -1,5 +1,6 @@
 package com.base.dto.userIdentificationLog;
 
+import com.base.dto.user.UserDto;
 import com.base.validation.JsonWebString;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,8 +10,9 @@ import lombok.Setter;
 public class UserIdentificationLogDto {
     @JsonWebString
     private Long id;
+    @JsonWebString
     private Long licenseId;
-    private Long changeById;
+    private UserDto changeBy;
     private String reason;
     private Integer state;
     private Integer status;

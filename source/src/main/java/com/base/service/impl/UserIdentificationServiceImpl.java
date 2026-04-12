@@ -47,40 +47,51 @@ public class UserIdentificationServiceImpl extends ABasicService implements User
     @Override
     @Transactional
     public UserIdentificationDto create(CreateUserIdentificationRequest request) {
-        if (userIdentificationRepository.existsByUserIdAndType(request.getUserId(), request.getType())) {
+        if (userIdentificationRepository.existsByUserAccountIdAndType(getCurrentUser(), request.getType())) {
             throw new BadRequestException("User already has this type of identification", ErrorCode.USER_IDENTIFICATION_ERROR_ALREADY_EXISTS);
         }
 
         UserIdentification entity = userIdentificationMapper.fromCreateRequestToEntity(request);
-        entity.setUser(getUserById(request.getUserId()));
+        User currentUser = getCurrentSessionUser();
+        entity.setUser(currentUser);
 
-        if (request.getVerifiedById() != null) {
-            entity.setVerifiedBy(getUserById(request.getVerifiedById()));
-        }
         entity.setState(BaseConstant.USER_IDENTIFICATION_STATE_PENDING);
 
-        return userIdentificationMapper.fromEntityToDto(userIdentificationRepository.save(entity));
+        UserIdentification saved = userIdentificationRepository.save(entity);
+
+        createLog(saved, currentUser, "Khởi tạo yêu cầu định danh mới", saved.getState());
+
+        return userIdentificationMapper.fromEntityToDto(saved);
     }
 
     @Override
     @Transactional
     public UserIdentificationDto update(UpdateUserIdentificationRequest request) {
-        UserIdentification entity = userIdentificationRepository.findById(request.getId())
+        // 1. Tìm entity và fetch luôn User + Account để tránh Lazy Loading
+        UserIdentification entity = userIdentificationRepository.findByIdWithUser(request.getId())
                 .orElseThrow(() -> new NotFoundException("User identification not found", ErrorCode.USER_IDENTIFICATION_ERROR_NOT_FOUND));
 
-        if (request.getUserId() != null) {
-            if (userIdentificationRepository.existsByUserIdAndIdNot(request.getUserId(), request.getId())) {
-                throw new BadRequestException("User already has identification", ErrorCode.USER_IDENTIFICATION_ERROR_USER_ALREADY_LINKED);
-            }
-            entity.setUser(getUserById(request.getUserId()));
+        Long currentAccountId = getCurrentUser();
+        User currentUser = getCurrentSessionUser();
+
+        if (entity.getUser() == null || entity.getUser().getAccount() == null ||
+                !entity.getUser().getAccount().getId().equals(currentAccountId)) {
+            throw new BadRequestException("You don't have permission to update this identification",
+                    ErrorCode.USER_IDENTIFICATION_ERROR_PERMISSION_DENIED);
         }
 
-        if (request.getVerifiedById() != null) {
-            entity.setVerifiedBy(getUserById(request.getVerifiedById()));
+        if (userIdentificationRepository.existsByUserAccountIdAndTypeAndIdNot(currentAccountId, request.getType(), request.getId())) {
+            throw new BadRequestException("User already has another identification of this type",
+                    ErrorCode.USER_IDENTIFICATION_ERROR_USER_ALREADY_LINKED);
         }
 
         userIdentificationMapper.fromUpdateRequestToEntity(request, entity);
-        return userIdentificationMapper.fromEntityToDto(userIdentificationRepository.save(entity));
+        entity.setState(BaseConstant.USER_IDENTIFICATION_STATE_PENDING);
+
+        UserIdentification saved = userIdentificationRepository.save(entity);
+        createLog(saved, currentUser, "Cập nhật thông tin định danh", saved.getState());
+
+        return userIdentificationMapper.fromEntityToDto(saved);
     }
 
     @Override
@@ -159,7 +170,13 @@ public class UserIdentificationServiceImpl extends ABasicService implements User
         entity.setVerifiedBy(currentUser);
         UserIdentification saved = userIdentificationRepository.save(entity);
 
-        createLog(saved, currentUser, request.getReason(), request.getState());
+        String reason = request.getReason();
+        if (BaseConstant.USER_IDENTIFICATION_STATE_VERIFIED.equals(request.getState())) {
+            if (reason == null || reason.trim().isEmpty()) {
+                reason = "Xác thực định danh thành công";
+            }
+        }
+        createLog(saved, currentUser, reason, request.getState());
         return userIdentificationMapper.fromEntityToDto(saved);
     }
 

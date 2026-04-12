@@ -64,7 +64,7 @@ public class UserIdentificationController extends ABasicController {
         return makeSuccessResponse(userIdentificationService.list(criteria, pageable), "Get user identification list successfully");
     }
 
-    @GetMapping(value = "/user-identification/logs", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/logs", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('U_ID_LOG_L')")
     public ApiResponse<ResponseListDto<List<UserIdentificationLogDto>>> listLogs(UserIdentificationLogCriteria criteria, Pageable pageable) {
         return makeSuccessResponse(userIdentificationService.listLogs(criteria, pageable), "Get user identification log list successfully");
