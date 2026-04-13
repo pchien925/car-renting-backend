@@ -16,6 +16,10 @@ public class BaseConstant {
     public static final Integer STATUS_LOCK = -1;
     public static final Integer STATUS_DELETE = -2;
 
+    public static final Integer REGISTRATION_PENDING = 1;
+    public static final Integer REGISTRATION_VERIFIED = 2;
+    public static final Integer REGISTRATION_REJECTED = 3;
+
     public static final int LOCATION_KIND_PROVINCE = 1; // Tỉnh / Thành phố
     public static final int LOCATION_KIND_DISTRICT = 2; // Quận / Huyện
     public static final int LOCATION_KIND_WARD = 3;
@@ -36,4 +40,15 @@ public class BaseConstant {
     public static final String SETTING_DATA_TYPE_RICH_TEXT = "richText";
     public static final String SETTING_DATA_TYPE_JSON = "json";
     public static final String SETTING_DATA_TYPE_FILE = "file";
+
+    public static final Integer CAR_DOCUMENT_TYPE_REGISTRATION = 1;
+    public static final Integer CAR_DOCUMENT_TYPE_INSPECTION = 2;
+
+    public static final Integer CAR_FUEL_TYPE_GASOLINE = 1;
+    public static final Integer CAR_FUEL_TYPE_DIESEL = 2;
+    public static final Integer CAR_FUEL_TYPE_ELECTRIC = 3;
+    public static final Integer CAR_FUEL_TYPE_HYBRID = 4;
+
+    public static final Integer CAR_TRANSMISSION_TYPE_MANUAL = 1;
+    public static final Integer CAR_TRANSMISSION_TYPE_AUTOMATIC = 2;
 }

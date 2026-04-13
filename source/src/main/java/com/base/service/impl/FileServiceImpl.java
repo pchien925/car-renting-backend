@@ -24,12 +24,11 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
 import java.util.Objects;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class FileServiceImpl extends ABasicService implements FileService {
-    protected static final String[] UPLOAD_TYPES = new String[]{"LOGO", "AVATAR","IMAGE", "VIDEO", "DOCUMENT"};
+    protected static final String[] UPLOAD_TYPES = new String[]{"LOGO", "AVATAR","IMAGE", "VIDEO", "DOCUMENT", "FEATURE"};
 
     @Value("${file.upload-dir}")
     private String rootDirectory;

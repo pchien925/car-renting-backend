@@ -63,6 +63,7 @@ public class UserDetailServiceImpl implements UserDetailsService {
         account.getRole().getPermissions().stream()
                 .filter(p -> p.getPCode() != null)
                 .forEach(p -> roles.add(p.getPCode()));
+        log.debug("Roles: {}", roles);
 
         return roles.stream().map(role -> new SimpleGrantedAuthority(role.toUpperCase())).collect(Collectors.toSet());
     }
