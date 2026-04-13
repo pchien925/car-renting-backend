@@ -49,9 +49,9 @@ public class ErrorCode {
     /**
      * Starting error code location
      * */
-    public static final String LOCATION_ERROR_NOT_FOUND = "ERROR-LOCATION-0000";
-    public static final String LOCATION_ERROR_EXISTED = "ERROR-LOCATION-0001";
-    public static final String LOCATION_ERROR_INVALID = "ERROR-LOCATION-0002";
+    public static final String ADMINISTRATIVE_AREA_ERROR_NOT_FOUND = "ERROR-LOCATION-0000";
+    public static final String ADMINISTRATIVE_AREA_ERROR_EXISTED = "ERROR-LOCATION-0001";
+    public static final String ADMINISTRATIVE_AREA_ERROR_INVALID = "ERROR-LOCATION-0002";
 
     /**
      * Authentication error code
@@ -96,4 +96,14 @@ public class ErrorCode {
     public static final String SETTING_ERROR_NOT_FOUND = "ERROR-SETTING-0000";
     public static final String SETTING_ERROR_CANNOT_DELETE_SYSTEM = "ERROR-SETTING-0001";
     public static final String SETTING_ERROR_EXISTED_ROLE_NAME_AND_KEY_NAME = "ERROR-SETTING-0004";
+
+    public static final String FEATURE_ERROR_NOT_FOUND = "ERROR-FEATURE-0000";
+
+    public static final String USER_IDENTIFICATION_ERROR_NOT_FOUND = "ERROR-USER-IDENTIFICATION-0000";
+    public static final String USER_IDENTIFICATION_ERROR_USER_ALREADY_LINKED = "ERROR-USER-IDENTIFICATION-0001";
+    public static final String USER_IDENTIFICATION_ERROR_ALREADY_EXISTS = "ERROR-USER-IDENTIFICATION-0002";
+    public static final String USER_IDENTIFICATION_ERROR_INVALID_STATE = "ERROR-USER-IDENTIFICATION-0003";
+    public static final String USER_IDENTIFICATION_ERROR_PERMISSION_DENIED = "ERROR-USER-IDENTIFICATION-0004";
+
+    public static final String USER_IDENTIFICATION_LOG_ERROR_NOT_FOUND = "ERROR-USER-IDENTIFICATION-LOG-0000";
 }

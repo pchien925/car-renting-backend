@@ -6,10 +6,10 @@ import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 
 @Entity
-@Table(name = TablePrefix.PREFIX_TABLE + "location")
+@Table(name = TablePrefix.PREFIX_TABLE + "administrative_area")
 @Getter
 @Setter
-public class Location extends Auditable<String> {
+public class AdministrativeArea extends Auditable<String> {
     @Id
     @GenericGenerator(name = "idGenerator", strategy = "com.base.service.id.IdGenerator")
     @GeneratedValue(generator = "idGenerator")
@@ -26,5 +26,5 @@ public class Location extends Auditable<String> {
 
     @ManyToOne
     @JoinColumn(name = "parent_id")
-    private Location parent;
+    private AdministrativeArea parent;
 }

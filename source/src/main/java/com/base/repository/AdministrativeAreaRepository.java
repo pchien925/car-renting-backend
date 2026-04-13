@@ -1,0 +1,13 @@
+package com.base.repository;
+
+import com.base.model.AdministrativeArea;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface AdministrativeAreaRepository extends JpaRepository<AdministrativeArea, Long>, JpaSpecificationExecutor<AdministrativeArea> {
+    Optional<AdministrativeArea> findFirstByPostalCode(String postalCode);
+}

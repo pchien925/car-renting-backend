@@ -1,0 +1,258 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260411-uid-01">
+        <createTable tableName="db_base_user_identification">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_user_identificationPK"/>
+            </column>
+            <column name="number" type="VARCHAR(50)"/>
+            <column name="type" type="INT"/>
+            <column name="full_name" type="VARCHAR(255)"/>
+            <column name="dob" type="DATE"/>
+            <column name="image_front" type="TEXT"/>
+            <column name="image_back" type="TEXT"/>
+            <column name="verified_by_id" type="BIGINT"/>
+            <column name="expiry_date" type="DATE"/>
+            <column name="state" type="INT"/>
+            <column name="user_id" type="BIGINT" />
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_user_identification"
+                                 baseColumnNames="user_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_uid_user"/>
+        <addUniqueConstraint tableName="db_base_user_identification"
+                             columnNames="user_id, type"
+                             constraintName="uq_uid_user_type"/>
+        <addForeignKeyConstraint baseTableName="db_base_user_identification"
+                                 baseColumnNames="verified_by_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_uid_verifier"/>
+    </changeSet>
+
+    <changeSet author="base" id="20260411-uid-02">
+        <createTable tableName="db_base_user_identification_log">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_user_identification_logPK"/>
+            </column>
+            <column name="license_id" type="BIGINT"/>
+            <column name="change_by_id" type="BIGINT"/>
+            <column name="reason" type="TEXT"/>
+            <column name="state" type="INT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_user_identification_log"
+                                 baseColumnNames="license_id"
+                                 referencedTableName="db_base_user_identification"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_log_uid"/>
+        <addForeignKeyConstraint baseTableName="db_base_user_identification_log"
+                                 baseColumnNames="change_by_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_log_user"/>
+    </changeSet>
+
+    <changeSet author="copilot" id="20260411-uid-03">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911100000000001"/>
+            <column name="name" value="Create user identification"/>
+            <column name="action" value="/v1/user-identification/create"/>
+            <column name="description" value="Create user identification"/>
+            <column name="name_group" value="UserIdentification"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="U_ID_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911100000000002"/>
+            <column name="name" value="Get user identification"/>
+            <column name="action" value="/v1/user-identification/get"/>
+            <column name="description" value="Get user identification"/>
+            <column name="name_group" value="UserIdentification"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="U_ID_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911100000000003"/>
+            <column name="name" value="Update user identification"/>
+            <column name="action" value="/v1/user-identification/update"/>
+            <column name="description" value="Update user identification"/>
+            <column name="name_group" value="UserIdentification"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="U_ID_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911100000000004"/>
+            <column name="name" value="Delete user identification"/>
+            <column name="action" value="/v1/user-identification/delete"/>
+            <column name="description" value="Delete user identification"/>
+            <column name="name_group" value="UserIdentification"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="U_ID_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911100000000005"/>
+            <column name="name" value="Read user identification"/>
+            <column name="action" value="/v1/user-identification/list"/>
+            <column name="description" value="Read user identification"/>
+            <column name="name_group" value="UserIdentification"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="U_ID_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911100000000021"/>
+            <column name="name" value="List unverified users"/>
+            <column name="action" value="/v1/user-identification/unverified-users"/>
+            <column name="p_code" value="U_ID_UN_U"/>
+            <column name="name_group" value="UserIdentification"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911100000000022"/>
+            <column name="name" value="Verify user identification"/>
+            <column name="action" value="/v1/user-identification/verify"/>
+            <column name="p_code" value="U_ID_VE"/>
+            <column name="name_group" value="UserIdentification"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911100000000023"/>
+            <column name="name" value="List users"/>
+            <column name="action" value="/v1/user-identification/users"/>
+            <column name="p_code" value="U_ID_U"/>
+            <column name="name_group" value="UserIdentification"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2020-06-24T02:14:55"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2020-06-24T02:14:55"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911100000000012"/>
+            <column name="name" value="Get user identification log"/>
+            <column name="action" value="/v1/user-identification/logs"/>
+            <column name="description" value="Get user identification log"/>
+            <column name="name_group" value="UserIdentificationLog"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="U_ID_LOG_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-11T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-11T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="copilot" id="20260411-uid-04">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911100000000001"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911100000000002"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911100000000003"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911100000000004"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911100000000005"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911100000000021"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911100000000022"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911100000000023"/>
+        </insert>
+
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911100000000012"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
+
+
+
+

@@ -1,5 +1,6 @@
 package com.base.service;
 
+import com.base.constant.BaseConstant;
 import com.base.jwt.UserBaseJwt;
 import com.base.service.impl.UserDetailServiceImpl;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +35,38 @@ public abstract class ABasicService {
         UserBaseJwt userBaseJwt = userService.getAddInfoFromToken();
         if (userBaseJwt != null) {
             return userBaseJwt.getIsSuperAdmin();
+        }
+        return false;
+    }
+
+    public boolean isAdmin() {
+        UserBaseJwt userBaseJwt = getSessionFromToken();
+        if (userBaseJwt != null) {
+            return BaseConstant.USER_KIND_ADMIN.equals(userBaseJwt.getUserKind());
+        }
+        return false;
+    }
+
+    public boolean isStaff() {
+        UserBaseJwt userBaseJwt = getSessionFromToken();
+        if (userBaseJwt != null) {
+            return BaseConstant.USER_KIND_STAFF.equals(userBaseJwt.getUserKind());
+        }
+        return false;
+    }
+
+    public boolean isOwner() {
+        UserBaseJwt userBaseJwt = getSessionFromToken();
+        if (userBaseJwt != null) {
+            return BaseConstant.USER_KIND_OWNER.equals(userBaseJwt.getUserKind());
+        }
+        return false;
+    }
+
+    public boolean isRenter() {
+        UserBaseJwt userBaseJwt = getSessionFromToken();
+        if (userBaseJwt != null) {
+            return BaseConstant.USER_KIND_RENTER.equals(userBaseJwt.getUserKind());
         }
         return false;
     }
