@@ -1,0 +1,292 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="base" id="20260411-110">
+        <createTable tableName="db_base_car_brands">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="logo_url" type="VARCHAR(255)"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="20260411-111">
+        <createTable tableName="db_base_car_models">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="seat_count" type="VARCHAR(255)"/>
+            <column name="brand_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="brand_id"
+                                 baseTableName="db_base_car_models"
+                                 constraintName="FK_car_model_brand"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_car_brands"/>
+        <createIndex indexName="IDX_car_model_brand_id" tableName="db_base_car_models">
+            <column name="brand_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="base" id="20260411-112">
+        <createTable tableName="db_base_car_feature">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(255)"/>
+            <column name="logo_url" type="VARCHAR(255)"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="20260411-116">
+        <createTable tableName="db_base_car_document">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="image_front" type="VARCHAR(255)"/>
+            <column name="image_back" type="VARCHAR(255)"/>
+            <column name="expiry_date" type="DATE"/>
+            <column name="type" type="INT"/>
+            <column name="document_status" type="INT" defaultValueNumeric="1"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="base" id="20260411-113">
+        <createTable tableName="db_base_car">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="plate_number" type="VARCHAR(255)"/>
+            <column name="color" type="VARCHAR(255)"/>
+            <column name="year_produced" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(255)"/>
+            <column name="is_driver_rent" type="BIT(1)" defaultValueBoolean="false"/>
+            <column name="fuel_consumption" type="DECIMAL(19,2)"/>
+            <column name="transmission_type" type="INT"/>
+            <column name="fuel_type" type="INT"/>
+            <column name="car_document_id" type="BIGINT"/>
+            <column name="model_id" type="BIGINT"/>
+            <column name="owner_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="model_id"
+                                 baseTableName="db_base_car"
+                                 constraintName="FK_car_model"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_car_models"/>
+        <addForeignKeyConstraint baseColumnNames="owner_id"
+                                 baseTableName="db_base_car"
+                                 constraintName="FK_car_owner"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_user"/>
+        <addForeignKeyConstraint baseColumnNames="car_document_id"
+                                 baseTableName="db_base_car"
+                                 constraintName="FK_car_car_document"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_car_document"/>
+        <addUniqueConstraint columnNames="car_document_id"
+                             constraintName="UC_car_car_document_id"
+                             tableName="db_base_car"/>
+        <createIndex indexName="IDX_car_model_id" tableName="db_base_car">
+            <column name="model_id"/>
+        </createIndex>
+        <createIndex indexName="IDX_car_owner_id" tableName="db_base_car">
+            <column name="owner_id"/>
+        </createIndex>
+        <createIndex indexName="IDX_car_car_document_id" tableName="db_base_car">
+            <column name="car_document_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="base" id="20260411-114">
+        <createTable tableName="db_base_car_pricing">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="daily_rate" type="DECIMAL(19,2)"/>
+            <column name="weekend_rate" type="DECIMAL(19,2)"/>
+            <column name="security_deposit" type="DECIMAL(19,2)"/>
+            <column name="start_date" type="DATE"/>
+            <column name="is_active" type="BIT(1)" defaultValueBoolean="true"/>
+            <column name="car_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="car_id"
+                                 baseTableName="db_base_car_pricing"
+                                 constraintName="FK_car_pricing_car"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_car"/>
+        <createIndex indexName="IDX_car_pricing_car_id" tableName="db_base_car_pricing">
+            <column name="car_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="base" id="20260411-115">
+        <createTable tableName="db_base_car_images">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="image_url" type="VARCHAR(255)"/>
+            <column name="is_thumbnail" type="BIT(1)"/>
+            <column name="car_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="car_id"
+                                 baseTableName="db_base_car_images"
+                                 constraintName="FK_car_image_car"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_car"/>
+        <createIndex indexName="IDX_car_image_car_id" tableName="db_base_car_images">
+            <column name="car_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="base" id="20260411-117">
+        <createTable tableName="db_base_car_calendar_exception">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="start_date" type="DATE"/>
+            <column name="end_date" type="DATE"/>
+            <column name="reason" type="VARCHAR(255)"/>
+            <column name="car_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="car_id"
+                                 baseTableName="db_base_car_calendar_exception"
+                                 constraintName="FK_car_calendar_exception_car"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_car"/>
+        <createIndex indexName="IDX_car_calendar_exception_car_id" tableName="db_base_car_calendar_exception">
+            <column name="car_id"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="base" id="20260411-118">
+        <createTable tableName="db_base_car_feature_map">
+            <column name="car_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="feature_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="car_id"
+                                 baseTableName="db_base_car_feature_map"
+                                 constraintName="FK_car_feature_map_car"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_car"/>
+        <addForeignKeyConstraint baseColumnNames="feature_id"
+                                 baseTableName="db_base_car_feature_map"
+                                 constraintName="FK_car_feature_map_feature"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_car_feature"/>
+        <addUniqueConstraint columnNames="car_id, feature_id"
+                             constraintName="UC_car_feature_map_car_feature"
+                             tableName="db_base_car_feature_map"/>
+        <createIndex indexName="IDX_car_feature_map_car_id" tableName="db_base_car_feature_map">
+            <column name="car_id"/>
+        </createIndex>
+        <createIndex indexName="IDX_car_feature_map_feature_id" tableName="db_base_car_feature_map">
+            <column name="feature_id"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

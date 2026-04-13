@@ -53,6 +53,7 @@ public class AuthServiceImpl extends ABasicService implements AuthService {
         Account account = new Account();
         account.setPassword(passwordEncoder.encode(request.getPassword()));
         account.setEmail(request.getEmail());
+        account.setUsername(request.getUserName());
         account.setIsSuperAdmin(false);
         account.setRole(role);
 

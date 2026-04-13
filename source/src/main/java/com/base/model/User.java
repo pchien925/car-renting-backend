@@ -35,6 +35,10 @@ public class User extends Auditable<String>{
     @JoinColumn(name = "account_id")
     private Account account;
 
+
+    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<Car> cars;
+
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<UserIdentification> identifications;
 }

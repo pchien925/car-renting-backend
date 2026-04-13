@@ -99,6 +99,7 @@ public class CustomOAuth2TokenCustomizer implements org.springframework.security
             String permission = "<>";
             Integer userKind = accountForTokenDto.getKind(); // kind user là admin hay là gì
             Boolean isSuperAdmin = accountForTokenDto.getIsSuperAdmin();
+            String username = accountForTokenDto.getUsername();
             additionalInfo.put("user_id", accountId);
             additionalInfo.put("user_name", email);
             additionalInfo.put("email", email);
@@ -110,7 +111,7 @@ public class CustomOAuth2TokenCustomizer implements org.springframework.security
                     + kind + DELIM
                     + permission + DELIM
                     + userKind + DELIM
-                    + email + DELIM
+                    + (username != null ? username : email) + DELIM
                     + isSuperAdmin);
             additionalInfo.put("additional_info", additionalInfoStr);
         }

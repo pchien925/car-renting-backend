@@ -127,6 +127,7 @@
             </column>
             <column name="address" type="VARCHAR(255)"/>
             <column name="name" type="VARCHAR(255)"/>
+            <column name="phone" type="VARCHAR(255)"/>
             <column name="province_id" type="BIGINT"/>
             <column name="district_id" type="BIGINT"/>
             <column name="ward_id" type="BIGINT"/>
@@ -1326,7 +1327,9 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_settingPK"/>
             </column>
             <column name="group_name" type="VARCHAR(255)"/>
-            <column name="key_name" type="VARCHAR(255)"/>
+            <column name="key_name" type="VARCHAR(255)">
+                <constraints unique="true"/>
+            </column>
             <column name="value_data" type="TEXT"/>
             <column name="data_type" type="VARCHAR(255)"/>
             <column name="is_system" type="BIT"/>
