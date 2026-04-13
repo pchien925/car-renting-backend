@@ -40,4 +40,15 @@ public class BaseConstant {
     public static final String SETTING_DATA_TYPE_RICH_TEXT = "richText";
     public static final String SETTING_DATA_TYPE_JSON = "json";
     public static final String SETTING_DATA_TYPE_FILE = "file";
+
+    public static final Integer CAR_DOCUMENT_TYPE_REGISTRATION = 1;
+    public static final Integer CAR_DOCUMENT_TYPE_INSPECTION = 2;
+
+    public static final Integer CAR_FUEL_TYPE_GASOLINE = 1;
+    public static final Integer CAR_FUEL_TYPE_DIESEL = 2;
+    public static final Integer CAR_FUEL_TYPE_ELECTRIC = 3;
+    public static final Integer CAR_FUEL_TYPE_HYBRID = 4;
+
+    public static final Integer CAR_TRANSMISSION_TYPE_MANUAL = 1;
+    public static final Integer CAR_TRANSMISSION_TYPE_AUTOMATIC = 2;
 }

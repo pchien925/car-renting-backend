@@ -7,9 +7,6 @@ import java.util.HashSet;
 
 import org.springframework.stereotype.Service;
 
-import com.base.constant.car.CarDocumentType;
-import com.base.constant.car.CarFuelType;
-import com.base.constant.car.CarTransmissionType;
 import com.base.exception.BadRequestException;
 import com.base.model.Car;
 import com.base.model.CarDocument;
@@ -49,8 +46,8 @@ public class CarServiceImpl implements CarService {
                 .description(request.description())
                 .isDriverRent(request.isDriverRent())
                 .fuelConsumption(request.fuelConsumption())
-                .transmissionType(CarTransmissionType.fromValue(request.transmission()))
-                .fuelType(CarFuelType.fromValue(request.fuelType()))
+                .transmissionType(request.transmission())
+                .fuelType(request.fuelType())
                 .carPricing(new ArrayList<>())
                 .images(new ArrayList<>())
                 .features(new HashSet<>())
@@ -112,7 +109,7 @@ public class CarServiceImpl implements CarService {
                 .imageFront(imageFrontUrl)
                 .imageBack(imageBackUrl)
                 .expiryDate(LocalDate.parse(request.carDocument().expiredDate()))
-                .type(CarDocumentType.fromValue(request.carDocument().type()))
+                .type(request.carDocument().type())
                 .build());
 
         carRepository.save(car);

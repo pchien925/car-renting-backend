@@ -8,14 +8,10 @@ import java.util.Set;
 
 import org.hibernate.annotations.ColumnDefault;
 
-import com.base.constant.car.CarFuelType;
-import com.base.constant.car.CarTransmissionType;
 import com.base.service.id.SnowFlakeIdGenerator;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
@@ -59,11 +55,9 @@ public class Car extends Auditable<String> {
 
     BigDecimal fuelConsumption;
 
-    @Enumerated(EnumType.ORDINAL)
-    CarTransmissionType transmissionType;
+    Integer transmissionType;
     
-    @Enumerated(EnumType.ORDINAL)
-    CarFuelType fuelType;
+    Integer fuelType;
 
     @ManyToOne
     @JoinColumn(name = "model_id")

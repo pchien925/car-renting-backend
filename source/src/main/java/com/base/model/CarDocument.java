@@ -4,7 +4,6 @@ import java.time.LocalDate;
 
 import org.hibernate.annotations.ColumnDefault;
 
-import com.base.constant.car.CarDocumentType;
 import com.base.service.id.SnowFlakeIdGenerator;
 
 import jakarta.persistence.Entity;
@@ -39,8 +38,7 @@ public class CarDocument extends Auditable<String> {
 
     private LocalDate expiryDate;
 
-    @Enumerated(EnumType.ORDINAL)
-    private CarDocumentType type;
+    private Integer type;
 
     @ColumnDefault("1")
     private Integer documentStatus;
