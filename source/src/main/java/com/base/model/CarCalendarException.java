@@ -1,31 +1,31 @@
 package com.base.model;
 
-import java.time.LocalDate;
-
 import com.base.service.id.SnowFlakeIdGenerator;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
-import lombok.AccessLevel;
-import lombok.Data;
+import jakarta.persistence.*;
+import lombok.*;
 import lombok.experimental.FieldDefaults;
+
+import java.util.Date;
 
 @Entity
 @Table(name = TablePrefix.PREFIX_TABLE + "car_calendar_exception")
-@Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class CarCalendarException {
     
     @Id
     @SnowFlakeIdGenerator
     Long id;
 
-    LocalDate startDate;
+    @Column(name = "start_date")
+    Date startDate;
 
-    LocalDate endDate;
+    @Column(name = "end_date")
+    Date endDate;
 
     String reason;
 

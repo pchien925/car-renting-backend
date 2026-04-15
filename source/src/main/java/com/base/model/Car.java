@@ -2,23 +2,27 @@ package com.base.model;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.GenericGenerator;
 
 import com.base.service.id.SnowFlakeIdGenerator;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -42,21 +46,27 @@ public class Car extends Auditable<String> {
     @SnowFlakeIdGenerator
     Long id;
 
+    @Column(name = "plate_number")
     String plateNumber;
 
     String color;
 
+    @Column(name = "year_produced")
     String yearProduced;
 
     String description;
 
     @ColumnDefault("false")
+    @Column(name = "is_driver_rent")
     Boolean isDriverRent;
 
+    @Column(name = "fuel_consumption")
     BigDecimal fuelConsumption;
 
+    @Column(name = "transmission_type")
     Integer transmissionType;
     
+    @Column(name = "fuel_type")
     Integer fuelType;
 
     @ManyToOne
@@ -79,9 +89,9 @@ public class Car extends Auditable<String> {
     @JoinColumn(name = "car_id")
     List<CarImage> images = new ArrayList<>();
 
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "car_document_id")
-    CarDocument carDocument;
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "car_id")
+    List<CarDocument> carDocuments = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "owner_id")

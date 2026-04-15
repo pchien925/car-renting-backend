@@ -3,7 +3,7 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet author="base" id="20260411-uid-01">
+    <changeSet author="base" id="20260411-001">
         <createTable tableName="db_base_user_identification">
             <column name="id" type="BIGINT">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_user_identificationPK"/>
@@ -50,7 +50,7 @@
                                  constraintName="fk_uid_verifier"/>
     </changeSet>
 
-    <changeSet author="base" id="20260411-uid-02">
+    <changeSet author="base" id="20260411-002">
         <createTable tableName="db_base_user_identification_log">
             <column name="id" type="BIGINT">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_user_identification_logPK"/>
@@ -88,7 +88,7 @@
                                  constraintName="fk_log_user"/>
     </changeSet>
 
-    <changeSet author="copilot" id="20260411-uid-03">
+    <changeSet author="base" id="20260411-003">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911100000000001"/>
             <column name="name" value="Create user identification"/>
@@ -212,7 +212,7 @@
         </insert>
     </changeSet>
 
-    <changeSet author="copilot" id="20260411-uid-04">
+    <changeSet author="base" id="20260411-004">
         <insert tableName="db_base_role_permission">
             <column name="role_id" valueNumeric="15"/>
             <column name="permission_id" valueNumeric="8911100000000001"/>

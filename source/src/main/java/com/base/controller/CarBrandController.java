@@ -1,43 +1,67 @@
 package com.base.controller;
 
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.base.dto.ApiResponse;
+import com.base.dto.ResponseListDto;
 import com.base.dto.car.CarBrandDto;
+import com.base.model.criteria.CarBrandCriteria;
+import com.base.request.car.CarBrandCreateRequest;
 import com.base.request.car.CarModelCreateRequest;
+import com.base.request.car.UpdateCarBrandRequest;
 import com.base.service.CarBrandService;
 import com.base.service.CarModelService;
 
 import jakarta.validation.Valid;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+
+import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/car-brands")
+@RequestMapping("/api/v1/car-brand")
 @RequiredArgsConstructor
-@Slf4j
 public class CarBrandController extends ABasicController {
 
     private final CarBrandService carBrandService;
-    private final CarModelService carModelService;
-    
-    @PostMapping(value = "/create", consumes = MediaType.MULTIPART_FORM_DATA_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ApiResponse<String> create(@Valid CarBrandDto request) {
-        carBrandService.createCarBrand(request);
-        return makeSuccessResponse("Car brand created successfully.");
+
+    @PostMapping(value = "/create", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('CAR_BRA_C')")
+    public ApiResponse<CarBrandDto> create(@Valid @RequestBody CarBrandCreateRequest request) {
+        return makeSuccessResponse(carBrandService.createCarBrand(request), "Create car brand successfully");
     }
 
-    @PostMapping(value = "/{id}/models/create", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ApiResponse<String> createCarModel(@PathVariable String id, @Valid @RequestBody CarModelCreateRequest request) {
-        carModelService.createCarModel(id, request);
-        return makeSuccessResponse("Car models created successfully.");
+    @GetMapping(value = "/get/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('CAR_BRA_V')")
+    public ApiResponse<CarBrandDto> get(@PathVariable("id") Long id) {
+        return makeSuccessResponse(carBrandService.getById(id), "Get car brand successfully");
     }
 
+    @PutMapping(value = "/update", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('CAR_BRA_U')")
+    public ApiResponse<CarBrandDto> update(@Valid @RequestBody UpdateCarBrandRequest request) {
+        return makeSuccessResponse(carBrandService.update(request), "Update car brand successfully");
+    }
+
+    @DeleteMapping(value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('CAR_BRA_D')")
+    public ApiResponse<String> delete(@PathVariable("id") Long id) {
+        carBrandService.delete(id);
+        return makeSuccessResponse("Delete car brand successfully");
+    }
+
+    @GetMapping(value = "/list", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('CAR_BRA_L')")
+    public ApiResponse<ResponseListDto<List<CarBrandDto>>> list(CarBrandCriteria criteria, Pageable pageable) {
+        return makeSuccessResponse(carBrandService.list(criteria, pageable), "Get car brand list successfully");
+    }
+
+    @GetMapping(value = "/auto-complete", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('CAR_BRA_AC')")
+    public ApiResponse<ResponseListDto<List<CarBrandDto>>> autoComplete(CarBrandCriteria criteria) {
+        return makeSuccessResponse(carBrandService.autoComplete(criteria), "Get car brand auto-complete successfully");
+    }
 }

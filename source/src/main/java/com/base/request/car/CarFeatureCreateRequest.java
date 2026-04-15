@@ -1,9 +1,20 @@
 package com.base.request.car;
 
-import org.springframework.web.multipart.MultipartFile;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
 
-public record CarFeatureCreateRequest (
-    String name,
-    String description,
-    MultipartFile logo
-) {}
+@Getter
+public class CarFeatureCreateRequest {
+    @NotBlank(message = "Name cannot be blank")
+    @Size(max = 255, message = "Name must be less than or equal to 255 characters")
+    private String name;
+
+    @NotBlank(message = "Description cannot be blank")
+    @Size(max = 255, message = "Description must be less than or equal to 255 characters")
+    private String description;
+
+    @NotBlank(message = "Logo URL cannot be blank")
+    @Size(max = 255, message = "Logo URL must be less than or equal to 255 characters")
+    private String logoUrl;
+}
