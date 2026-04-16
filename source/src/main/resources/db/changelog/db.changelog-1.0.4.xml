@@ -1,0 +1,300 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260414-uid-01">
+        <createTable tableName="db_base_promotion">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_promotionPK"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="description" type="TEXT"/>
+            <column name="discount_type" type="INT"/>
+            <column name="discount_value" type="DECIMAL(19,2)"/>
+            <column name="max_discount" type="DECIMAL(19,2)"/>
+            <column name="limit_coupon" type="INT"/>
+            <column name="min_order_value" type="INT"/>
+            <column name="start_date" type="DATE"/>
+            <column name="end_date" type="DATE"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="base" id="20260414-uid-02">
+        <createTable tableName="db_base_coupon">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_couponPK"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="promotion_id" type="BIGINT"/>
+            <column name="user_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_coupon"
+                                 baseColumnNames="promotion_id"
+                                 referencedTableName="db_base_promotion"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_coupon_promotion"/>
+
+        <addForeignKeyConstraint baseTableName="db_base_coupon"
+                                 baseColumnNames="user_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_coupon_user"/>
+    </changeSet>
+
+    <changeSet author="base" id="20260414-uid-03">
+        <createTable tableName="db_base_booking">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_bookingPK"/>
+            </column>
+            <column name="start_date" type="DATE"/>
+            <column name="end_date" type="DATE"/>
+            <column name="note" type="TEXT"/>
+            <column name="booking_status" type="INT"/>
+            <column name="deposit_amount" type="DECIMAL(19,2)"/>
+            <column name="total_amount" type="DECIMAL(19,2)"/>
+            <column name="coupon_id" type="BIGINT"/>
+            <column name="renter_id" type="BIGINT"/>
+            <column name="car_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_booking"
+                                 baseColumnNames="coupon_id"
+                                 referencedTableName="db_base_coupon"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_booking_coupon"/>
+        <addForeignKeyConstraint baseTableName="db_base_booking"
+                                 baseColumnNames="renter_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_booking_renter"/>
+        <addForeignKeyConstraint baseTableName="db_base_booking"
+                                 baseColumnNames="car_id"
+                                 referencedTableName="db_base_car"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_booking_car"/>
+
+        <addUniqueConstraint tableName="db_base_booking"
+                             columnNames="coupon_id"
+                             constraintName="UC_booking_coupon_id"/>
+
+        <createIndex indexName="IDX_booking_coupon_id" tableName="db_base_booking">
+            <column name="coupon_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="base" id="20260414-uid-04">
+        <createTable tableName="db_base_booking_history">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_booking_historyPK"/>
+            </column>
+            <column name="state" type="INT"/>
+            <column name="reason" type="TEXT"/>
+            <column name="booking_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_booking_history"
+                                 baseColumnNames="booking_id"
+                                 referencedTableName="db_base_booking"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_booking_history_booking"/>
+
+    </changeSet>
+
+    <changeSet author="base" id="20260414-uid-05">
+        <createTable tableName="db_base_handover_report">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_handover_reportPK"/>
+            </column>
+            <column name="report_type" type="INT"/>
+            <column name="odometer" type="INT"/>
+            <column name="fuel_level" type="INT"/>
+            <column name="note" type="TEXT"/>
+            <column name="booking_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_handover_report"
+                                 baseColumnNames="booking_id"
+                                 referencedTableName="db_base_booking"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_handover_report_booking"/>
+
+    </changeSet>
+
+    <changeSet author="base" id="20260414-uid-06">
+        <createTable tableName="db_base_handover_image">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_handover_imagePK"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="image_url" type="VARCHAR(255)"/>
+            <column name="report_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_handover_image"
+                                 baseColumnNames="report_id"
+                                 referencedTableName="db_base_handover_report"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_handover_image_report"/>
+
+    </changeSet>
+
+    <changeSet author="base" id="20260414-uid-07">
+        <createTable tableName="db_base_review">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_reviewPK"/>
+            </column>
+            <column name="car_rating" type="INT"/>
+            <column name="owner_rating" type="INT"/>
+            <column name="comment" type="TEXT"/>
+            <column name="booking_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_review"
+                                 baseColumnNames="booking_id"
+                                 referencedTableName="db_base_booking"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_review_booking"/>
+
+    </changeSet>
+
+    <changeSet author="base" id="20260414-uid-08">
+        <createTable tableName="db_base_transaction">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_transactionPK"/>
+            </column>
+            <column name="amount" type="DECIMAL(19,2)"/>
+            <column name="payment_gateway_code" type="VARCHAR(255)"/>
+            <column name="booking_id" type="BIGINT"/>
+            <column name="type" type="INT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_transaction"
+                                 baseColumnNames="booking_id"
+                                 referencedTableName="db_base_booking"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_transaction_booking"/>
+    </changeSet>
+
+</databaseChangeLog>

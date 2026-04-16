@@ -65,6 +65,7 @@ public class Car extends Auditable<String> {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "car_id")
+    @Builder.Default
     List<CarPricing> carPricing = new ArrayList<>();
 
     @ManyToMany
@@ -73,10 +74,12 @@ public class Car extends Auditable<String> {
         joinColumns = @JoinColumn(name = "car_id"),
         inverseJoinColumns = @JoinColumn(name = "feature_id")
     )
+    @Builder.Default
     Set<CarFeature> features = new HashSet<>();
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "car_id")
+    @Builder.Default
     List<CarImage> images = new ArrayList<>();
 
     @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
@@ -86,5 +89,8 @@ public class Car extends Auditable<String> {
     @ManyToOne
     @JoinColumn(name = "owner_id")
     User owner;
+
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<Booking> bookings;
     
 }
