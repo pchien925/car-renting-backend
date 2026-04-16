@@ -1,15 +1,29 @@
 package com.base.dto.car;
 
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import lombok.Data;
-import lombok.experimental.FieldDefaults;
+import com.base.validation.JsonWebString;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
-@FieldDefaults(level = lombok.AccessLevel.PRIVATE)
+import java.util.Date;
+
+@Getter
+@Setter
 public class CarModelDto {
-    @NotEmpty(message = "name is required")
-    String name;
-    @NotNull(message = "seat count is required")
-    String seatCount;
+    @JsonWebString
+    private Long id;
+
+    private String name;
+
+    private Integer seatCount;
+
+    private String imageUrl;
+
+    @JsonWebString
+    private Long brandId;
+
+    private Integer status;
+
+    private Date createdDate;
+
+    private Date modifiedDate;
 }

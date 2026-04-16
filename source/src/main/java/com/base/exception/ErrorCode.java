@@ -99,6 +99,9 @@ public class ErrorCode {
 
     public static final String FEATURE_ERROR_NOT_FOUND = "ERROR-FEATURE-0000";
 
+    public static final String CAR_NOT_FOUND = "ERROR-CAR-0000";
+    public static final String CAR_MODEL_NOT_FOUND = "ERROR-CAR-MODEL-0000";
+
     public static final String USER_IDENTIFICATION_ERROR_NOT_FOUND = "ERROR-USER-IDENTIFICATION-0000";
     public static final String USER_IDENTIFICATION_ERROR_USER_ALREADY_LINKED = "ERROR-USER-IDENTIFICATION-0001";
     public static final String USER_IDENTIFICATION_ERROR_ALREADY_EXISTS = "ERROR-USER-IDENTIFICATION-0002";

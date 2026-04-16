@@ -1,40 +1,96 @@
 package com.base.service.impl;
 
+import com.base.constant.BaseConstant;
+import com.base.dto.ResponseListDto;
+import com.base.dto.carFeature.CarFeatureDto;
+import com.base.exception.BadRequestException;
+import com.base.exception.ErrorCode;
+import com.base.exception.NotFoundException;
+import com.base.mapper.CarFeatureMapper;
 import org.springframework.stereotype.Service;
 
 import com.base.model.CarFeature;
+import com.base.model.criteria.CarFeatureCriteria;
+import com.base.repository.CarRepository;
 import com.base.repository.CarFeatureRepository;
 import com.base.request.car.CarFeatureCreateRequest;
-import com.base.request.file.UploadFileRequest;
+import com.base.request.car.UpdateCarFeatureRequest;
+import com.base.service.ABasicService;
 import com.base.service.CarFeatureService;
-import com.base.service.FileService;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j
-public class CarFeatureServiceImpl implements CarFeatureService {
+public class CarFeatureServiceImpl extends ABasicService implements CarFeatureService {
 
     private final CarFeatureRepository carFeatureRepository;
-    private final FileService fileService;
+    private final CarRepository carRepository;
+    private final CarFeatureMapper carFeatureMapper;
 
     @Override
-    public void createCarFeature(CarFeatureCreateRequest request) {
-
-        String logoUrl = fileService.storeFile(UploadFileRequest.builder()
-            .type("FEATURE")
-            .file(request.logo())
-            .build()).getFilePath();
-
-        CarFeature carFeature = CarFeature.builder()
-            .name(request.name())
-            .description(request.description())
-            .logoUrl(logoUrl)
-            .build();
-
-        carFeatureRepository.save(carFeature);
+    @Transactional
+    public CarFeatureDto create(CarFeatureCreateRequest request) {
+        CarFeature carFeature = carFeatureMapper.fromCreateRequestToEntity(request);
+        return carFeatureMapper.fromEntityToDto(carFeatureRepository.save(carFeature));
     }
-    
+
+    @Override
+    @Transactional
+    public CarFeatureDto update(UpdateCarFeatureRequest request) {
+        CarFeature carFeature = carFeatureRepository.findById(request.getId())
+                .orElseThrow(() -> new NotFoundException("Car feature not found", ErrorCode.FEATURE_ERROR_NOT_FOUND));
+
+        carFeatureMapper.fromUpdateRequestToEntity(request, carFeature);
+        return carFeatureMapper.fromEntityToDto(carFeatureRepository.save(carFeature));
+    }
+
+    @Override
+    public CarFeatureDto getById(Long id) {
+        return carFeatureRepository.findById(id)
+                .map(carFeatureMapper::fromEntityToDto)
+                .orElseThrow(() -> new NotFoundException("Car feature not found", ErrorCode.FEATURE_ERROR_NOT_FOUND));
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        CarFeature carFeature = carFeatureRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Car feature not found", ErrorCode.FEATURE_ERROR_NOT_FOUND));
+
+        if (carRepository.existsByFeatures_Id(id)) {
+            throw new BadRequestException("Cannot delete car feature that is in use", ErrorCode.ERROR_BAD_REQUEST);
+        }
+
+        carFeatureRepository.delete(carFeature);
+    }
+
+    @Override
+    public ResponseListDto<List<CarFeatureDto>> list(CarFeatureCriteria criteria, Pageable pageable) {
+        Page<CarFeature> page = carFeatureRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<CarFeatureDto>>builder()
+                .content(carFeatureMapper.fromEntityToDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+    @Override
+    public ResponseListDto<List<CarFeatureDto>> autoComplete(CarFeatureCriteria criteria) {
+        Pageable pageable = PageRequest.of(0, 10);
+        criteria.setStatus(BaseConstant.STATUS_ACTIVE);
+
+        Page<CarFeature> page = carFeatureRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<CarFeatureDto>>builder()
+                .content(carFeatureMapper.fromEntityToDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
 }

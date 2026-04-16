@@ -1,0 +1,650 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260414-001">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911200000000001"/>
+            <column name="name" value="Create car"/>
+            <column name="action" value="/v1/cars/create"/>
+            <column name="description" value="Create car"/>
+            <column name="name_group" value="Car"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-14T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-14T00:00:00"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911200000000002"/>
+            <column name="name" value="Get car"/>
+            <column name="action" value="/v1/cars/get"/>
+            <column name="description" value="Get car"/>
+            <column name="name_group" value="Car"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_R"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-14T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-14T00:00:00"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911200000000003"/>
+            <column name="name" value="Update car"/>
+            <column name="action" value="/v1/cars/update"/>
+            <column name="description" value="Update car"/>
+            <column name="name_group" value="Car"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-14T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-14T00:00:00"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911200000000004"/>
+            <column name="name" value="Delete car"/>
+            <column name="action" value="/v1/cars/delete"/>
+            <column name="description" value="Delete car"/>
+            <column name="name_group" value="Car"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-14T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-14T00:00:00"/>
+        </insert>
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911200000000005"/>
+            <column name="name" value="List car"/>
+            <column name="action" value="/v1/cars/list"/>
+            <column name="description" value="List car"/>
+            <column name="name_group" value="Car"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-14T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-14T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260414-002">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911200000000001"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911200000000002"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911200000000003"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911200000000004"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911200000000005"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="20260415-001">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911500000000001"/>
+            <column name="name" value="Create car feature"/>
+            <column name="action" value="/v1/car-feature/create"/>
+            <column name="description" value="Create car feature"/>
+            <column name="name_group" value="CarFeature"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_FEA_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911500000000002"/>
+            <column name="name" value="Get car feature"/>
+            <column name="action" value="/v1/car-feature/get"/>
+            <column name="description" value="Get car feature"/>
+            <column name="name_group" value="CarFeature"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_FEA_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911500000000003"/>
+            <column name="name" value="Update car feature"/>
+            <column name="action" value="/v1/car-feature/update"/>
+            <column name="description" value="Update car feature"/>
+            <column name="name_group" value="CarFeature"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_FEA_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911500000000004"/>
+            <column name="name" value="Delete car feature"/>
+            <column name="action" value="/v1/car-feature/delete"/>
+            <column name="description" value="Delete car feature"/>
+            <column name="name_group" value="CarFeature"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_FEA_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911500000000005"/>
+            <column name="name" value="List car feature"/>
+            <column name="action" value="/v1/car-feature/list"/>
+            <column name="description" value="List car feature"/>
+            <column name="name_group" value="CarFeature"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_FEA_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911500000000006"/>
+            <column name="name" value="Auto-complete car feature"/>
+            <column name="action" value="/v1/car-feature/auto-complete"/>
+            <column name="description" value="Auto-complete car feature"/>
+            <column name="name_group" value="CarFeature"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_FEA_AC"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260415-002">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911500000000001"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911500000000002"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911500000000003"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911500000000004"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911500000000005"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911500000000006"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="20260415-101">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911510000000001"/>
+            <column name="name" value="Create car model"/>
+            <column name="action" value="/v1/car-model/create"/>
+            <column name="description" value="Create car model"/>
+            <column name="name_group" value="CarModel"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_MOD_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911510000000002"/>
+            <column name="name" value="Get car model"/>
+            <column name="action" value="/v1/car-model/get"/>
+            <column name="description" value="Get car model"/>
+            <column name="name_group" value="CarModel"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_MOD_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911510000000003"/>
+            <column name="name" value="Update car model"/>
+            <column name="action" value="/v1/car-model/update"/>
+            <column name="description" value="Update car model"/>
+            <column name="name_group" value="CarModel"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_MOD_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911510000000004"/>
+            <column name="name" value="Delete car model"/>
+            <column name="action" value="/v1/car-model/delete"/>
+            <column name="description" value="Delete car model"/>
+            <column name="name_group" value="CarModel"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_MOD_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911510000000005"/>
+            <column name="name" value="List car model"/>
+            <column name="action" value="/v1/car-model/list"/>
+            <column name="description" value="List car model"/>
+            <column name="name_group" value="CarModel"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_MOD_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911510000000006"/>
+            <column name="name" value="Auto-complete car model"/>
+            <column name="action" value="/v1/car-model/auto-complete"/>
+            <column name="description" value="Auto-complete car model"/>
+            <column name="name_group" value="CarModel"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_MOD_AC"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260415-102">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911510000000001"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911510000000002"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911510000000003"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911510000000004"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911510000000005"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911510000000006"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="20260415-201">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911520000000001"/>
+            <column name="name" value="Create car brand"/>
+            <column name="action" value="/v1/car-brand/create"/>
+            <column name="description" value="Create car brand"/>
+            <column name="name_group" value="CarBrand"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_BRA_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911520000000002"/>
+            <column name="name" value="Get car brand"/>
+            <column name="action" value="/v1/car-brand/get"/>
+            <column name="description" value="Get car brand"/>
+            <column name="name_group" value="CarBrand"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_BRA_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911520000000003"/>
+            <column name="name" value="Update car brand"/>
+            <column name="action" value="/v1/car-brand/update"/>
+            <column name="description" value="Update car brand"/>
+            <column name="name_group" value="CarBrand"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_BRA_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911520000000004"/>
+            <column name="name" value="Delete car brand"/>
+            <column name="action" value="/v1/car-brand/delete"/>
+            <column name="description" value="Delete car brand"/>
+            <column name="name_group" value="CarBrand"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_BRA_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911520000000005"/>
+            <column name="name" value="List car brand"/>
+            <column name="action" value="/v1/car-brand/list"/>
+            <column name="description" value="List car brand"/>
+            <column name="name_group" value="CarBrand"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_BRA_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911520000000006"/>
+            <column name="name" value="Auto-complete car brand"/>
+            <column name="action" value="/v1/car-brand/auto-complete"/>
+            <column name="description" value="Auto-complete car brand"/>
+            <column name="name_group" value="CarBrand"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_BRA_AC"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260415-202">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911520000000001"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911520000000002"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911520000000003"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911520000000004"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911520000000005"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911520000000006"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="20260415-300">
+        <createTable tableName="db_base_car_document_log">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_car_document_logPK"/>
+            </column>
+            <column name="car_document_id" type="BIGINT"/>
+            <column name="change_by_id" type="BIGINT"/>
+            <column name="reason" type="TEXT"/>
+            <column name="state" type="INT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_car_document_log"
+                                 baseColumnNames="car_document_id"
+                                 referencedTableName="db_base_car_document"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_log_car_document"/>
+        <addForeignKeyConstraint baseTableName="db_base_car_document_log"
+                                 baseColumnNames="change_by_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_log_car_document_user"/>
+    </changeSet>
+
+    <changeSet author="base" id="20260415-301">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911530000000001"/>
+            <column name="name" value="Create car document"/>
+            <column name="action" value="/v1/car-document/create"/>
+            <column name="description" value="Create car document"/>
+            <column name="name_group" value="CarDocument"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_DOC_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911530000000002"/>
+            <column name="name" value="Get car document"/>
+            <column name="action" value="/v1/car-document/get"/>
+            <column name="description" value="Get car document"/>
+            <column name="name_group" value="CarDocument"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_DOC_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911530000000003"/>
+            <column name="name" value="Update car document"/>
+            <column name="action" value="/v1/car-document/update"/>
+            <column name="description" value="Update car document"/>
+            <column name="name_group" value="CarDocument"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_DOC_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911530000000004"/>
+            <column name="name" value="Delete car document"/>
+            <column name="action" value="/v1/car-document/delete"/>
+            <column name="description" value="Delete car document"/>
+            <column name="name_group" value="CarDocument"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_DOC_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911530000000005"/>
+            <column name="name" value="List car document"/>
+            <column name="action" value="/v1/car-document/list"/>
+            <column name="description" value="List car document"/>
+            <column name="name_group" value="CarDocument"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_DOC_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911530000000006"/>
+            <column name="name" value="List unverified cars"/>
+            <column name="action" value="/v1/car-document/unverified-cars"/>
+            <column name="description" value="List unverified cars"/>
+            <column name="name_group" value="CarDocument"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_DOC_UV"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911530000000007"/>
+            <column name="name" value="Verify car document"/>
+            <column name="action" value="/v1/car-document/verify"/>
+            <column name="description" value="Verify car document"/>
+            <column name="name_group" value="CarDocument"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_DOC_VE"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911530000000008"/>
+            <column name="name" value="List car document logs"/>
+            <column name="action" value="/v1/car-document/logs"/>
+            <column name="description" value="List car document logs"/>
+            <column name="name_group" value="CarDocumentLog"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_DOC_LOG_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260415-302">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911530000000001"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911530000000002"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911530000000003"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911530000000004"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911530000000005"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911530000000006"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911530000000007"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911530000000008"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
+
