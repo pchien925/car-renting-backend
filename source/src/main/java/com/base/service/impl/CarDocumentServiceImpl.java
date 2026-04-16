@@ -67,7 +67,6 @@ public class CarDocumentServiceImpl extends ABasicService implements CarDocument
         CarDocument carDocument = carDocumentRepository.findById(request.getId())
                 .orElseThrow(() -> new NotFoundException("Car document not found", ErrorCode.ERROR_NOT_FOUND));
 
-        if (!BaseConstant.REGISTRATION_PENDING.equals(carDocument.getDocumentStatus())) {
         if (!BaseConstant.REGISTRATION_PENDING.equals(carDocument.getState())) {
             throw new BadRequestException("Only pending documents can be updated", ErrorCode.ERROR_BAD_REQUEST);
         }
@@ -159,7 +158,6 @@ public class CarDocumentServiceImpl extends ABasicService implements CarDocument
                 .build();
     }
 
-    private void createLog(CarDocument carDocument, User changeBy, String reason, Integer documentStatus) {
     private void createLog(CarDocument carDocument, User changeBy, String reason, Integer state) {
         CarDocumentLog log = new CarDocumentLog();
         log.setCarDocument(carDocument);
