@@ -11,6 +11,7 @@ import org.hibernate.annotations.ColumnDefault;
 import com.base.service.id.SnowFlakeIdGenerator;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -18,7 +19,6 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -42,29 +42,35 @@ public class Car extends Auditable<String> {
     @SnowFlakeIdGenerator
     Long id;
 
+    @Column(name = "plate_number")
     String plateNumber;
 
     String color;
 
+    @Column(name = "year_produced")
     String yearProduced;
 
     String description;
 
     @ColumnDefault("false")
+    @Column(name = "is_driver_rent")
     Boolean isDriverRent;
 
+    @Column(name = "fuel_consumption", precision = 19, scale = 2)
     BigDecimal fuelConsumption;
 
+    @Column(name = "transmission_type")
     Integer transmissionType;
     
+    @Column(name = "fuel_type")
     Integer fuelType;
 
     @ManyToOne
     @JoinColumn(name = "model_id")
     CarModel model;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "car_id")
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     List<CarPricing> carPricing = new ArrayList<>();
 
     @ManyToMany
@@ -73,15 +79,15 @@ public class Car extends Auditable<String> {
         joinColumns = @JoinColumn(name = "car_id"),
         inverseJoinColumns = @JoinColumn(name = "feature_id")
     )
+    @Builder.Default
     Set<CarFeature> features = new HashSet<>();
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "car_id")
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     List<CarImage> images = new ArrayList<>();
 
-    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "car_document_id")
-    CarDocument carDocument;
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<CarDocument> carDocuments = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "owner_id")

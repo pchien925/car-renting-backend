@@ -58,4 +58,27 @@ public class BaseConstant {
 
     public static final Integer USER_IDENTIFICATION_TYPE_CCCD = 1;
     public static final Integer USER_IDENTIFICATION_TYPE_GPLX = 2;
+
+    public static final Integer BOOKING_STATUS_PENDING = 1;
+    public static final Integer BOOKING_STATUS_DEPOSITED = 2;
+    public static final Integer BOOKING_STATUS_FULL_PAID = 3;
+    public static final Integer BOOKING_STATUS_CANCELLED = 4;
+    public static final Integer BOOKING_STATUS_REFUNDED = 5;
+
+    public static final Integer BOOKING_HISTORY_STATUS_PENDING = 1;
+    public static final Integer BOOKING_HISTORY_STATUS_CONFIRMED = 2;
+    public static final Integer BOOKING_HISTORY_STATUS_PICKED_UP = 3;
+    public static final Integer BOOKING_HISTORY_STATUS_RETURNED = 4;
+    public static final Integer BOOKING_HISTORY_STATUS_CANCELLED = 5;
+    public static final Integer BOOKING_HISTORY_STATUS_COMPLETED = 6;
+
+    public static final Integer REPORT_TYPE_PICKUP = 1;
+    public static final Integer REPORT_TYPE_RETURN = 2;
+
+    public static final Integer DISCOUNT_TYPE_FIXED = 1;
+    public static final Integer DISCOUNT_TYPE_PERCENTAGE = 2;
+
+    public static final Integer TRANSACTION_TYPE_DEPOSIT = 1;
+    public static final Integer TRANSACTION_TYPE_FULL_PAYMENT = 2;
+    public static final Integer TRANSACTION_TYPE_REFUND = 3;
 }

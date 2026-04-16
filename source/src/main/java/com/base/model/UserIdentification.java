@@ -6,7 +6,6 @@ import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 
 import java.util.Date;
-import java.util.List;
 
 @Entity
 @Table(name = TablePrefix.PREFIX_TABLE + "user_identification")
@@ -49,8 +48,5 @@ public class UserIdentification extends Auditable<String> {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     private User user;
-
-    @OneToMany(mappedBy = "userIdentification", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<UserIdentificationLog> logs;
 }
 

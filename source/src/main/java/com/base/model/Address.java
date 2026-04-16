@@ -23,12 +23,15 @@ public class Address extends Auditable<String>{
     private String address;
 
     @ManyToOne
+    @JoinColumn(name = "ward_id")
     private AdministrativeArea ward;
 
     @ManyToOne
+    @JoinColumn(name = "district_id")
     private AdministrativeArea district;
 
     @ManyToOne
+    @JoinColumn(name = "province_id")
     private AdministrativeArea province;
 
     @Column(name = "name")
@@ -38,5 +41,6 @@ public class Address extends Auditable<String>{
     private String phone;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
     private User user;
 }

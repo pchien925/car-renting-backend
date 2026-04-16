@@ -8,5 +8,5 @@ import com.base.model.CarModel;
 
 @Repository
 public interface CarModelRepository extends JpaRepository<CarModel, Long>, JpaSpecificationExecutor<CarModel> {
-    
+    boolean existsByBrand_Id(Long brandId);
 }

@@ -1,17 +1,17 @@
 package com.base.model;
 
-import java.time.LocalDate;
+import java.util.Date;
 
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.FetchType;
 import org.hibernate.annotations.ColumnDefault;
 
 import com.base.service.id.SnowFlakeIdGenerator;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.Column;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -32,15 +32,23 @@ public class CarDocument extends Auditable<String> {
     @SnowFlakeIdGenerator
     private Long id;
 
+    @Column(name = "image_front")
     private String imageFront;
 
+    @Column(name = "image_back")
     private String imageBack;
 
-    private LocalDate expiryDate;
+    @Column(name = "expiry_date")
+    private Date expiryDate;
 
+    @Column(name = "type")
     private Integer type;
 
+    @Column(name = "state")
     @ColumnDefault("1")
-    private Integer documentStatus;
+    private Integer state;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "car_id")
+    private Car car;
 }

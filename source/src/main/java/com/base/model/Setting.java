@@ -16,15 +16,18 @@ public class Setting extends Auditable<String>{
     @GeneratedValue(generator = "idGenerator")
     private Long id;
 
+    @Column(name = "group_name")
     private String groupName;
 
-    @Column(unique = true)
+    @Column(name = "key_name", unique = true)
     private String keyName;
 
-    @Column(columnDefinition = "text")
+    @Column(name = "value_data", columnDefinition = "text")
     private String valueData;
 
+    @Column(name = "data_type")
     private String dataType; // int, string, boolean, double, richText, json, date, image, array
 
+    @Column(name = "is_system")
     private Boolean isSystem;
 }

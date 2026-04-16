@@ -1,9 +1,9 @@
 package com.base.request.car;
 
-import org.springframework.web.multipart.MultipartFile;
+import jakarta.validation.constraints.NotBlank;
 
 public record CarImageCreateRequest(
-    MultipartFile image,
+    @NotBlank(message = "image is required") String image,
     Boolean isThumbnail
 ) {
 }

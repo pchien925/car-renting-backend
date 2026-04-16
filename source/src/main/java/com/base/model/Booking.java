@@ -1,0 +1,61 @@
+package com.base.model;
+
+import java.math.BigDecimal;
+import java.util.Date;
+
+import com.base.service.id.SnowFlakeIdGenerator;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.Column;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.experimental.FieldDefaults;
+
+@Entity
+@Table(name = TablePrefix.PREFIX_TABLE + "booking")
+@Getter
+@Setter
+@FieldDefaults(level = lombok.AccessLevel.PRIVATE)
+public class Booking extends Auditable<String>{
+    
+    @Id
+    @SnowFlakeIdGenerator
+    Long id;
+    
+    @Column(name = "start_date")
+    Date startDate;
+    
+    @Column(name = "end_date")
+    Date endDate;
+    
+    String note;
+    
+    @Column(name = "booking_status")
+    Integer bookingStatus; // 1: PENDING, 2: DEPOSITED, 3: FULL_PAID, 4: CANCELLED, 5: REFUNDED
+    
+    @Column(name = "deposit_amount", precision = 19, scale = 2)
+    BigDecimal depositAmount;
+    
+    @Column(name = "total_amount", precision = 19, scale = 2)
+    BigDecimal totalAmount;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "coupon_id")
+    Coupon coupon;
+
+    @ManyToOne
+    @JoinColumn(name = "renter_id")
+    User renter;
+
+    @ManyToOne
+    @JoinColumn(name = "car_id")
+    Car car;
+
+
+}

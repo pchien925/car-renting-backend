@@ -4,12 +4,13 @@
                    xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
     <changeSet author="base" id="20260411-110">
-        <createTable tableName="db_base_car_brands">
+        <createTable tableName="db_base_car_brand">
             <column name="id" type="BIGINT">
                 <constraints nullable="false" primaryKey="true"/>
             </column>
             <column name="name" type="VARCHAR(255)"/>
             <column name="logo_url" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(255)"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
             </column>
@@ -28,12 +29,13 @@
         </createTable>
     </changeSet>
     <changeSet author="base" id="20260411-111">
-        <createTable tableName="db_base_car_models">
+        <createTable tableName="db_base_car_model">
             <column name="id" type="BIGINT">
                 <constraints nullable="false" primaryKey="true"/>
             </column>
             <column name="name" type="VARCHAR(255)"/>
-            <column name="seat_count" type="VARCHAR(255)"/>
+            <column name="seat_count" type="INT"/>
+            <column name="image_url" type="VARCHAR(255)"/>
             <column name="brand_id" type="BIGINT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
@@ -52,11 +54,11 @@
             </column>
         </createTable>
         <addForeignKeyConstraint baseColumnNames="brand_id"
-                                 baseTableName="db_base_car_models"
+                                 baseTableName="db_base_car_model"
                                  constraintName="FK_car_model_brand"
                                  referencedColumnNames="id"
-                                 referencedTableName="db_base_car_brands"/>
-        <createIndex indexName="IDX_car_model_brand_id" tableName="db_base_car_models">
+                                 referencedTableName="db_base_car_brand"/>
+        <createIndex indexName="IDX_car_model_brand_id" tableName="db_base_car_model">
             <column name="brand_id"/>
         </createIndex>
     </changeSet>
@@ -95,6 +97,7 @@
             <column name="expiry_date" type="DATE"/>
             <column name="type" type="INT"/>
             <column name="document_status" type="INT" defaultValueNumeric="1"/>
+            <column name="car_id" type="BIGINT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
             </column>
@@ -125,7 +128,6 @@
             <column name="fuel_consumption" type="DECIMAL(19,2)"/>
             <column name="transmission_type" type="INT"/>
             <column name="fuel_type" type="INT"/>
-            <column name="car_document_id" type="BIGINT"/>
             <column name="model_id" type="BIGINT"/>
             <column name="owner_id" type="BIGINT"/>
             <column name="status" type="INT">
@@ -148,28 +150,25 @@
                                  baseTableName="db_base_car"
                                  constraintName="FK_car_model"
                                  referencedColumnNames="id"
-                                 referencedTableName="db_base_car_models"/>
+                                 referencedTableName="db_base_car_model"/>
         <addForeignKeyConstraint baseColumnNames="owner_id"
                                  baseTableName="db_base_car"
                                  constraintName="FK_car_owner"
                                  referencedColumnNames="id"
                                  referencedTableName="db_base_user"/>
-        <addForeignKeyConstraint baseColumnNames="car_document_id"
-                                 baseTableName="db_base_car"
-                                 constraintName="FK_car_car_document"
+        <addForeignKeyConstraint baseColumnNames="car_id"
+                                 baseTableName="db_base_car_document"
+                                 constraintName="FK_car_document_car"
                                  referencedColumnNames="id"
-                                 referencedTableName="db_base_car_document"/>
-        <addUniqueConstraint columnNames="car_document_id"
-                             constraintName="UC_car_car_document_id"
-                             tableName="db_base_car"/>
+                                 referencedTableName="db_base_car"/>
         <createIndex indexName="IDX_car_model_id" tableName="db_base_car">
             <column name="model_id"/>
         </createIndex>
         <createIndex indexName="IDX_car_owner_id" tableName="db_base_car">
             <column name="owner_id"/>
         </createIndex>
-        <createIndex indexName="IDX_car_car_document_id" tableName="db_base_car">
-            <column name="car_document_id"/>
+        <createIndex indexName="IDX_car_document_car_id" tableName="db_base_car_document">
+            <column name="car_id"/>
         </createIndex>
     </changeSet>
     <changeSet author="base" id="20260411-114">
@@ -209,7 +208,7 @@
         </createIndex>
     </changeSet>
     <changeSet author="base" id="20260411-115">
-        <createTable tableName="db_base_car_images">
+        <createTable tableName="db_base_car_image">
             <column name="id" type="BIGINT">
                 <constraints nullable="false" primaryKey="true"/>
             </column>
@@ -233,11 +232,11 @@
             </column>
         </createTable>
         <addForeignKeyConstraint baseColumnNames="car_id"
-                                 baseTableName="db_base_car_images"
+                                 baseTableName="db_base_car_image"
                                  constraintName="FK_car_image_car"
                                  referencedColumnNames="id"
                                  referencedTableName="db_base_car"/>
-        <createIndex indexName="IDX_car_image_car_id" tableName="db_base_car_images">
+        <createIndex indexName="IDX_car_image_car_id" tableName="db_base_car_image">
             <column name="car_id"/>
         </createIndex>
     </changeSet>

@@ -34,5 +34,6 @@ public abstract class Auditable<T> extends ReuseId {
     @Column(name = "modified_date", nullable = false)
     private Date modifiedDate;
 
+    @Column(name = "status")
     private int status = 1;
 }
