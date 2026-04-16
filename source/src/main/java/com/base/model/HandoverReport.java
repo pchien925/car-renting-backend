@@ -10,6 +10,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.FetchType;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
@@ -24,13 +27,23 @@ public class HandoverReport extends Auditable<String> {
     @Id
     @SnowFlakeIdGenerator
     Long id;
+
+    @Column(name = "report_type")
     Integer reportType; // 1: PICK_UP, 2: RETURN
+
     Integer odometer;
+
+    @Column(name = "fuel_level")
     Integer fuelLevel;
+
     String note;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "report_id")
     List<HandoverImage> images;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "booking_id")
+    Booking booking;
 
 }

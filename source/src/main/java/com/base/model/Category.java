@@ -23,8 +23,10 @@ public class Category extends Auditable<String> {
     @Column(name = "image_url")
     private String imageUrl;
 
+    @Column(name = "ordering")
     private Integer ordering;
 
+    @Column(name = "kind")
     private Integer kind;
 
     @ManyToOne(fetch = FetchType.LAZY)

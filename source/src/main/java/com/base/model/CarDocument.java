@@ -41,6 +41,7 @@ public class CarDocument extends Auditable<String> {
     @Column(name = "expiry_date")
     private Date expiryDate;
 
+    @Column(name = "type")
     private Integer type;
 
     @Column(name = "state")

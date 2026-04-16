@@ -78,6 +78,7 @@ public class CarServiceImpl  extends ABasicService implements CarService{
                 .weekendRate(request.pricing().weekendRate())
                 .securityDeposit(request.pricing().securityDeposit())
                 .startDate(Date.valueOf(request.pricing().startDate()))
+                .car(car)
                 .build());
 
         //Set car features
@@ -96,6 +97,7 @@ public class CarServiceImpl  extends ABasicService implements CarService{
                 CarImage image = CarImage.builder()
                         .imageUrl(imageRequest.image())
                         .isThumbnail(imageRequest.isThumbnail())
+                        .car(car)
                         .build();
                 car.getImages().add(image);
             });
@@ -107,6 +109,7 @@ public class CarServiceImpl  extends ABasicService implements CarService{
                     .imageBack(request.carDocument().imageBack())
                     .expiryDate(Date.valueOf(request.carDocument().expiredDate()))
                     .type(request.carDocument().type())
+                    .car(car)
                     .build());
         }
 

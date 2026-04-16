@@ -1,12 +1,9 @@
 package com.base.model;
 
-import java.util.Set;
-
 import com.base.service.id.SnowFlakeIdGenerator;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import lombok.*;
@@ -33,7 +30,5 @@ public class CarFeature extends Auditable<String> {
     @Column(name = "logo_url")
     String logoUrl;
 
-    @ManyToMany(mappedBy = "features")
-    Set<Car> cars;
 
 }

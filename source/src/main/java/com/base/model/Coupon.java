@@ -27,4 +27,8 @@ public class Coupon extends Auditable<String> {
     @JoinColumn(name = "promotion_id")
     Promotion promotion;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    User user;
+
 }

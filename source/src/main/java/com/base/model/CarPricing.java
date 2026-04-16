@@ -12,6 +12,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Column;
 import jakarta.persistence.Table;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.FetchType;
 import lombok.experimental.FieldDefaults;
 
 @Entity
@@ -28,14 +31,24 @@ public class CarPricing extends Auditable<String> {
     @SnowFlakeIdGenerator
     Long id;
 
+    @Column(name = "daily_rate", precision = 19, scale = 2)
     BigDecimal dailyRate;
+    
+    @Column(name = "weekend_rate", precision = 19, scale = 2)
     BigDecimal weekendRate;
+    
+    @Column(name = "security_deposit", precision = 19, scale = 2)
     BigDecimal securityDeposit;
 
     @Column(name = "start_date")
     Date startDate;
 
+    @Column(name = "is_active")
     @ColumnDefault("true")
     Boolean isActive;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "car_id")
+    Car car;
 
 }

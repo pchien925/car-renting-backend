@@ -29,7 +29,7 @@ public class CarCalendarException {
 
     String reason;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id")
     Car car;
 

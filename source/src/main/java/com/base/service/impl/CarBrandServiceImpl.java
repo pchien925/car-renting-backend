@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import com.base.model.CarBrand;
 import com.base.model.criteria.CarBrandCriteria;
 import com.base.repository.CarBrandRepository;
+import com.base.repository.CarModelRepository;
 import com.base.request.car.CarBrandCreateRequest;
 import com.base.request.car.UpdateCarBrandRequest;
 import com.base.service.ABasicService;
@@ -30,6 +31,7 @@ import java.util.List;
 public class CarBrandServiceImpl extends ABasicService implements CarBrandService {
 
     private final CarBrandRepository carBrandRepository;
+    private final CarModelRepository carModelRepository;
     private final CarBrandMapper carBrandMapper;
 
     @Override
@@ -62,7 +64,7 @@ public class CarBrandServiceImpl extends ABasicService implements CarBrandServic
         CarBrand carBrand = carBrandRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Car brand not found", ErrorCode.ERROR_NOT_FOUND));
 
-        if (carBrand.getCarModels() != null && !carBrand.getCarModels().isEmpty()) {
+        if (carModelRepository.existsByBrand_Id(id)) {
             throw new BadRequestException("Cannot delete car brand that has models", ErrorCode.ERROR_BAD_REQUEST);
         }
 

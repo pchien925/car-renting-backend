@@ -2,21 +2,17 @@ package com.base.model;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 import org.hibernate.annotations.ColumnDefault;
-import org.hibernate.annotations.GenericGenerator;
 
 import com.base.service.id.SnowFlakeIdGenerator;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
@@ -60,7 +56,7 @@ public class Car extends Auditable<String> {
     @Column(name = "is_driver_rent")
     Boolean isDriverRent;
 
-    @Column(name = "fuel_consumption")
+    @Column(name = "fuel_consumption", precision = 19, scale = 2)
     BigDecimal fuelConsumption;
 
     @Column(name = "transmission_type")
@@ -73,8 +69,7 @@ public class Car extends Auditable<String> {
     @JoinColumn(name = "model_id")
     CarModel model;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "car_id")
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     List<CarPricing> carPricing = new ArrayList<>();
 
@@ -87,20 +82,15 @@ public class Car extends Auditable<String> {
     @Builder.Default
     Set<CarFeature> features = new HashSet<>();
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "car_id")
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     List<CarImage> images = new ArrayList<>();
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "car_id")
+    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
     List<CarDocument> carDocuments = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "owner_id")
     User owner;
-
-    @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
-    List<Booking> bookings;
     
 }

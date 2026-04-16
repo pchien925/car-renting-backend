@@ -5,6 +5,7 @@ import com.base.service.id.SnowFlakeIdGenerator;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Column;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
@@ -20,6 +21,8 @@ public class HandoverImage extends Auditable<String> {
     @SnowFlakeIdGenerator
     Long id;
     String description;
+
+    @Column(name = "image_url")
     String imageUrl;
 
 }

@@ -23,6 +23,8 @@ public class User extends Auditable<String>{
 
     private String phone;
     private String bio;
+
+    @Column(name = "birthday")
     private Date birthday;
 
     @Column(name = "avatar_url")
@@ -35,17 +37,6 @@ public class User extends Auditable<String>{
     @JoinColumn(name = "account_id")
     private Account account;
 
-
-    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Car> cars;
-
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<UserIdentification> identifications;
-
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "user_id")
-    private List<Coupon> coupons;
-
-    @OneToMany(mappedBy = "renter", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Booking> bookings;
 }
