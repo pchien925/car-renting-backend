@@ -17,11 +17,5 @@ public class CarFeatureDto {
     private String description;
 
     private String logoUrl;
-
-    private Integer status;
-
-    private Date createdDate;
-
-    private Date modifiedDate;
 }
 

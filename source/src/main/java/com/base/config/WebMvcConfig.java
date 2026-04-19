@@ -57,19 +57,15 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Bean
     public Jackson2ObjectMapperBuilderCustomizer jacksonCustomizer() {
         return builder -> {
-            builder.simpleDateFormat(BaseConstant.DATE_TIME_FORMAT);
-
             builder.serializers(new LocalDateSerializer(DateTimeFormatter.ofPattern(BaseConstant.DATE_FORMAT)));
             builder.serializers(new LocalDateTimeSerializer(DateTimeFormatter.ofPattern(BaseConstant.DATE_TIME_FORMAT)));
-
             builder.deserializers(new LocalDateDeserializer(DateTimeFormatter.ofPattern(BaseConstant.DATE_FORMAT)));
             builder.deserializers(new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern(BaseConstant.DATE_TIME_FORMAT)));
 
-            builder.serializationInclusion(JsonInclude.Include.NON_NULL);
+            builder.simpleDateFormat(BaseConstant.DATE_TIME_FORMAT);
 
             builder.featuresToDisable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
-
-            builder.indentOutput(true);
+            builder.serializationInclusion(JsonInclude.Include.NON_NULL);
         };
     }
 }

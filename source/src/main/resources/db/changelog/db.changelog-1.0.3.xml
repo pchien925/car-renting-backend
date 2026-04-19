@@ -452,44 +452,6 @@
             <column name="permission_id" valueNumeric="8911520000000006"/>
         </insert>
     </changeSet>
-    <changeSet author="base" id="20260415-300">
-        <createTable tableName="db_base_car_document_log">
-            <column name="id" type="BIGINT">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_car_document_logPK"/>
-            </column>
-            <column name="car_document_id" type="BIGINT"/>
-            <column name="change_by_id" type="BIGINT"/>
-            <column name="reason" type="TEXT"/>
-            <column name="state" type="INT"/>
-            <column name="status" type="INT">
-                <constraints nullable="false"/>
-            </column>
-            <column name="created_by" type="VARCHAR(255)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="created_date" type="DATETIME">
-                <constraints nullable="false"/>
-            </column>
-            <column name="modified_by" type="VARCHAR(255)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="modified_date" type="DATETIME">
-                <constraints nullable="false"/>
-            </column>
-        </createTable>
-
-        <addForeignKeyConstraint baseTableName="db_base_car_document_log"
-                                 baseColumnNames="car_document_id"
-                                 referencedTableName="db_base_car_document"
-                                 referencedColumnNames="id"
-                                 constraintName="fk_log_car_document"/>
-        <addForeignKeyConstraint baseTableName="db_base_car_document_log"
-                                 baseColumnNames="change_by_id"
-                                 referencedTableName="db_base_user"
-                                 referencedColumnNames="id"
-                                 constraintName="fk_log_car_document_user"/>
-    </changeSet>
-
     <changeSet author="base" id="20260415-301">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911530000000001"/>
@@ -566,50 +528,6 @@
             <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
         </insert>
 
-        <insert tableName="db_base_permission">
-            <column name="id" valueNumeric="8911530000000006"/>
-            <column name="name" value="List unverified cars"/>
-            <column name="action" value="/v1/car-document/unverified-cars"/>
-            <column name="description" value="List unverified cars"/>
-            <column name="name_group" value="CarDocument"/>
-            <column name="show_menu" valueBoolean="false"/>
-            <column name="p_code" value="CAR_DOC_UV"/>
-            <column name="status" valueNumeric="1"/>
-            <column name="created_by" value="Admin"/>
-            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
-            <column name="modified_by" value="Admin"/>
-            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
-        </insert>
-
-        <insert tableName="db_base_permission">
-            <column name="id" valueNumeric="8911530000000007"/>
-            <column name="name" value="Verify car document"/>
-            <column name="action" value="/v1/car-document/verify"/>
-            <column name="description" value="Verify car document"/>
-            <column name="name_group" value="CarDocument"/>
-            <column name="show_menu" valueBoolean="false"/>
-            <column name="p_code" value="CAR_DOC_VE"/>
-            <column name="status" valueNumeric="1"/>
-            <column name="created_by" value="Admin"/>
-            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
-            <column name="modified_by" value="Admin"/>
-            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
-        </insert>
-
-        <insert tableName="db_base_permission">
-            <column name="id" valueNumeric="8911530000000008"/>
-            <column name="name" value="List car document logs"/>
-            <column name="action" value="/v1/car-document/logs"/>
-            <column name="description" value="List car document logs"/>
-            <column name="name_group" value="CarDocumentLog"/>
-            <column name="show_menu" valueBoolean="false"/>
-            <column name="p_code" value="CAR_DOC_LOG_L"/>
-            <column name="status" valueNumeric="1"/>
-            <column name="created_by" value="Admin"/>
-            <column name="created_date" valueDate="2026-04-15T00:00:00"/>
-            <column name="modified_by" value="Admin"/>
-            <column name="modified_date" valueDate="2026-04-15T00:00:00"/>
-        </insert>
     </changeSet>
 
     <changeSet author="base" id="20260415-302">
@@ -632,18 +550,6 @@
         <insert tableName="db_base_role_permission">
             <column name="role_id" valueNumeric="15"/>
             <column name="permission_id" valueNumeric="8911530000000005"/>
-        </insert>
-        <insert tableName="db_base_role_permission">
-            <column name="role_id" valueNumeric="15"/>
-            <column name="permission_id" valueNumeric="8911530000000006"/>
-        </insert>
-        <insert tableName="db_base_role_permission">
-            <column name="role_id" valueNumeric="15"/>
-            <column name="permission_id" valueNumeric="8911530000000007"/>
-        </insert>
-        <insert tableName="db_base_role_permission">
-            <column name="role_id" valueNumeric="15"/>
-            <column name="permission_id" valueNumeric="8911530000000008"/>
         </insert>
     </changeSet>
 </databaseChangeLog>

@@ -2,9 +2,7 @@ package com.base.model;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import org.hibernate.annotations.ColumnDefault;
 
@@ -65,6 +63,10 @@ public class Car extends Auditable<String> {
     @Column(name = "fuel_type")
     Integer fuelType;
 
+    @ColumnDefault("1")
+    @Column(name = "state")
+    Integer state;
+
     @ManyToOne
     @JoinColumn(name = "model_id")
     CarModel model;
@@ -80,13 +82,14 @@ public class Car extends Auditable<String> {
         inverseJoinColumns = @JoinColumn(name = "feature_id")
     )
     @Builder.Default
-    Set<CarFeature> features = new HashSet<>();
+    List<CarFeature> features = new ArrayList<>();
 
     @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     List<CarImage> images = new ArrayList<>();
 
     @OneToMany(mappedBy = "car", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     List<CarDocument> carDocuments = new ArrayList<>();
 
     @ManyToOne

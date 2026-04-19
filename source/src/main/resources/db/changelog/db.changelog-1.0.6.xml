@@ -1,0 +1,193 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+
+    <changeSet author="base" id="20260419-602">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000007"/>
+            <column name="name" value="Verify car"/>
+            <column name="action" value="/v1/car/verify"/>
+            <column name="description" value="Verify car"/>
+            <column name="name_group" value="Car"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_VE"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-19T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-19T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260419-603">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911540000000007"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260419-604">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000008"/>
+            <column name="name" value="Create car calendar exception"/>
+            <column name="action" value="/v1/car-calendar-exception/create"/>
+            <column name="description" value="Create car calendar exception"/>
+            <column name="name_group" value="CarCalendarException"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_CAL_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-19T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-19T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000009"/>
+            <column name="name" value="Get car calendar exception"/>
+            <column name="action" value="/v1/car-calendar-exception/get"/>
+            <column name="description" value="Get car calendar exception"/>
+            <column name="name_group" value="CarCalendarException"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_CAL_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-19T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-19T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000010"/>
+            <column name="name" value="Update car calendar exception"/>
+            <column name="action" value="/v1/car-calendar-exception/update"/>
+            <column name="description" value="Update car calendar exception"/>
+            <column name="name_group" value="CarCalendarException"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_CAL_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-19T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-19T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000011"/>
+            <column name="name" value="Delete car calendar exception"/>
+            <column name="action" value="/v1/car-calendar-exception/delete"/>
+            <column name="description" value="Delete car calendar exception"/>
+            <column name="name_group" value="CarCalendarException"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_CAL_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-19T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-19T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000012"/>
+            <column name="name" value="List car calendar exception"/>
+            <column name="action" value="/v1/car-calendar-exception/list"/>
+            <column name="description" value="List car calendar exception"/>
+            <column name="name_group" value="CarCalendarException"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_CAL_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-19T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-19T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260419-605">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911540000000008"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911540000000009"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911540000000010"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911540000000011"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911540000000012"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260419-606">
+        <createTable tableName="db_base_car_verify_log">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_car_verify_logPK"/>
+            </column>
+            <column name="car_id" type="BIGINT"/>
+            <column name="reason" type="TEXT"/>
+            <column name="state" type="INT"/>
+            <column name="change_by_id" type="BIGINT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_car_verify_log"
+                                 baseColumnNames="car_id"
+                                 referencedTableName="db_base_car"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_car_verify_log_car"/>
+        <addForeignKeyConstraint baseTableName="db_base_car_verify_log"
+                                 baseColumnNames="change_by_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_car_verify_log_user"/>
+    </changeSet>
+
+    <changeSet author="base" id="20260419-607">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000013"/>
+            <column name="name" value="List car verify logs"/>
+            <column name="action" value="/v1/car/logs"/>
+            <column name="description" value="List car verify logs"/>
+            <column name="name_group" value="CarVerifyLog"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="CAR_LOG_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-19T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-19T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260419-608">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="8911540000000013"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
+

@@ -1,8 +1,8 @@
 package com.base.mapper;
 
-import com.base.dto.car.CarBrandDto;
+import com.base.dto.carBrand.CarBrandDto;
 import com.base.model.CarBrand;
-import com.base.request.car.CarBrandCreateRequest;
+import com.base.request.car.CreateCarBrandRequest;
 import com.base.request.car.UpdateCarBrandRequest;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.IterableMapping;
@@ -29,7 +29,7 @@ public interface CarBrandMapper {
     @Mapping(source = "name", target = "name")
     @Mapping(source = "logoUrl", target = "logoUrl")
     @Mapping(source = "description", target = "description")
-    CarBrand fromCreateRequestToEntity(CarBrandCreateRequest request);
+    CarBrand fromCreateRequestToEntity(CreateCarBrandRequest request);
 
     @BeanMapping(ignoreByDefault = true)
     @Mapping(source = "name", target = "name")

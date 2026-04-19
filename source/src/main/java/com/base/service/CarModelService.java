@@ -1,10 +1,9 @@
 package com.base.service;
 
 import com.base.dto.ResponseListDto;
-import com.base.dto.car.CarModelDto;
+import com.base.dto.carModel.CarModelDto;
 import com.base.model.criteria.CarModelCriteria;
 import com.base.request.car.CreateCarModelRequest;
-import com.base.request.car.CarModelCreateRequest;
 import com.base.request.car.UpdateCarModelRequest;
 import org.springframework.data.domain.Pageable;
 

@@ -39,6 +39,11 @@ public class UserIdentificationController extends ABasicController {
         return makeSuccessResponse(userIdentificationService.getById(id), "Get user identification successfully");
     }
 
+    @GetMapping(value = "/my-list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<ResponseListDto<List<UserIdentificationDto>>> myList(UserIdentificationCriteria criteria, Pageable pageable) {
+        return makeSuccessResponse(userIdentificationService.myList(criteria, pageable), "Get my user identification list successfully");
+    }
+
     @PutMapping(value = "/update", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('U_ID_U')")
     public ApiResponse<UserIdentificationDto> update(@Valid @RequestBody UpdateUserIdentificationRequest request) {

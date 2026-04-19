@@ -2,7 +2,7 @@ package com.base.service.impl;
 
 import com.base.constant.BaseConstant;
 import com.base.dto.ResponseListDto;
-import com.base.dto.car.CarBrandDto;
+import com.base.dto.carBrand.CarBrandDto;
 import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
@@ -13,7 +13,7 @@ import com.base.model.CarBrand;
 import com.base.model.criteria.CarBrandCriteria;
 import com.base.repository.CarBrandRepository;
 import com.base.repository.CarModelRepository;
-import com.base.request.car.CarBrandCreateRequest;
+import com.base.request.car.CreateCarBrandRequest;
 import com.base.request.car.UpdateCarBrandRequest;
 import com.base.service.ABasicService;
 import com.base.service.CarBrandService;
@@ -36,7 +36,7 @@ public class CarBrandServiceImpl extends ABasicService implements CarBrandServic
 
     @Override
     @Transactional
-    public CarBrandDto createCarBrand(CarBrandCreateRequest request) {
+    public CarBrandDto createCarBrand(CreateCarBrandRequest request) {
         CarBrand carBrand = carBrandMapper.fromCreateRequestToEntity(request);
         return carBrandMapper.fromEntityToDto(carBrandRepository.save(carBrand));
     }

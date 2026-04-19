@@ -39,7 +39,8 @@ public class ResourceServerConfig {
                                         "/api/v1/auth/login",
                                         "/api/v1/auth/register/**",
                                         "/api/v1/auth/forget-password",
-                                        "/api/v1/auth/reset-password"
+                                        "/api/v1/auth/reset-password",
+                                        "/api/v1/car/public-list"
                                 ).permitAll()
                                 .requestMatchers("/api/v1/file/download/**").permitAll()
 //                        .requestMatchers("/api/v1/*/auto-complete").permitAll()

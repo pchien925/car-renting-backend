@@ -21,6 +21,8 @@ public interface UserIdentificationService {
 
     UserIdentificationDto getById(Long id);
 
+    ResponseListDto<List<UserIdentificationDto>> myList(UserIdentificationCriteria criteria, Pageable pageable);
+
     void delete(Long id);
 
     ResponseListDto<List<UserIdentificationDto>> list(UserIdentificationCriteria criteria, Pageable pageable);

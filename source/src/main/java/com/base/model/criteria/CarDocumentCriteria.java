@@ -16,7 +16,6 @@ public class CarDocumentCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private Integer type;
-    private Integer state;
     private Long carId;
     private Integer status;
 
@@ -25,9 +24,6 @@ public class CarDocumentCriteria implements Serializable {
             List<Predicate> predicates = new ArrayList<>();
             if (getType() != null) {
                 predicates.add(cb.equal(root.get("type"), getType()));
-            }
-            if (getState() != null) {
-                predicates.add(cb.equal(root.get("state"), getState()));
             }
             if (getCarId() != null) {
                 predicates.add(cb.equal(root.get("car").get("id"), getCarId()));

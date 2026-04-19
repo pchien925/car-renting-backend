@@ -4,7 +4,7 @@ import com.base.dto.ApiResponse;
 import com.base.dto.ResponseListDto;
 import com.base.dto.carFeature.CarFeatureDto;
 import com.base.model.criteria.CarFeatureCriteria;
-import com.base.request.car.CarFeatureCreateRequest;
+import com.base.request.car.CreateCarFeatureRequest;
 import com.base.request.car.UpdateCarFeatureRequest;
 import com.base.service.CarFeatureService;
 import jakarta.validation.Valid;
@@ -25,7 +25,7 @@ public class CarFeatureController extends ABasicController {
 
     @PostMapping(value = "/create", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('CAR_FEA_C')")
-    public ApiResponse<CarFeatureDto> create(@Valid @RequestBody CarFeatureCreateRequest request) {
+    public ApiResponse<CarFeatureDto> create(@Valid @RequestBody CreateCarFeatureRequest request) {
         return makeSuccessResponse(carFeatureService.create(request), "Create car feature successfully");
     }
 

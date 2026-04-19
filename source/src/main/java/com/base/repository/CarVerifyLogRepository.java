@@ -1,13 +1,11 @@
 package com.base.repository;
 
+import com.base.model.CarVerifyLog;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
-import com.base.model.CarDocumentLog;
-
 @Repository
-public interface CarDocumentLogRepository extends JpaRepository<CarDocumentLog, Long>, JpaSpecificationExecutor<CarDocumentLog> {
-    
+public interface CarVerifyLogRepository extends JpaRepository<CarVerifyLog, Long>, JpaSpecificationExecutor<CarVerifyLog> {
 }
 

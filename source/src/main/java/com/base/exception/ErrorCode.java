@@ -101,6 +101,8 @@ public class ErrorCode {
 
     public static final String CAR_NOT_FOUND = "ERROR-CAR-0000";
     public static final String CAR_MODEL_NOT_FOUND = "ERROR-CAR-MODEL-0000";
+    public static final String CAR_PRICING_NOT_FOUND = "ERROR-CAR-PRICING-0000";
+    public static final String CAR_CALENDAR_EXCEPTION_NOT_FOUND = "ERROR-CAR-CALENDAR-EXCEPTION-0000";
 
     public static final String USER_IDENTIFICATION_ERROR_NOT_FOUND = "ERROR-USER-IDENTIFICATION-0000";
     public static final String USER_IDENTIFICATION_ERROR_USER_ALREADY_LINKED = "ERROR-USER-IDENTIFICATION-0001";
