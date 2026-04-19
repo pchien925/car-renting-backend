@@ -22,5 +22,7 @@ public class UpdateCarCalendarExceptionRequest {
 
     @NotNull(message = "Car id cannot be null")
     private Long carId;
+
+    private Integer status;
 }
 

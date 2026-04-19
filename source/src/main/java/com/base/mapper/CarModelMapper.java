@@ -26,6 +26,7 @@ public interface CarModelMapper {
     @Mapping(source = "name", target = "name")
     @Mapping(source = "seatCount", target = "seatCount")
     @Mapping(source = "imageUrl", target = "imageUrl")
+    @Mapping(source = "status", target = "status")
     CarModelDto fromEntityToListDto(CarModel entity);
 
     @IterableMapping(elementTargetType = CarModelDto.class, qualifiedByName = "fromEntityToListDto")
@@ -38,6 +39,7 @@ public interface CarModelMapper {
     @Mapping(source = "seatCount", target = "seatCount")
     @Mapping(source = "imageUrl", target = "imageUrl")
     @Mapping(source = "brand", target = "brand")
+    @Mapping(source = "status", target = "status")
     CarModelDto fromEntityToDetailDto(CarModel entity);
 
     @IterableMapping(elementTargetType = CarModelDto.class, qualifiedByName = "fromEntityToDetailDto")

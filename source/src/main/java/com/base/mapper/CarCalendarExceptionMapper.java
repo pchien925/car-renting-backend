@@ -19,7 +19,6 @@ import java.util.List;
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface CarCalendarExceptionMapper {
 
-    @Mapping(source = "car.id", target = "carId")
     @Named("fromEntityToDto")
     CarCalendarExceptionDto fromEntityToDto(CarCalendarException entity);
 
@@ -38,6 +37,7 @@ public interface CarCalendarExceptionMapper {
     @Mapping(source = "startDate", target = "startDate")
     @Mapping(source = "endDate", target = "endDate")
     @Mapping(source = "reason", target = "reason")
+    @Mapping(source = "status", target = "status")
     void fromUpdateRequestToEntity(UpdateCarCalendarExceptionRequest request, @MappingTarget CarCalendarException entity);
 }
 

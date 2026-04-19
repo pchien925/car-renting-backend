@@ -25,7 +25,6 @@ public class CarPricingDto {
 
     private Boolean isDefault;
 
-    @JsonWebString
-    private Long carId;
+    private Integer status;
 }
 

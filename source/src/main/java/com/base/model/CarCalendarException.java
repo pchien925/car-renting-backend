@@ -15,8 +15,8 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class CarCalendarException {
-    
+public class CarCalendarException extends Auditable<String> {
+
     @Id
     @SnowFlakeIdGenerator
     Long id;

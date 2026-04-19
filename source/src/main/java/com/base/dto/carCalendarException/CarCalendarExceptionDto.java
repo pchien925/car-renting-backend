@@ -3,7 +3,6 @@ package com.base.dto.carCalendarException;
 import com.base.validation.JsonWebString;
 import lombok.Getter;
 import lombok.Setter;
-
 import java.util.Date;
 
 @Getter
@@ -18,7 +17,6 @@ public class CarCalendarExceptionDto {
 
     private String reason;
 
-    @JsonWebString
-    private Long carId;
+    private Integer status;
 }
 
