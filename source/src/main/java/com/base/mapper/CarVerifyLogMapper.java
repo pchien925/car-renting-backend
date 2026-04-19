@@ -17,7 +17,6 @@ import java.util.List;
 @SuppressWarnings("unused")
 public interface CarVerifyLogMapper {
 
-    @Mapping(source = "car.id", target = "carId")
     @Mapping(source = "changeBy", target = "changeBy", qualifiedByName = "fromUserToSimpleDto")
     @Named("fromEntityToDto")
     CarVerifyLogDto fromEntityToDto(CarVerifyLog entity);

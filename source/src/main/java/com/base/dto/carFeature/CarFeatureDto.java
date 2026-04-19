@@ -4,8 +4,6 @@ import com.base.validation.JsonWebString;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Date;
-
 @Getter
 @Setter
 public class CarFeatureDto {
@@ -17,5 +15,7 @@ public class CarFeatureDto {
     private String description;
 
     private String logoUrl;
+
+    private Integer status;
 }
 

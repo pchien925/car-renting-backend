@@ -12,7 +12,6 @@ import java.util.List;
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 public interface CarPricingMapper {
 
-    @Mapping(source = "car.id", target = "carId")
     @Named("fromEntityToDto")
     CarPricingDto fromEntityToDto(CarPricing entity);
 

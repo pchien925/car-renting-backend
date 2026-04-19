@@ -19,7 +19,6 @@ public interface CarImageMapper {
 
     @BeanMapping(ignoreByDefault = true)
     @Mapping(source = "id", target = "id")
-    @Mapping(source = "car.id", target = "carId")
     @Mapping(source = "imageUrl", target = "imageUrl")
     @Mapping(source = "isThumbnail", target = "isThumbnail")
     @Named("fromEntityToDto")

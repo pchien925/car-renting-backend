@@ -19,8 +19,5 @@ public class CarDocumentDto {
     private Date expiryDate;
 
     private Integer type;
-
-    @JsonWebString
-    private Long carId;
 }
 

@@ -23,6 +23,7 @@ public interface CarFeatureMapper {
     @Mapping(source = "name", target = "name")
     @Mapping(source = "description", target = "description")
     @Mapping(source = "logoUrl", target = "logoUrl")
+    @Mapping(source = "status", target = "status")
     @BeanMapping(ignoreByDefault = true)
     @Named("fromEntityToDto")
     CarFeatureDto fromEntityToDto(CarFeature entity);
@@ -39,6 +40,7 @@ public interface CarFeatureMapper {
      @Mapping(source = "name", target = "name")
      @Mapping(source = "description", target = "description")
      @Mapping(source = "logoUrl", target = "logoUrl")
+     @Mapping(source = "status", target = "status")
      @BeanMapping(ignoreByDefault = true)
      void fromUpdateRequestToEntity(UpdateCarFeatureRequest request, @MappingTarget CarFeature entity);
 }

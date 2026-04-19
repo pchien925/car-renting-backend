@@ -5,16 +5,12 @@ import com.base.validation.JsonWebString;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Date;
-
 @Getter
 @Setter
 public class CarVerifyLogDto {
     @JsonWebString
     private Long id;
 
-    @JsonWebString
-    private Long carId;
 
     private String reason;
 
