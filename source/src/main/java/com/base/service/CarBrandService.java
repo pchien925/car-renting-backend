@@ -1,16 +1,16 @@
 package com.base.service;
 
 import com.base.dto.ResponseListDto;
-import com.base.dto.car.CarBrandDto;
+import com.base.dto.carBrand.CarBrandDto;
 import com.base.model.criteria.CarBrandCriteria;
-import com.base.request.car.CarBrandCreateRequest;
+import com.base.request.car.CreateCarBrandRequest;
 import com.base.request.car.UpdateCarBrandRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
 public interface CarBrandService {
-    CarBrandDto createCarBrand(CarBrandCreateRequest request);
+    CarBrandDto createCarBrand(CreateCarBrandRequest request);
 
     CarBrandDto update(UpdateCarBrandRequest request);
 

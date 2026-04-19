@@ -96,7 +96,6 @@
             <column name="image_back" type="VARCHAR(255)"/>
             <column name="expiry_date" type="DATE"/>
             <column name="type" type="INT"/>
-            <column name="document_status" type="INT" defaultValueNumeric="1"/>
             <column name="car_id" type="BIGINT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
@@ -128,6 +127,9 @@
             <column name="fuel_consumption" type="DECIMAL(19,2)"/>
             <column name="transmission_type" type="INT"/>
             <column name="fuel_type" type="INT"/>
+            <column name="state" type="INT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
             <column name="model_id" type="BIGINT"/>
             <column name="owner_id" type="BIGINT"/>
             <column name="status" type="INT">
@@ -180,7 +182,8 @@
             <column name="weekend_rate" type="DECIMAL(19,2)"/>
             <column name="security_deposit" type="DECIMAL(19,2)"/>
             <column name="start_date" type="DATE"/>
-            <column name="is_active" type="BIT(1)" defaultValueBoolean="true"/>
+            <column name="end_date" type="DATE"/>
+            <column name="is_default" type="BIT(1)" defaultValueBoolean="false"/>
             <column name="car_id" type="BIGINT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>

@@ -1,5 +1,6 @@
-package com.base.dto.car;
+package com.base.dto.carModel;
 
+import com.base.dto.carBrand.CarBrandDto;
 import com.base.validation.JsonWebString;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,12 +19,5 @@ public class CarModelDto {
 
     private String imageUrl;
 
-    @JsonWebString
-    private Long brandId;
-
-    private Integer status;
-
-    private Date createdDate;
-
-    private Date modifiedDate;
+    private CarBrandDto brand;
 }

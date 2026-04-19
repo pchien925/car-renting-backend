@@ -2,13 +2,11 @@ package com.base.controller;
 
 import com.base.dto.ApiResponse;
 import com.base.dto.ResponseListDto;
-import com.base.dto.car.CarBrandDto;
+import com.base.dto.carBrand.CarBrandDto;
 import com.base.model.criteria.CarBrandCriteria;
-import com.base.request.car.CarBrandCreateRequest;
-import com.base.request.car.CarModelCreateRequest;
+import com.base.request.car.CreateCarBrandRequest;
 import com.base.request.car.UpdateCarBrandRequest;
 import com.base.service.CarBrandService;
-import com.base.service.CarModelService;
 
 import jakarta.validation.Valid;
 
@@ -30,7 +28,7 @@ public class CarBrandController extends ABasicController {
 
     @PostMapping(value = "/create", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('CAR_BRA_C')")
-    public ApiResponse<CarBrandDto> create(@Valid @RequestBody CarBrandCreateRequest request) {
+    public ApiResponse<CarBrandDto> create(@Valid @RequestBody CreateCarBrandRequest request) {
         return makeSuccessResponse(carBrandService.createCarBrand(request), "Create car brand successfully");
     }
 

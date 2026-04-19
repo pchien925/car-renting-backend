@@ -3,147 +3,273 @@ package com.base.service.impl;
 import com.base.constant.BaseConstant;
 import com.base.dto.ResponseListDto;
 import com.base.dto.car.CarDto;
+import com.base.dto.carVerifyLog.CarVerifyLogDto;
+import com.base.exception.ErrorCode;
+import com.base.exception.NotFoundException;
+import com.base.mapper.CarDocumentMapper;
 import com.base.mapper.CarMapper;
-import com.base.model.criteria.CarCriteria;
-import com.base.repository.UserRepository;
-import java.sql.Date;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-
-import com.base.service.ABasicService;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-
-import com.base.exception.BadRequestException;
+import com.base.mapper.CarImageMapper;
+import com.base.mapper.CarPricingMapper;
+import com.base.mapper.CarVerifyLogMapper;
 import com.base.model.Car;
 import com.base.model.CarDocument;
 import com.base.model.CarFeature;
 import com.base.model.CarImage;
 import com.base.model.CarPricing;
+import com.base.model.CarVerifyLog;
+import com.base.model.User;
+import com.base.model.criteria.CarCriteria;
+import com.base.model.criteria.CarVerifyLogCriteria;
 import com.base.repository.CarFeatureRepository;
 import com.base.repository.CarModelRepository;
 import com.base.repository.CarRepository;
-import com.base.request.car.CarCreateRequest;
+import com.base.repository.CarVerifyLogRepository;
+import com.base.repository.UserRepository;
+import com.base.request.car.*;
+import com.base.request.car.CreateCarImageRequest;
+import com.base.request.car.CreateCarPricingRequest;
+import com.base.service.ABasicService;
 import com.base.service.CarService;
-
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.base.exception.BadRequestException;
+
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-@Slf4j
-public class CarServiceImpl  extends ABasicService implements CarService{
+public class CarServiceImpl extends ABasicService implements CarService {
     private final UserRepository userRepository;
     private final CarRepository carRepository;
+    private final CarDocumentMapper carDocumentMapper;
     private final CarMapper carMapper;
+    private final CarImageMapper carImageMapper;
+    private final CarPricingMapper carPricingMapper;
+    private final CarVerifyLogMapper carVerifyLogMapper;
     private final CarFeatureRepository carFeatureRepository;
     private final CarModelRepository carModelRepository;
-    private final UserDetailServiceImpl userDetailServiceImpl;
+    private final CarVerifyLogRepository carVerifyLogRepository;
 
     @Override
-    public void createCar(CarCreateRequest request) {
-        //Create Car entity from request
-        Car car = Car.builder()
-                .plateNumber(request.plateNumber())
-                .color(request.color())
-                .yearProduced(request.yearProduced())
-                .description(request.description())
-                .isDriverRent(request.isDriverRent())
-                .fuelConsumption(request.fuelConsumption())
-                .transmissionType(request.transmission())
-                .fuelType(request.fuelType())
-                .carPricing(new ArrayList<>())
-                .images(new ArrayList<>())
-                .carDocuments(new ArrayList<>())
-                .features(new HashSet<>())
-                .build();
+    @Transactional
+    public CarDto create(CreateCarRequest request) {
+        Car car = carMapper.fromCreateRequestToEntity(request);
+        car.setState(BaseConstant.CAR_STATE_PENDING);
+        car.setOwner(getCurrentSessionUser());
+        car.setModel(carModelRepository.findById(request.getModelId())
+                .orElseThrow(() -> new NotFoundException("Car model not found", ErrorCode.CAR_MODEL_NOT_FOUND)));
 
-        // Set car owner
-        Long accountId = userDetailServiceImpl.getAddInfoFromToken().getAccountId();
-        car.setOwner(userRepository.findById(accountId).orElseThrow(() -> new BadRequestException("User not found with id: " + accountId)));
+        replaceFeatures(car, request.getFeatures());
+        replaceImages(car, request.getImages());
+        replacePricing(car, request.getPricing());
+        replaceCarDocuments(car, request.getCarDocuments());
 
-        // Set car model
-        if (request.modelId() != null) {
-            car.setModel(carModelRepository.findById(request.modelId())
-                    .orElseThrow(() -> new BadRequestException("Car model not found with id: " + request.modelId())));
-        }
-
-        // Set car prices
-        car.getCarPricing().add(
-                CarPricing.builder()
-                .dailyRate(request.pricing().dailyRate())
-                .weekendRate(request.pricing().weekendRate())
-                .securityDeposit(request.pricing().securityDeposit())
-                .startDate(Date.valueOf(request.pricing().startDate()))
-                .car(car)
-                .build());
-
-        //Set car features
-        if (request.features() != null && !request.features().isEmpty()) {
-            for(Long featureId : request.features()) {
-                CarFeature feature = carFeatureRepository.findById(featureId)
-                        .orElseThrow(() -> new BadRequestException("Feature not found with id: " + featureId));
-
-                car.getFeatures().add(feature);
-            }
-        }
-
-        //Set car images
-        if (request.images() != null && !request.images().isEmpty()) {
-            request.images().forEach(imageRequest -> {
-                CarImage image = CarImage.builder()
-                        .imageUrl(imageRequest.image())
-                        .isThumbnail(imageRequest.isThumbnail())
-                        .car(car)
-                        .build();
-                car.getImages().add(image);
-            });
-        }
-
-        if (request.carDocument() != null) {
-            car.getCarDocuments().add(CarDocument.builder()
-                    .imageFront(request.carDocument().imageFront())
-                    .imageBack(request.carDocument().imageBack())
-                    .expiryDate(Date.valueOf(request.carDocument().expiredDate()))
-                    .type(request.carDocument().type())
-                    .car(car)
-                    .build());
-        }
-
-        carRepository.save(car);
+        Car saved = carRepository.save(car);
+        createVerifyLog(saved, "Tạo xe mới", saved.getState());
+        return carMapper.fromEntityToDetailDto(saved);
     }
 
     @Override
+    @Transactional
+    public CarDto update(UpdateCarRequest request) {
+        Car car = carRepository.findById(request.getId())
+                .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
+
+        carMapper.fromUpdateRequestToEntity(request, car);
+        car.setState(BaseConstant.CAR_STATE_PENDING);
+
+        if (request.getModelId() != null) {
+            car.setModel(carModelRepository.findById(request.getModelId())
+                    .orElseThrow(() -> new NotFoundException("Car model not found", ErrorCode.CAR_MODEL_NOT_FOUND)));
+        }
+        if (request.getFeatures() != null) {
+            replaceFeatures(car, request.getFeatures());
+        }
+        if (request.getImages() != null) {
+            replaceImages(car, request.getImages());
+        }
+        if (request.getPricing() != null) {
+            replacePricing(car, request.getPricing());
+        }
+        if (request.getCarDocuments() != null) {
+            replaceCarDocuments(car, request.getCarDocuments());
+        }
+
+        Car saved = carRepository.save(car);
+        createVerifyLog(saved, "Cập nhật thông tin xe", saved.getState());
+        return carMapper.fromEntityToDetailDto(saved);
+    }
+
+    @Override
+    @Transactional
+    public CarDto verify(VerifyCarRequest request) {
+        Car car = carRepository.findById(request.getId())
+                .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
+
+        if (!BaseConstant.CAR_STATE_VERIFIED.equals(request.getState())
+                && !BaseConstant.CAR_STATE_REJECTED.equals(request.getState())) {
+            throw new BadRequestException("State must be verified or rejected", ErrorCode.ERROR_BAD_REQUEST);
+        }
+
+        String reason = request.getReason();
+        if (BaseConstant.CAR_STATE_VERIFIED.equals(request.getState())) {
+            reason = "Xe đã được kiểm duyệt thành công";
+        }
+
+        car.setState(request.getState());
+        Car saved = carRepository.save(car);
+
+        createVerifyLog(saved, reason, request.getState());
+
+        return carMapper.fromEntityToDetailDto(saved);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public CarDto getById(Long id) {
         return carRepository.findById(id)
-                .map(carMapper::fromEntityToDto)
-                .orElseThrow(() -> new com.base.exception.NotFoundException("Car not found", com.base.exception.ErrorCode.CAR_NOT_FOUND));
+                .map(carMapper::fromEntityToDetailDto)
+                .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
     }
 
     @Override
+    @Transactional(readOnly = true)
     public ResponseListDto<List<CarDto>> list(CarCriteria criteria, Pageable pageable) {
         Page<Car> page = carRepository.findAll(criteria.getCriteria(), pageable);
         return ResponseListDto.<List<CarDto>>builder()
-                .content(carMapper.fromEntityToDtoList(page.getContent()))
+                .content(carMapper.fromEntityToListDtoList(page.getContent()))
                 .totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages())
                 .build();
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public ResponseListDto<List<CarDto>> publicList(CarCriteria criteria, Pageable pageable) {
+        criteria.setStatus(BaseConstant.STATUS_ACTIVE);
+        criteria.setState(BaseConstant.CAR_STATE_VERIFIED);
+
+        Page<Car> page = carRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<CarDto>>builder()
+                .content(carMapper.fromEntityToListDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ResponseListDto<List<CarDto>> myList(CarCriteria criteria, Pageable pageable) {
+        criteria.setOwnerId(getCurrentSessionUser().getId());
+
+        Page<Car> page = carRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<CarDto>>builder()
+                .content(carMapper.fromEntityToListDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public ResponseListDto<List<CarDto>> autoComplete(CarCriteria criteria) {
         Pageable pageable = PageRequest.of(0, 10);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
         Page<Car> page = carRepository.findAll(criteria.getCriteria(), pageable);
 
         return ResponseListDto.<List<CarDto>>builder()
-                .content(carMapper.fromEntityToDtoList(page.getContent()))
+                .content(carMapper.fromEntityToListDtoList(page.getContent()))
                 .totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages())
                 .build();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ResponseListDto<List<CarVerifyLogDto>> listLogs(CarVerifyLogCriteria criteria, Pageable pageable) {
+        Page<CarVerifyLog> page = carVerifyLogRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<CarVerifyLogDto>>builder()
+                .content(carVerifyLogMapper.fromEntityToDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+    private void replaceFeatures(Car car, List<Long> featureIds) {
+        Set<Long> distinctIds = new LinkedHashSet<>(featureIds);
+        List<CarFeature> features = carFeatureRepository.findAllById(distinctIds);
+        if (features.size() != distinctIds.size()) {
+            throw new BadRequestException("One or more features not found", ErrorCode.FEATURE_ERROR_NOT_FOUND);
+        }
+        car.getFeatures().clear();
+        car.getFeatures().addAll(features);
+    }
+
+    private void replaceImages(Car car, List<CreateCarImageRequest> imageRequests) {
+        car.getImages().clear();
+        List<CarImage> images = carImageMapper.fromCreateRequestToEntityList(imageRequests);
+        for (CarImage image : images) {
+            image.setCar(car);
+            car.getImages().add(image);
+        }
+    }
+
+    private void replacePricing(Car car, CreateCarPricingRequest pricingRequest) {
+        car.getCarPricing().clear();
+        CarPricing pricing = carPricingMapper.fromNestedCreateRequestToEntity(pricingRequest);
+        pricing.setIsDefault(true);
+        pricing.setCar(car);
+        car.getCarPricing().add(pricing);
+    }
+
+    private void replaceCarDocuments(Car car, List<CreateCarDocumentRequest> documentRequests) {
+        validateCarDocumentTypes(documentRequests);
+        car.getCarDocuments().clear();
+        for (CreateCarDocumentRequest documentRequest : documentRequests) {
+            CarDocument carDocument = carDocumentMapper.fromCreateRequestToEntity(documentRequest);
+            carDocument.setCar(car);
+            car.getCarDocuments().add(carDocument);
+        }
+    }
+
+    private void validateCarDocumentTypes(List<CreateCarDocumentRequest> documentRequests) {
+        if (documentRequests == null || documentRequests.size() != 2) {
+            throw new BadRequestException("Car must contain exactly 2 documents", ErrorCode.ERROR_BAD_REQUEST);
+        }
+
+        Set<Integer> types = documentRequests.stream()
+                .map(CreateCarDocumentRequest::getType)
+                .collect(Collectors.toSet());
+
+        if (!types.contains(BaseConstant.CAR_DOCUMENT_TYPE_REGISTRATION)
+                || !types.contains(BaseConstant.CAR_DOCUMENT_TYPE_INSPECTION)
+                || types.size() != 2) {
+            throw new BadRequestException("Car documents must include registration and inspection", ErrorCode.ERROR_BAD_REQUEST);
+        }
+    }
+
+    private void createVerifyLog(Car car, String reason, Integer state) {
+        CarVerifyLog carVerifyLog = new CarVerifyLog();
+        carVerifyLog.setCar(car);
+        carVerifyLog.setState(state);
+        carVerifyLog.setReason(reason);
+        carVerifyLog.setChangeBy(getCurrentSessionUser());
+        carVerifyLogRepository.save(carVerifyLog);
+    }
+
+
+    private User getCurrentSessionUser() {
+        Long accountId = getCurrentUser();
+        return userRepository.findFirstByAccount_Id(accountId)
+                .orElseThrow(() -> new NotFoundException("User not found", ErrorCode.USER_ERROR_NOT_FOUND));
     }
 
 }

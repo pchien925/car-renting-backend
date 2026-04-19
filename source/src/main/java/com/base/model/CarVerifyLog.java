@@ -1,6 +1,5 @@
 package com.base.model;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -13,27 +12,25 @@ import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 
 @Entity
-@Table(name = TablePrefix.PREFIX_TABLE + "car_document_log")
+@Table(name = TablePrefix.PREFIX_TABLE + "car_verify_log")
 @Getter
 @Setter
-public class CarDocumentLog extends Auditable<String> {
+public class CarVerifyLog extends Auditable<String> {
     @Id
     @GenericGenerator(name = "idGenerator", strategy = "com.base.service.id.IdGenerator")
     @GeneratedValue(generator = "idGenerator")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "car_document_id")
-    private CarDocument carDocument;
+    @JoinColumn(name = "car_id")
+    private Car car;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "change_by_id")
     private User changeBy;
 
-    @Column(name = "reason", columnDefinition = "TEXT")
     private String reason;
 
-    @Column(name = "state")
     private Integer state;
 }
 

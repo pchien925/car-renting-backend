@@ -8,12 +8,14 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.util.StringUtils;
 
 import java.io.Serializable;
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
 @Getter
 @Setter
 public class CarCriteria implements Serializable {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private String plateNumber;
@@ -22,6 +24,7 @@ public class CarCriteria implements Serializable {
     private Integer transmissionType;
     private Long modelId;
     private Long ownerId;
+    private Integer state;
     private Integer status;
 
     public Specification<Car> getCriteria() {
@@ -50,6 +53,10 @@ public class CarCriteria implements Serializable {
 
             if (getOwnerId() != null) {
                 predicates.add(cb.equal(root.get("owner").get("id"), getOwnerId()));
+            }
+
+            if (getState() != null) {
+                predicates.add(cb.equal(root.get("state"), getState()));
             }
 
             if (getStatus() != null) {

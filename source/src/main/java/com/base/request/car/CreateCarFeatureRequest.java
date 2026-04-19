@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 
 @Getter
-public class CarFeatureCreateRequest {
+public class CreateCarFeatureRequest {
     @NotBlank(message = "Name cannot be blank")
     @Size(max = 255, message = "Name must be less than or equal to 255 characters")
     private String name;

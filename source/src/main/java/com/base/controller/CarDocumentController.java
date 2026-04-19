@@ -2,14 +2,10 @@ package com.base.controller;
 
 import com.base.dto.ApiResponse;
 import com.base.dto.ResponseListDto;
-import com.base.dto.car.CarDto;
 import com.base.dto.carDocument.CarDocumentDto;
-import com.base.dto.carDocument.CarDocumentLogDto;
 import com.base.model.criteria.CarDocumentCriteria;
-import com.base.model.criteria.CarDocumentLogCriteria;
 import com.base.request.car.CreateCarDocumentRequest;
 import com.base.request.car.UpdateCarDocumentRequest;
-import com.base.request.car.VerifyCarDocumentRequest;
 import com.base.service.CarDocumentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -56,24 +52,6 @@ public class CarDocumentController extends ABasicController {
     @PreAuthorize("hasRole('CAR_DOC_L')")
     public ApiResponse<ResponseListDto<List<CarDocumentDto>>> list(CarDocumentCriteria criteria, Pageable pageable) {
         return makeSuccessResponse(carDocumentService.list(criteria, pageable), "Get car document list successfully");
-    }
-
-    @GetMapping(value = "/unverified-cars", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAR_DOC_UV')")
-    public ApiResponse<ResponseListDto<List<CarDto>>> listCarsUnverified(Pageable pageable) {
-        return makeSuccessResponse(carDocumentService.listCarsUnverified(pageable), "Get cars with unverified documents successfully");
-    }
-
-    @PutMapping(value = "/verify", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAR_DOC_VE')")
-    public ApiResponse<CarDocumentDto> verify(@Valid @RequestBody VerifyCarDocumentRequest request) {
-        return makeSuccessResponse(carDocumentService.verify(request), "Verify car document successfully");
-    }
-
-    @GetMapping(value = "/logs", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAR_DOC_LOG_L')")
-    public ApiResponse<ResponseListDto<List<CarDocumentLogDto>>> listLogs(CarDocumentLogCriteria criteria, Pageable pageable) {
-        return makeSuccessResponse(carDocumentService.listLogs(criteria, pageable), "Get car document logs successfully");
     }
 }
 

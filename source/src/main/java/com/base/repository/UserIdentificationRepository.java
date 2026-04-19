@@ -13,6 +13,7 @@ import java.util.Optional;
 public interface UserIdentificationRepository extends JpaRepository<UserIdentification, Long>, JpaSpecificationExecutor<UserIdentification> {
     boolean existsByUserAccountIdAndTypeAndIdNot(Long accountId, Integer type, Long id);
     boolean existsByUserAccountIdAndType(Long accountId, Integer type);
+
     @Query("SELECT ui FROM UserIdentification ui JOIN FETCH ui.user WHERE ui.id = :id")
     Optional<UserIdentification> findByIdWithUser(@Param("id") Long id);
 }

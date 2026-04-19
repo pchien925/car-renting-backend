@@ -21,11 +21,5 @@ public class CarDocumentLogDto {
     private String reason;
 
     private Integer state;
-
-    private Integer status;
-
-    private Date createdDate;
-
-    private Date modifiedDate;
 }
 

@@ -43,10 +43,13 @@ public class CarPricing extends Auditable<String> {
     @Column(name = "start_date")
     Date startDate;
 
-    @Column(name = "is_active")
-    @ColumnDefault("true")
-    Boolean isActive;
-    
+    @Column(name = "end_date")
+    Date endDate;
+
+    @Column(name = "is_default")
+    @ColumnDefault("false")
+    Boolean isDefault;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id")
     Car car;

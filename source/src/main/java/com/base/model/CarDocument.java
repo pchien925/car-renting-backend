@@ -5,7 +5,6 @@ import java.util.Date;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.FetchType;
-import org.hibernate.annotations.ColumnDefault;
 
 import com.base.service.id.SnowFlakeIdGenerator;
 
@@ -44,9 +43,6 @@ public class CarDocument extends Auditable<String> {
     @Column(name = "type")
     private Integer type;
 
-    @Column(name = "state")
-    @ColumnDefault("1")
-    private Integer state;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id")

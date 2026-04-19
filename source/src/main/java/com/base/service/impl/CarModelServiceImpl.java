@@ -2,7 +2,7 @@ package com.base.service.impl;
 
 import com.base.constant.BaseConstant;
 import com.base.dto.ResponseListDto;
-import com.base.dto.car.CarModelDto;
+import com.base.dto.carModel.CarModelDto;
 import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
@@ -44,7 +44,7 @@ public class CarModelServiceImpl extends ABasicService implements CarModelServic
         CarModel carModel = carModelMapper.fromCreateRequestToEntity(request);
         carModel.setBrand(brand);
 
-        return carModelMapper.fromEntityToDto(carModelRepository.save(carModel));
+        return carModelMapper.fromEntityToDetailDto(carModelRepository.save(carModel));
     }
 
     @Override
@@ -58,13 +58,13 @@ public class CarModelServiceImpl extends ABasicService implements CarModelServic
 
         carModelMapper.fromUpdateRequestToEntity(request, carModel);
         carModel.setBrand(brand);
-        return carModelMapper.fromEntityToDto(carModelRepository.save(carModel));
+        return carModelMapper.fromEntityToDetailDto(carModelRepository.save(carModel));
     }
 
     @Override
     public CarModelDto getById(Long id) {
         return carModelRepository.findById(id)
-                .map(carModelMapper::fromEntityToDto)
+                .map(carModelMapper::fromEntityToDetailDto)
                 .orElseThrow(() -> new NotFoundException("Car model not found", ErrorCode.CAR_MODEL_NOT_FOUND));
     }
 
@@ -85,7 +85,7 @@ public class CarModelServiceImpl extends ABasicService implements CarModelServic
     public ResponseListDto<List<CarModelDto>> list(CarModelCriteria criteria, Pageable pageable) {
         Page<CarModel> page = carModelRepository.findAll(criteria.getCriteria(), pageable);
         return ResponseListDto.<List<CarModelDto>>builder()
-                .content(carModelMapper.fromEntityToDtoList(page.getContent()))
+                .content(carModelMapper.fromEntityToListDtoList(page.getContent()))
                 .totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages())
                 .build();
@@ -98,7 +98,7 @@ public class CarModelServiceImpl extends ABasicService implements CarModelServic
 
         Page<CarModel> page = carModelRepository.findAll(criteria.getCriteria(), pageable);
         return ResponseListDto.<List<CarModelDto>>builder()
-                .content(carModelMapper.fromEntityToDtoList(page.getContent()))
+                .content(carModelMapper.fromEntityToListDtoList(page.getContent()))
                 .totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages())
                 .build();

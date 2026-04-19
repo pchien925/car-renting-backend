@@ -67,7 +67,6 @@ public class UserIdentificationServiceImpl extends ABasicService implements User
     @Override
     @Transactional
     public UserIdentificationDto update(UpdateUserIdentificationRequest request) {
-        // 1. Tìm entity và fetch luôn User + Account để tránh Lazy Loading
         UserIdentification entity = userIdentificationRepository.findByIdWithUser(request.getId())
                 .orElseThrow(() -> new NotFoundException("User identification not found", ErrorCode.USER_IDENTIFICATION_ERROR_NOT_FOUND));
 
@@ -99,6 +98,18 @@ public class UserIdentificationServiceImpl extends ABasicService implements User
         return userIdentificationRepository.findById(id)
                 .map(userIdentificationMapper::fromEntityToDto)
                 .orElseThrow(() -> new NotFoundException("User identification not found", ErrorCode.USER_IDENTIFICATION_ERROR_NOT_FOUND));
+    }
+
+    @Override
+    public ResponseListDto<List<UserIdentificationDto>> myList(UserIdentificationCriteria criteria, Pageable pageable) {
+        criteria.setUserId(getCurrentSessionUser().getId());
+
+        Page<UserIdentification> page = userIdentificationRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<UserIdentificationDto>>builder()
+                .content(userIdentificationMapper.fromEntityToDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
     }
 
     @Override
@@ -203,11 +214,6 @@ public class UserIdentificationServiceImpl extends ABasicService implements User
     private User getCurrentSessionUser() {
         Long accountId = getCurrentUser();
         return userRepository.findFirstByAccount_Id(accountId)
-                .orElseThrow(() -> new NotFoundException("User not found", ErrorCode.USER_ERROR_NOT_FOUND));
-    }
-
-    private User getUserById(Long userId) {
-        return userRepository.findById(userId)
                 .orElseThrow(() -> new NotFoundException("User not found", ErrorCode.USER_ERROR_NOT_FOUND));
     }
 }

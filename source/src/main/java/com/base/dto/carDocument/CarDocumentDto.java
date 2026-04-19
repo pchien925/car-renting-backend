@@ -20,15 +20,7 @@ public class CarDocumentDto {
 
     private Integer type;
 
-    private Integer state;
-
     @JsonWebString
     private Long carId;
-
-    private Integer status;
-
-    private Date createdDate;
-
-    private Date modifiedDate;
 }
 

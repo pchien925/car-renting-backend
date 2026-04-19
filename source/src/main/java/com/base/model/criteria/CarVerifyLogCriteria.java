@@ -1,6 +1,6 @@
 package com.base.model.criteria;
 
-import com.base.model.CarDocumentLog;
+import com.base.model.CarVerifyLog;
 import jakarta.persistence.criteria.Predicate;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,18 +12,23 @@ import java.util.List;
 
 @Getter
 @Setter
-public class CarDocumentLogCriteria implements Serializable {
+public class CarVerifyLogCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    private Long carDocumentId;
+    private Long carId;
+    private Long changeById;
     private Integer state;
     private Integer status;
 
-    public Specification<CarDocumentLog> getCriteria() {
+    public Specification<CarVerifyLog> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
-            if (getCarDocumentId() != null) {
-                predicates.add(cb.equal(root.get("carDocument").get("id"), getCarDocumentId()));
+
+            if (getCarId() != null) {
+                predicates.add(cb.equal(root.get("car").get("id"), getCarId()));
+            }
+            if (getChangeById() != null) {
+                predicates.add(cb.equal(root.get("changeBy").get("id"), getChangeById()));
             }
             if (getState() != null) {
                 predicates.add(cb.equal(root.get("state"), getState()));
@@ -31,6 +36,7 @@ public class CarDocumentLogCriteria implements Serializable {
             if (getStatus() != null) {
                 predicates.add(cb.equal(root.get("status"), getStatus()));
             }
+
             return cb.and(predicates.toArray(new Predicate[0]));
         };
     }

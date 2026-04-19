@@ -1,5 +1,6 @@
 package com.base.request.car;
 
+import com.base.validation.CarDocumentType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -21,6 +22,7 @@ public class UpdateCarDocumentRequest {
     private Date expiryDate;
 
     @NotNull(message = "Type cannot be null")
+    @CarDocumentType
     private Integer type;
 }
 

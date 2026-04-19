@@ -1,4 +1,4 @@
-package com.base.dto.car;
+package com.base.dto.carBrand;
 
 import com.base.validation.JsonWebString;
 import lombok.Getter;
@@ -17,10 +17,4 @@ public class CarBrandDto {
     private String logoUrl;
 
     private String description;
-
-    private Integer status;
-
-    private Date createdDate;
-
-    private Date modifiedDate;
 }

@@ -1,5 +1,6 @@
 package com.base.exception;
 
+import com.base.constant.BaseConstant;
 import com.base.dto.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
@@ -45,7 +46,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({
             MethodArgumentTypeMismatchException.class,
             MissingServletRequestParameterException.class,
-            HttpMessageNotReadableException.class,
             HttpRequestMethodNotSupportedException.class
     })
     public ResponseEntity<ApiResponse<String>> handleBadRequestSystem(Exception ex) {
@@ -53,6 +53,37 @@ public class GlobalExceptionHandler {
         response.setCode(ErrorCode.ERROR_BAD_REQUEST);
         response.setResult(false);
         response.setMessage("Invalid request: " + ex.getMessage());
+        return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponse<String>> handleHttpMessageNotReadable(HttpMessageNotReadableException ex) {
+        ApiResponse<String> response = new ApiResponse<>();
+        response.setCode(ErrorCode.ERROR_BAD_REQUEST);
+        response.setResult(false);
+
+        String message = "Malformed JSON request or invalid data format";
+
+        if (ex.getCause() instanceof com.fasterxml.jackson.databind.exc.InvalidFormatException) {
+            com.fasterxml.jackson.databind.exc.InvalidFormatException ife =
+                    (com.fasterxml.jackson.databind.exc.InvalidFormatException) ex.getCause();
+
+            if (ife.getTargetType() != null &&
+                    (ife.getTargetType().equals(java.util.Date.class) ||
+                            ife.getTargetType().getName().contains("java.time"))) {
+
+                message = String.format("Invalid date value '%s'. Expected format: %s",
+                        ife.getValue(), BaseConstant.DATE_TIME_FORMAT);
+            } else {
+                message = String.format("Invalid value '%s' for type %s",
+                        ife.getValue(), ife.getTargetType().getSimpleName());
+            }
+        } else {
+            ex.getMostSpecificCause();
+            message = ex.getMostSpecificCause().getMessage();
+        }
+
+        response.setMessage(message);
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
 

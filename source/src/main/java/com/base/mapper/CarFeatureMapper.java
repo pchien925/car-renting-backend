@@ -2,7 +2,7 @@ package com.base.mapper;
 
 import com.base.dto.carFeature.CarFeatureDto;
 import com.base.model.CarFeature;
-import com.base.request.car.CarFeatureCreateRequest;
+import com.base.request.car.CreateCarFeatureRequest;
 import com.base.request.car.UpdateCarFeatureRequest;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.IterableMapping;
@@ -23,9 +23,6 @@ public interface CarFeatureMapper {
     @Mapping(source = "name", target = "name")
     @Mapping(source = "description", target = "description")
     @Mapping(source = "logoUrl", target = "logoUrl")
-    @Mapping(source = "status", target = "status")
-    @Mapping(source = "createdDate", target = "createdDate")
-    @Mapping(source = "modifiedDate", target = "modifiedDate")
     @BeanMapping(ignoreByDefault = true)
     @Named("fromEntityToDto")
     CarFeatureDto fromEntityToDto(CarFeature entity);
@@ -37,12 +34,11 @@ public interface CarFeatureMapper {
      @Mapping(source = "description", target = "description")
      @Mapping(source = "logoUrl", target = "logoUrl")
      @BeanMapping(ignoreByDefault = true)
-     CarFeature fromCreateRequestToEntity(CarFeatureCreateRequest request);
+     CarFeature fromCreateRequestToEntity(CreateCarFeatureRequest request);
 
      @Mapping(source = "name", target = "name")
      @Mapping(source = "description", target = "description")
      @Mapping(source = "logoUrl", target = "logoUrl")
-     @Mapping(source = "status", target = "status")
      @BeanMapping(ignoreByDefault = true)
      void fromUpdateRequestToEntity(UpdateCarFeatureRequest request, @MappingTarget CarFeature entity);
 }

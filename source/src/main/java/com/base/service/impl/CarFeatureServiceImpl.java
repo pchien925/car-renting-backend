@@ -7,13 +7,13 @@ import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
 import com.base.mapper.CarFeatureMapper;
+import com.base.request.car.CreateCarFeatureRequest;
 import org.springframework.stereotype.Service;
 
 import com.base.model.CarFeature;
 import com.base.model.criteria.CarFeatureCriteria;
 import com.base.repository.CarRepository;
 import com.base.repository.CarFeatureRepository;
-import com.base.request.car.CarFeatureCreateRequest;
 import com.base.request.car.UpdateCarFeatureRequest;
 import com.base.service.ABasicService;
 import com.base.service.CarFeatureService;
@@ -36,7 +36,7 @@ public class CarFeatureServiceImpl extends ABasicService implements CarFeatureSe
 
     @Override
     @Transactional
-    public CarFeatureDto create(CarFeatureCreateRequest request) {
+    public CarFeatureDto create(CreateCarFeatureRequest request) {
         CarFeature carFeature = carFeatureMapper.fromCreateRequestToEntity(request);
         return carFeatureMapper.fromEntityToDto(carFeatureRepository.save(carFeature));
     }
