@@ -5,6 +5,7 @@ import com.base.dto.ResponseListDto;
 import com.base.dto.user.UserDto;
 import com.base.model.criteria.UserCriteria;
 import com.base.request.user.CreateUserRequest;
+import com.base.request.user.UpdateProfileRequest;
 import com.base.request.user.UpdateUserRequest;
 import com.base.service.UserService;
 import jakarta.validation.Valid;
@@ -56,6 +57,11 @@ public class UserController extends ABasicController {
     @GetMapping(value = "/profile", produces = MediaType.APPLICATION_JSON_VALUE)
     public ApiResponse<UserDto> profile() {
         return makeSuccessResponse(userService.getProfile(), "Get profile success");
+    }
+
+    @PutMapping(value = "/update-profile", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<UserDto> updateProfile(@Valid @RequestBody UpdateProfileRequest request) {
+        return makeSuccessResponse(userService.updateProfile(request), "Update profile successfully");
     }
 
     @GetMapping(value = "/auto-complete", produces = MediaType.APPLICATION_JSON_VALUE)

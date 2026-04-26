@@ -19,5 +19,10 @@ public interface AddressMapper {
     @Mapping(target = "district", ignore = true)
     @Mapping(target = "province", ignore = true)
     Address fromCreateRequestToEntity(CreateAddressRequest request);
+
+    @Mapping(target = "ward", ignore = true)
+    @Mapping(target = "district", ignore = true)
+    @Mapping(target = "province", ignore = true)
+    void updateEntityFromCreateRequest(CreateAddressRequest request, @MappingTarget Address entity);
 }
 

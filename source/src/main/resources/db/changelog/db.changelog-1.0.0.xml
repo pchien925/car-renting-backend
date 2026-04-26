@@ -110,6 +110,9 @@
             <column name="account_id" type="bigint">
                 <constraints nullable="false" unique="true"/>
             </column>
+            <column name="address_id" type="BIGINT">
+                <constraints unique="true"/>
+            </column>
             <column name="status" type="INT"><constraints nullable="false"/></column>
             <column name="created_by" type="VARCHAR(255)"><constraints nullable="false"/></column>
             <column name="created_date" type="datetime"><constraints nullable="false"/></column>
@@ -197,6 +200,10 @@
                                  constraintName="FK30tks1lqufixlmk8b08gti667" deferrable="false"
                                  initiallyDeferred="false" referencedColumnNames="id"
                                  referencedTableName="db_base_account" validate="true"/>
+        <addForeignKeyConstraint baseColumnNames="address_id" baseTableName="db_base_user"
+                                 constraintName="fk_user_address" deferrable="false"
+                                 initiallyDeferred="false" referencedColumnNames="id"
+                                 referencedTableName="db_base_address" validate="true"/>
     </changeSet>
 
     <changeSet author="base" id="1697783111984-13">

@@ -338,5 +338,6 @@
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000021"/></insert>
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000022"/></insert>
     </changeSet>
+
 </databaseChangeLog>
 
