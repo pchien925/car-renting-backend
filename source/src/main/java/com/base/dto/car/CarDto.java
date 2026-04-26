@@ -1,5 +1,6 @@
 package com.base.dto.car;
 
+import com.base.dto.address.AddressDto;
 import com.base.dto.carDocument.CarDocumentDto;
 import com.base.dto.carFeature.CarFeatureDto;
 import com.base.dto.carImage.CarImageDto;
@@ -36,7 +37,6 @@ public class CarDto {
 
 	private Integer fuelType;
 
-
 	private CarModelDto model;
 
 	private UserDto owner;
@@ -50,5 +50,7 @@ public class CarDto {
 	private List<CarFeatureDto> features;
 
 	private Integer state;
+
+	private AddressDto address;
 }
 

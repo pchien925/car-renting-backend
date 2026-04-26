@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import com.base.validation.CarFuelType;
 import com.base.validation.CarTransmissionType;
+import com.base.request.address.CreateAddressRequest;
 import lombok.Getter;
 
 import java.math.BigDecimal;
@@ -63,4 +64,7 @@ public class CreateCarRequest {
     @Valid
     @NotNull(message = "Pricing cannot be null")
     private CreateCarPricingRequest pricing;
+
+    @Valid
+    private CreateAddressRequest address;
 }

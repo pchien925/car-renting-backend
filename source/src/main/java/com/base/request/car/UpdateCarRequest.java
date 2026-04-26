@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import com.base.validation.CarFuelType;
 import com.base.validation.CarTransmissionType;
+import com.base.request.address.CreateAddressRequest;
 import lombok.Getter;
 
 import java.math.BigDecimal;
@@ -55,5 +56,8 @@ public class UpdateCarRequest {
     private CreateCarPricingRequest pricing;
 
     private Integer status;
+
+    @Valid
+    private CreateAddressRequest address;
 }
 

@@ -21,8 +21,5 @@ public class CreateCarDocumentRequest {
     @NotNull(message = "Type cannot be null")
     @CarDocumentType
     private Integer type;
-
-    @NotNull(message = "Car id cannot be null")
-    private Long carId;
 }
 

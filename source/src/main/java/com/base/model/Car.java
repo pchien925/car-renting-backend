@@ -17,6 +17,7 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -63,9 +64,8 @@ public class Car extends Auditable<String> {
     @Column(name = "fuel_type")
     Integer fuelType;
 
-    @ColumnDefault("1")
     @Column(name = "state")
-    Integer state;
+    Integer state; // 1: PENDING, 2: VERIFIED, 3: REJECTED
 
     @ManyToOne
     @JoinColumn(name = "model_id")
@@ -95,5 +95,9 @@ public class Car extends Auditable<String> {
     @ManyToOne
     @JoinColumn(name = "owner_id")
     User owner;
-    
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "address_id", referencedColumnName = "id")
+    Address address;
+
 }

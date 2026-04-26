@@ -25,7 +25,7 @@
             <column name="description" value="Get car"/>
             <column name="name_group" value="Car"/>
             <column name="show_menu" valueBoolean="false"/>
-            <column name="p_code" value="CAR_R"/>
+            <column name="p_code" value="CAR_V"/>
             <column name="status" valueNumeric="1"/>
             <column name="created_by" value="Admin"/>
             <column name="created_date" valueDate="2026-04-14T00:00:00"/>

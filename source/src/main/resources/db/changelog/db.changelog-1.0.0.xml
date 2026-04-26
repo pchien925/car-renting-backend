@@ -199,12 +199,7 @@
                                  initiallyDeferred="false" referencedColumnNames="id"
                                  referencedTableName="db_base_account" validate="true"/>
     </changeSet>
-    <changeSet author="base" id="1697783111984-12">
-        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="db_base_address"
-                                 constraintName="FK20mqlhry7ck664s85wk1eq1qn" deferrable="false"
-                                 initiallyDeferred="false" referencedColumnNames="id"
-                                 referencedTableName="db_base_user" validate="true"/>
-    </changeSet>
+
     <changeSet author="base" id="1697783111984-13">
         <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="db_base_role_permission"
                                  constraintName="FKkwktf6145nb9dqrgemft4isdi" deferrable="false"

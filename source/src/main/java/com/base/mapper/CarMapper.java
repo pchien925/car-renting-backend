@@ -10,7 +10,7 @@ import java.util.List;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE,
         nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
-        uses = {CarModelMapper.class, CarImageMapper.class, CarDocumentMapper.class, CarPricingMapper.class, CarFeatureMapper.class, UserMapper.class})
+        uses = {CarModelMapper.class, CarImageMapper.class, CarDocumentMapper.class, CarPricingMapper.class, CarFeatureMapper.class, UserMapper.class, AddressMapper.class})
 public interface CarMapper {
 
     @BeanMapping(ignoreByDefault = true)
@@ -36,6 +36,7 @@ public interface CarMapper {
     @Named("fromEntityToDetailDto")
     @Mapping(source = "model", target = "model", qualifiedByName = "fromEntityToDetailDto")
     @Mapping(source = "owner", target = "owner", qualifiedByName = "fromUserToSimpleDto")
+    @Mapping(source = "address", target = "address")
     @Mapping(source = "id", target = "id")
     @Mapping(source = "plateNumber", target = "plateNumber")
     @Mapping(source = "color", target = "color")
@@ -53,22 +54,24 @@ public interface CarMapper {
     CarDto fromEntityToDetailDto(Car entity);
 
 
-    @Mapping(source = "transmission", target = "transmissionType")
-    @Mapping(target = "model", ignore = true)
-    @Mapping(target = "owner", ignore = true)
-    @Mapping(target = "carPricing", ignore = true)
-    @Mapping(target = "images", ignore = true)
-    @Mapping(target = "carDocuments", ignore = true)
-    @Mapping(target = "features", ignore = true)
-    Car fromCreateRequestToEntity(CreateCarRequest request);
+     @Mapping(source = "transmission", target = "transmissionType")
+     @Mapping(target = "model", ignore = true)
+     @Mapping(target = "owner", ignore = true)
+     @Mapping(target = "address", ignore = true)
+     @Mapping(target = "carPricing", ignore = true)
+     @Mapping(target = "images", ignore = true)
+     @Mapping(target = "carDocuments", ignore = true)
+     @Mapping(target = "features", ignore = true)
+     Car fromCreateRequestToEntity(CreateCarRequest request);
 
-    @Mapping(source = "transmission", target = "transmissionType")
-    @Mapping(target = "model", ignore = true)
-    @Mapping(target = "owner", ignore = true)
-    @Mapping(target = "carPricing", ignore = true)
-    @Mapping(target = "images", ignore = true)
-    @Mapping(target = "carDocuments", ignore = true)
-    @Mapping(target = "features", ignore = true)
-    void fromUpdateRequestToEntity(UpdateCarRequest request, @MappingTarget Car entity);
+     @Mapping(source = "transmission", target = "transmissionType")
+     @Mapping(target = "model", ignore = true)
+     @Mapping(target = "owner", ignore = true)
+     @Mapping(target = "address", ignore = true)
+     @Mapping(target = "carPricing", ignore = true)
+     @Mapping(target = "images", ignore = true)
+     @Mapping(target = "carDocuments", ignore = true)
+     @Mapping(target = "features", ignore = true)
+     void fromUpdateRequestToEntity(UpdateCarRequest request, @MappingTarget Car entity);
 }
 
