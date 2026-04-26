@@ -1,0 +1,651 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260426-seed-701">
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000001"/>
+            <column name="name" value="Ho Chi Minh City"/>
+            <column name="kind" valueNumeric="1"/>
+            <column name="postal_code" value="700000"/>
+            <column name="parent_id" valueComputed="NULL"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000002"/>
+            <column name="name" value="Thu Duc"/>
+            <column name="kind" valueNumeric="2"/>
+            <column name="postal_code" value="713000"/>
+            <column name="parent_id" valueNumeric="9100000000000001"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000003"/>
+            <column name="name" value="Linh Trung Ward"/>
+            <column name="kind" valueNumeric="3"/>
+            <column name="postal_code" value="713100"/>
+            <column name="parent_id" valueNumeric="9100000000000002"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000011"/>
+            <column name="name" value="Ha Noi"/>
+            <column name="kind" valueNumeric="1"/>
+            <column name="postal_code" value="100000"/>
+            <column name="parent_id" valueComputed="NULL"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000012"/>
+            <column name="name" value="Cau Giay"/>
+            <column name="kind" valueNumeric="2"/>
+            <column name="postal_code" value="113000"/>
+            <column name="parent_id" valueNumeric="9100000000000011"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000013"/>
+            <column name="name" value="Dich Vong Hau Ward"/>
+            <column name="kind" valueNumeric="3"/>
+            <column name="postal_code" value="113100"/>
+            <column name="parent_id" valueNumeric="9100000000000012"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260426-seed-702">
+        <insert tableName="db_base_car_brand">
+            <column name="id" valueNumeric="9200000000000001"/>
+            <column name="name" value="Toyota"/>
+            <column name="logo_url" value="toyota.png"/>
+            <column name="description" value="Toyota car brand"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_brand">
+            <column name="id" valueNumeric="9200000000000002"/>
+            <column name="name" value="Hyundai"/>
+            <column name="logo_url" value="hyundai.png"/>
+            <column name="description" value="Hyundai car brand"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_brand">
+            <column name="id" valueNumeric="9200000000000003"/>
+            <column name="name" value="Kia"/>
+            <column name="logo_url" value="kia.png"/>
+            <column name="description" value="Kia car brand"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260426-seed-703">
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000001"/>
+            <column name="name" value="Vios"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="vios.png"/>
+            <column name="brand_id" valueNumeric="9200000000000001"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000002"/>
+            <column name="name" value="Corolla Cross"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="corolla-cross.png"/>
+            <column name="brand_id" valueNumeric="9200000000000001"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000003"/>
+            <column name="name" value="Accent"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="accent.png"/>
+            <column name="brand_id" valueNumeric="9200000000000002"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000004"/>
+            <column name="name" value="Santa Fe"/>
+            <column name="seat_count" valueNumeric="7"/>
+            <column name="image_url" value="santa-fe.png"/>
+            <column name="brand_id" valueNumeric="9200000000000002"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000005"/>
+            <column name="name" value="Seltos"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="seltos.png"/>
+            <column name="brand_id" valueNumeric="9200000000000003"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260426-seed-704">
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000021"/>
+            <column name="name" value="Da Nang"/>
+            <column name="kind" valueNumeric="1"/>
+            <column name="postal_code" value="550000"/>
+            <column name="parent_id" valueComputed="NULL"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000022"/>
+            <column name="name" value="Hai Chau"/>
+            <column name="kind" valueNumeric="2"/>
+            <column name="postal_code" value="550100"/>
+            <column name="parent_id" valueNumeric="9100000000000021"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000023"/>
+            <column name="name" value="Hoa Cuong Bac Ward"/>
+            <column name="kind" valueNumeric="3"/>
+            <column name="postal_code" value="550110"/>
+            <column name="parent_id" valueNumeric="9100000000000022"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000031"/>
+            <column name="name" value="Hai Phong"/>
+            <column name="kind" valueNumeric="1"/>
+            <column name="postal_code" value="180000"/>
+            <column name="parent_id" valueComputed="NULL"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000032"/>
+            <column name="name" value="Le Chan"/>
+            <column name="kind" valueNumeric="2"/>
+            <column name="postal_code" value="180100"/>
+            <column name="parent_id" valueNumeric="9100000000000031"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000033"/>
+            <column name="name" value="An Bien Ward"/>
+            <column name="kind" valueNumeric="3"/>
+            <column name="postal_code" value="180110"/>
+            <column name="parent_id" valueNumeric="9100000000000032"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000041"/>
+            <column name="name" value="Can Tho"/>
+            <column name="kind" valueNumeric="1"/>
+            <column name="postal_code" value="900000"/>
+            <column name="parent_id" valueComputed="NULL"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000042"/>
+            <column name="name" value="Ninh Kieu"/>
+            <column name="kind" valueNumeric="2"/>
+            <column name="postal_code" value="900100"/>
+            <column name="parent_id" valueNumeric="9100000000000041"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_administrative_area">
+            <column name="id" valueNumeric="9100000000000043"/>
+            <column name="name" value="Tan An Ward"/>
+            <column name="kind" valueNumeric="3"/>
+            <column name="postal_code" value="900110"/>
+            <column name="parent_id" valueNumeric="9100000000000042"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260426-seed-705">
+        <insert tableName="db_base_car_brand">
+            <column name="id" valueNumeric="9200000000000004"/>
+            <column name="name" value="Honda"/>
+            <column name="logo_url" value="honda.png"/>
+            <column name="description" value="Honda car brand"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_brand">
+            <column name="id" valueNumeric="9200000000000005"/>
+            <column name="name" value="Mazda"/>
+            <column name="logo_url" value="mazda.png"/>
+            <column name="description" value="Mazda car brand"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_brand">
+            <column name="id" valueNumeric="9200000000000006"/>
+            <column name="name" value="Ford"/>
+            <column name="logo_url" value="ford.png"/>
+            <column name="description" value="Ford car brand"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_brand">
+            <column name="id" valueNumeric="9200000000000007"/>
+            <column name="name" value="Mitsubishi"/>
+            <column name="logo_url" value="mitsubishi.png"/>
+            <column name="description" value="Mitsubishi car brand"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_brand">
+            <column name="id" valueNumeric="9200000000000008"/>
+            <column name="name" value="VinFast"/>
+            <column name="logo_url" value="vinfast.png"/>
+            <column name="description" value="VinFast car brand"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260426-seed-706">
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000006"/>
+            <column name="name" value="City"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="city.png"/>
+            <column name="brand_id" valueNumeric="9200000000000004"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000007"/>
+            <column name="name" value="CR-V"/>
+            <column name="seat_count" valueNumeric="7"/>
+            <column name="image_url" value="cr-v.png"/>
+            <column name="brand_id" valueNumeric="9200000000000004"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000008"/>
+            <column name="name" value="Mazda3"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="mazda3.png"/>
+            <column name="brand_id" valueNumeric="9200000000000005"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000009"/>
+            <column name="name" value="CX-5"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="cx-5.png"/>
+            <column name="brand_id" valueNumeric="9200000000000005"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000010"/>
+            <column name="name" value="Ranger"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="ranger.png"/>
+            <column name="brand_id" valueNumeric="9200000000000006"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000011"/>
+            <column name="name" value="Everest"/>
+            <column name="seat_count" valueNumeric="7"/>
+            <column name="image_url" value="everest.png"/>
+            <column name="brand_id" valueNumeric="9200000000000006"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000012"/>
+            <column name="name" value="Xpander"/>
+            <column name="seat_count" valueNumeric="7"/>
+            <column name="image_url" value="xpander.png"/>
+            <column name="brand_id" valueNumeric="9200000000000007"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000013"/>
+            <column name="name" value="Attrage"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="attrage.png"/>
+            <column name="brand_id" valueNumeric="9200000000000007"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000014"/>
+            <column name="name" value="VF e34"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="vf-e34.png"/>
+            <column name="brand_id" valueNumeric="9200000000000008"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_model">
+            <column name="id" valueNumeric="9300000000000015"/>
+            <column name="name" value="VF 8"/>
+            <column name="seat_count" valueNumeric="5"/>
+            <column name="image_url" value="vf-8.png"/>
+            <column name="brand_id" valueNumeric="9200000000000008"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260426-seed-707">
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000001"/>
+            <column name="name" value="Bluetooth"/>
+            <column name="description" value="Bluetooth audio and hands-free calling"/>
+            <column name="logo_url" value="feature-bluetooth.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000002"/>
+            <column name="name" value="GPS Navigation"/>
+            <column name="description" value="Built-in GPS navigation system"/>
+            <column name="logo_url" value="feature-gps.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000003"/>
+            <column name="name" value="Reverse Camera"/>
+            <column name="description" value="Camera support for safer reversing"/>
+            <column name="logo_url" value="feature-reverse-camera.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000004"/>
+            <column name="name" value="Parking Sensor"/>
+            <column name="description" value="Rear and front parking assist sensors"/>
+            <column name="logo_url" value="feature-parking-sensor.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000005"/>
+            <column name="name" value="Dash Cam"/>
+            <column name="description" value="Front dashboard camera recorder"/>
+            <column name="logo_url" value="feature-dash-cam.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000006"/>
+            <column name="name" value="Sunroof"/>
+            <column name="description" value="Electric sunroof"/>
+            <column name="logo_url" value="feature-sunroof.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000007"/>
+            <column name="name" value="Leather Seats"/>
+            <column name="description" value="Premium leather seating"/>
+            <column name="logo_url" value="feature-leather-seats.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000008"/>
+            <column name="name" value="Cruise Control"/>
+            <column name="description" value="Automatic speed holding for long trips"/>
+            <column name="logo_url" value="feature-cruise-control.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000009"/>
+            <column name="name" value="Blind Spot Monitor"/>
+            <column name="description" value="Blind spot warning assistance"/>
+            <column name="logo_url" value="feature-blind-spot.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000010"/>
+            <column name="name" value="USB Charger"/>
+            <column name="description" value="Multiple USB charging ports"/>
+            <column name="logo_url" value="feature-usb-charger.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000011"/>
+            <column name="name" value="Child Seat"/>
+            <column name="description" value="Child seat available"/>
+            <column name="logo_url" value="feature-child-seat.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_car_feature">
+            <column name="id" valueNumeric="9400000000000012"/>
+            <column name="name" value="Air Purifier"/>
+            <column name="description" value="In-cabin air cleaning system"/>
+            <column name="logo_url" value="feature-air-purifier.png"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-26T00:00:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
+

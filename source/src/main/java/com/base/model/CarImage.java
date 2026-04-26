@@ -28,6 +28,9 @@ public class CarImage extends Auditable<String> {
 
     @Column(name = "is_thumbnail")
     private Boolean isThumbnail;
+
+    @Column(name = "ordering")
+    private Integer ordering;
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id")

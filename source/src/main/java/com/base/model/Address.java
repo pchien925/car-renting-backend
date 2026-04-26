@@ -41,9 +41,4 @@ public class Address extends Auditable<String>{
     @JoinColumn(name = "province_id")
     private AdministrativeArea province;
 
-    @Column(name = "name")
-    private String name;
-
-    @Column(name = "phone")
-    private String phone;
 }

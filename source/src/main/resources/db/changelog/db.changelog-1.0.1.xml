@@ -226,6 +226,7 @@
             </column>
             <column name="image_url" type="VARCHAR(255)"/>
             <column name="is_thumbnail" type="BIT(1)"/>
+            <column name="ordering" type="INT"/>
             <column name="car_id" type="BIGINT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>

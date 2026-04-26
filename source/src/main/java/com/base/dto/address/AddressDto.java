@@ -15,9 +15,6 @@ public class AddressDto {
 
     private String address;
 
-    private String name;
-
-    private String phone;
 
     private BigDecimal lat;
 

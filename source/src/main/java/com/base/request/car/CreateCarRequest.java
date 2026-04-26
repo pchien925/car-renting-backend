@@ -63,7 +63,7 @@ public class CreateCarRequest {
 
     @Valid
     @NotNull(message = "Pricing cannot be null")
-    private CreateCarPricingRequest pricing;
+    private CreateCarPricingForCarRequest pricing;
 
     @Valid
     private CreateAddressRequest address;

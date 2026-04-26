@@ -13,13 +13,6 @@ public class CreateAddressRequest {
     @Size(max = 255, message = "Address must be less than or equal to 255 characters")
     private String address;
 
-    @NotBlank(message = "Name cannot be blank")
-    @Size(max = 255, message = "Name must be less than or equal to 255 characters")
-    private String name;
-
-    @NotBlank(message = "Phone cannot be blank")
-    @Size(max = 20, message = "Phone must be less than or equal to 20 characters")
-    private String phone;
 
     private BigDecimal lat;
 

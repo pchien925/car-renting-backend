@@ -30,7 +30,6 @@ import com.base.repository.UserRepository;
 import com.base.repository.AdministrativeAreaRepository;
 import com.base.request.car.*;
 import com.base.request.car.CreateCarImageRequest;
-import com.base.request.car.CreateCarPricingRequest;
 import com.base.service.ABasicService;
 import com.base.service.CarService;
 import lombok.RequiredArgsConstructor;
@@ -258,10 +257,9 @@ public class CarServiceImpl extends ABasicService implements CarService {
         }
     }
 
-    private void replacePricing(Car car, CreateCarPricingRequest pricingRequest) {
+    private void replacePricing(Car car, CreateCarPricingForCarRequest pricingRequest) {
         car.getCarPricing().clear();
-        CarPricing pricing = carPricingMapper.fromNestedCreateRequestToEntity(pricingRequest);
-        pricing.setIsDefault(true);
+        CarPricing pricing = carPricingMapper.fromCreateForCarRequestToEntity(pricingRequest);
         pricing.setCar(car);
         car.getCarPricing().add(pricing);
     }

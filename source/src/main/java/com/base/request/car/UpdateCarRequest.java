@@ -53,7 +53,7 @@ public class UpdateCarRequest {
     private List<Long> features;
 
     @Valid
-    private CreateCarPricingRequest pricing;
+    private CreateCarPricingForCarRequest pricing;
 
     private Integer status;
 
