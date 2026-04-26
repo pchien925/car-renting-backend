@@ -56,7 +56,6 @@ public class BaseConstant {
     public static final Integer CAR_STATE_VERIFIED = 2;
     public static final Integer CAR_STATE_REJECTED = 3;
 
-
     public static final Integer USER_IDENTIFICATION_STATE_PENDING = 1;
     public static final Integer USER_IDENTIFICATION_STATE_VERIFIED = 2;
     public static final Integer USER_IDENTIFICATION_STATE_REJECTED = 3;
@@ -64,11 +63,17 @@ public class BaseConstant {
     public static final Integer USER_IDENTIFICATION_TYPE_CCCD = 1;
     public static final Integer USER_IDENTIFICATION_TYPE_GPLX = 2;
 
-    public static final Integer BOOKING_STATUS_PENDING = 1;
-    public static final Integer BOOKING_STATUS_DEPOSITED = 2;
-    public static final Integer BOOKING_STATUS_FULL_PAID = 3;
-    public static final Integer BOOKING_STATUS_CANCELLED = 4;
-    public static final Integer BOOKING_STATUS_REFUNDED = 5;
+    public static final Integer BOOKING_STATE_PENDING = 1;
+    public static final Integer BOOKING_STATE_CONFIRMED = 2;
+    public static final Integer BOOKING_STATE_PICKED_UP = 3;
+    public static final Integer BOOKING_STATE_RETURNED = 4;
+    public static final Integer BOOKING_STATE_COMPLETED = 5;
+    public static final Integer BOOKING_STATE_CANCELLED = 6;
+
+    public static final Integer BOOKING_PAYMENT_STATUS_UNPAID = 1;
+    public static final Integer BOOKING_PAYMENT_STATUS_DEPOSIT_PAID = 2;
+    public static final Integer BOOKING_PAYMENT_STATUS_FULLY_PAID = 3;
+    public static final Integer BOOKING_PAYMENT_STATUS_REFUNDED = 4;
 
     public static final Integer BOOKING_HISTORY_STATUS_PENDING = 1;
     public static final Integer BOOKING_HISTORY_STATUS_CONFIRMED = 2;

@@ -47,7 +47,7 @@ public class CarController extends ABasicController {
     }
 
     @GetMapping(value = "/get/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAR_R')")
+    @PreAuthorize("hasRole('CAR_V')")
     public ApiResponse<CarDto> get(@PathVariable("id") Long id) {
         return makeSuccessResponse(carService.getById(id), "Get car successfully");
     }

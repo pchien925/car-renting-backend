@@ -9,4 +9,6 @@ public class CreateCarImageRequest {
     private String image;
 
     private Boolean isThumbnail;
+
+    private Integer ordering;
 }

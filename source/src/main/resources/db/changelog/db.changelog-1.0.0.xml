@@ -110,6 +110,9 @@
             <column name="account_id" type="bigint">
                 <constraints nullable="false" unique="true"/>
             </column>
+            <column name="address_id" type="BIGINT">
+                <constraints unique="true"/>
+            </column>
             <column name="status" type="INT"><constraints nullable="false"/></column>
             <column name="created_by" type="VARCHAR(255)"><constraints nullable="false"/></column>
             <column name="created_date" type="datetime"><constraints nullable="false"/></column>
@@ -125,13 +128,12 @@
             <column name="id" type="BIGINT">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_addressPK"/>
             </column>
+            <column name="lat" type="DECIMAL(10,7)"/>
+            <column name="lon" type="DECIMAL(10,7)"/>
             <column name="address" type="VARCHAR(255)"/>
-            <column name="name" type="VARCHAR(255)"/>
-            <column name="phone" type="VARCHAR(255)"/>
             <column name="province_id" type="BIGINT"/>
             <column name="district_id" type="BIGINT"/>
             <column name="ward_id" type="BIGINT"/>
-            <column name="user_id" type="BIGINT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
             </column>
@@ -198,13 +200,12 @@
                                  constraintName="FK30tks1lqufixlmk8b08gti667" deferrable="false"
                                  initiallyDeferred="false" referencedColumnNames="id"
                                  referencedTableName="db_base_account" validate="true"/>
-    </changeSet>
-    <changeSet author="base" id="1697783111984-12">
-        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="db_base_address"
-                                 constraintName="FK20mqlhry7ck664s85wk1eq1qn" deferrable="false"
+        <addForeignKeyConstraint baseColumnNames="address_id" baseTableName="db_base_user"
+                                 constraintName="fk_user_address" deferrable="false"
                                  initiallyDeferred="false" referencedColumnNames="id"
-                                 referencedTableName="db_base_user" validate="true"/>
+                                 referencedTableName="db_base_address" validate="true"/>
     </changeSet>
+
     <changeSet author="base" id="1697783111984-13">
         <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="db_base_role_permission"
                                  constraintName="FKkwktf6145nb9dqrgemft4isdi" deferrable="false"

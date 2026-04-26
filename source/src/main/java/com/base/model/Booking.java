@@ -35,10 +35,13 @@ public class Booking extends Auditable<String>{
     Date endDate;
     
     String note;
-    
-    @Column(name = "booking_status")
-    Integer bookingStatus; // 1: PENDING, 2: DEPOSITED, 3: FULL_PAID, 4: CANCELLED, 5: REFUNDED
-    
+
+    @Column(name = "state")
+    Integer state; // 1: PENDING, 2: CONFIRMED, 3: PICKED_UP, 4: RETURNED, 5: COMPLETED, 6: CANCELLED
+
+    @Column(name = "payment_status")
+    Integer paymentStatus; // 1: UNPAID, 2: DEPOSIT_PAID, 3: FULLY_PAID, 4: REFUNDED
+
     @Column(name = "deposit_amount", precision = 19, scale = 2)
     BigDecimal depositAmount;
     

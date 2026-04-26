@@ -132,6 +132,7 @@
             </column>
             <column name="model_id" type="BIGINT"/>
             <column name="owner_id" type="BIGINT"/>
+            <column name="address_id" type="BIGINT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
             </column>
@@ -158,6 +159,11 @@
                                  constraintName="FK_car_owner"
                                  referencedColumnNames="id"
                                  referencedTableName="db_base_user"/>
+        <addForeignKeyConstraint baseColumnNames="address_id"
+                                 baseTableName="db_base_car"
+                                 constraintName="FK_car_address"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_address"/>
         <addForeignKeyConstraint baseColumnNames="car_id"
                                  baseTableName="db_base_car_document"
                                  constraintName="FK_car_document_car"
@@ -168,6 +174,9 @@
         </createIndex>
         <createIndex indexName="IDX_car_owner_id" tableName="db_base_car">
             <column name="owner_id"/>
+        </createIndex>
+        <createIndex indexName="IDX_car_address_id" tableName="db_base_car">
+            <column name="address_id"/>
         </createIndex>
         <createIndex indexName="IDX_car_document_car_id" tableName="db_base_car_document">
             <column name="car_id"/>
@@ -217,6 +226,7 @@
             </column>
             <column name="image_url" type="VARCHAR(255)"/>
             <column name="is_thumbnail" type="BIT(1)"/>
+            <column name="ordering" type="INT"/>
             <column name="car_id" type="BIGINT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>

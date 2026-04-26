@@ -11,6 +11,7 @@ import com.base.mapper.CarMapper;
 import com.base.mapper.CarImageMapper;
 import com.base.mapper.CarPricingMapper;
 import com.base.mapper.CarVerifyLogMapper;
+import com.base.mapper.AddressMapper;
 import com.base.model.Car;
 import com.base.model.CarDocument;
 import com.base.model.CarFeature;
@@ -18,6 +19,7 @@ import com.base.model.CarImage;
 import com.base.model.CarPricing;
 import com.base.model.CarVerifyLog;
 import com.base.model.User;
+import com.base.model.Address;
 import com.base.model.criteria.CarCriteria;
 import com.base.model.criteria.CarVerifyLogCriteria;
 import com.base.repository.CarFeatureRepository;
@@ -25,9 +27,9 @@ import com.base.repository.CarModelRepository;
 import com.base.repository.CarRepository;
 import com.base.repository.CarVerifyLogRepository;
 import com.base.repository.UserRepository;
+import com.base.repository.AdministrativeAreaRepository;
 import com.base.request.car.*;
 import com.base.request.car.CreateCarImageRequest;
-import com.base.request.car.CreateCarPricingRequest;
 import com.base.service.ABasicService;
 import com.base.service.CarService;
 import lombok.RequiredArgsConstructor;
@@ -57,6 +59,8 @@ public class CarServiceImpl extends ABasicService implements CarService {
     private final CarFeatureRepository carFeatureRepository;
     private final CarModelRepository carModelRepository;
     private final CarVerifyLogRepository carVerifyLogRepository;
+    private final AddressMapper addressMapper;
+    private final AdministrativeAreaRepository administrativeAreaRepository;
 
     @Override
     @Transactional
@@ -66,6 +70,21 @@ public class CarServiceImpl extends ABasicService implements CarService {
         car.setOwner(getCurrentSessionUser());
         car.setModel(carModelRepository.findById(request.getModelId())
                 .orElseThrow(() -> new NotFoundException("Car model not found", ErrorCode.CAR_MODEL_NOT_FOUND)));
+
+        // Handle address
+        if (request.getAddress() != null) {
+            Address address = addressMapper.fromCreateRequestToEntity(request.getAddress());
+            if (request.getAddress().getWardId() != null) {
+                address.setWard(administrativeAreaRepository.findById(request.getAddress().getWardId()).orElse(null));
+            }
+            if (request.getAddress().getDistrictId() != null) {
+                address.setDistrict(administrativeAreaRepository.findById(request.getAddress().getDistrictId()).orElse(null));
+            }
+            if (request.getAddress().getProvinceId() != null) {
+                address.setProvince(administrativeAreaRepository.findById(request.getAddress().getProvinceId()).orElse(null));
+            }
+            car.setAddress(address);
+        }
 
         replaceFeatures(car, request.getFeatures());
         replaceImages(car, request.getImages());
@@ -90,6 +109,22 @@ public class CarServiceImpl extends ABasicService implements CarService {
             car.setModel(carModelRepository.findById(request.getModelId())
                     .orElseThrow(() -> new NotFoundException("Car model not found", ErrorCode.CAR_MODEL_NOT_FOUND)));
         }
+        
+        // Handle address
+        if (request.getAddress() != null) {
+            Address address = addressMapper.fromCreateRequestToEntity(request.getAddress());
+            if (request.getAddress().getWardId() != null) {
+                address.setWard(administrativeAreaRepository.findById(request.getAddress().getWardId()).orElse(null));
+            }
+            if (request.getAddress().getDistrictId() != null) {
+                address.setDistrict(administrativeAreaRepository.findById(request.getAddress().getDistrictId()).orElse(null));
+            }
+            if (request.getAddress().getProvinceId() != null) {
+                address.setProvince(administrativeAreaRepository.findById(request.getAddress().getProvinceId()).orElse(null));
+            }
+            car.setAddress(address);
+        }
+        
         if (request.getFeatures() != null) {
             replaceFeatures(car, request.getFeatures());
         }
@@ -222,10 +257,9 @@ public class CarServiceImpl extends ABasicService implements CarService {
         }
     }
 
-    private void replacePricing(Car car, CreateCarPricingRequest pricingRequest) {
+    private void replacePricing(Car car, CreateCarPricingForCarRequest pricingRequest) {
         car.getCarPricing().clear();
-        CarPricing pricing = carPricingMapper.fromNestedCreateRequestToEntity(pricingRequest);
-        pricing.setIsDefault(true);
+        CarPricing pricing = carPricingMapper.fromCreateForCarRequestToEntity(pricingRequest);
         pricing.setCar(car);
         car.getCarPricing().add(pricing);
     }

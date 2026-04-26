@@ -7,14 +7,18 @@ import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
 import com.base.mapper.AccountMapper;
+import com.base.mapper.AddressMapper;
 import com.base.mapper.UserMapper;
 import com.base.model.Account;
+import com.base.model.Address;
 import com.base.model.User;
 import com.base.model.criteria.UserCriteria;
 import com.base.repository.AccountRepository;
+import com.base.repository.AdministrativeAreaRepository;
 import com.base.repository.RoleRepository;
 import com.base.repository.UserRepository;
 import com.base.request.user.CreateUserRequest;
+import com.base.request.user.UpdateProfileRequest;
 import com.base.request.user.UpdateUserRequest;
 import com.base.service.ABasicService;
 import com.base.service.UserService;
@@ -38,6 +42,8 @@ public class UserServiceImpl extends ABasicService implements UserService {
     private final RoleRepository roleRepository;
     private final UserMapper userMapper;
     private final AccountMapper accountMapper;
+    private final AddressMapper addressMapper;
+    private final AdministrativeAreaRepository administrativeAreaRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Transactional
@@ -123,10 +129,41 @@ public class UserServiceImpl extends ABasicService implements UserService {
 
     @Override
     public UserDto getProfile(){
-        User user = userRepository.findFirstByAccount_Id(getCurrentUser()).orElseThrow(
-                () -> new NotFoundException(ErrorCode.USER_ERROR_NOT_FOUND, "[User] not found")
-        );
+        User user = getCurrentSessionUser();
         return userMapper.fromUserToDetailDto(user);
+    }
+
+    @Transactional
+    @Override
+    public UserDto updateProfile(UpdateProfileRequest request) {
+        User user = getCurrentSessionUser();
+        userMapper.updateProfileEntityFromRequest(request, user);
+
+        if (request.getAddress() != null) {
+            Address address = user.getAddress();
+            if (address == null) {
+                address = new Address();
+                user.setAddress(address);
+            }
+
+            addressMapper.updateEntityFromCreateRequest(request.getAddress(), address);
+
+            if (request.getAddress().getWardId() != null) {
+                address.setWard(administrativeAreaRepository.findById(request.getAddress().getWardId())
+                        .orElseThrow(() -> new NotFoundException("Ward not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND)));
+            }
+            if (request.getAddress().getDistrictId() != null) {
+                address.setDistrict(administrativeAreaRepository.findById(request.getAddress().getDistrictId())
+                        .orElseThrow(() -> new NotFoundException("District not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND)));
+            }
+            if (request.getAddress().getProvinceId() != null) {
+                address.setProvince(administrativeAreaRepository.findById(request.getAddress().getProvinceId())
+                        .orElseThrow(() -> new NotFoundException("Province not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND)));
+            }
+        }
+
+        User saved = userRepository.save(user);
+        return userMapper.fromUserToDetailDto(saved);
     }
 
     @Override
@@ -140,5 +177,11 @@ public class UserServiceImpl extends ABasicService implements UserService {
                 .totalElements(users.getTotalElements())
                 .totalPages(users.getTotalPages())
                 .build();
+    }
+
+    private User getCurrentSessionUser() {
+        return userRepository.findFirstByAccount_Id(getCurrentUser()).orElseThrow(
+                () -> new NotFoundException(ErrorCode.USER_ERROR_NOT_FOUND, "[User] not found")
+        );
     }
 }

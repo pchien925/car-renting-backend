@@ -11,6 +11,7 @@ import org.mapstruct.Named;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.mapstruct.ReportingPolicy;
 
+import java.util.Comparator;
 import java.util.List;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE,
@@ -21,15 +22,28 @@ public interface CarImageMapper {
     @Mapping(source = "id", target = "id")
     @Mapping(source = "imageUrl", target = "imageUrl")
     @Mapping(source = "isThumbnail", target = "isThumbnail")
+    @Mapping(source = "ordering", target = "ordering")
     @Named("fromEntityToDto")
     CarImageDto fromEntityToDto(CarImage entity);
 
     @IterableMapping(elementTargetType = CarImageDto.class, qualifiedByName = "fromEntityToDto")
-    List<CarImageDto> fromEntityToDtoList(List<CarImage> entities);
+    default List<CarImageDto> fromEntityToDtoList(List<CarImage> entities) {
+        if (entities == null) {
+            return null;
+        }
+        return entities.stream()
+                .sorted(Comparator
+                        .comparing((CarImage image) -> !Boolean.TRUE.equals(image.getIsThumbnail()))
+                        .thenComparing(CarImage::getOrdering, Comparator.nullsLast(Integer::compareTo))
+                        .thenComparing(CarImage::getId, Comparator.nullsLast(Long::compareTo)))
+                .map(this::fromEntityToDto)
+                .toList();
+    }
 
     @BeanMapping(ignoreByDefault = true)
     @Mapping(source = "image", target = "imageUrl")
     @Mapping(source = "isThumbnail", target = "isThumbnail")
+    @Mapping(source = "ordering", target = "ordering")
     @Named("fromCreateRequestToEntity")
     CarImage fromCreateRequestToEntity(CreateCarImageRequest request);
 

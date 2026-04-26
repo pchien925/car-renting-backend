@@ -13,5 +13,7 @@ public class CarImageDto {
     private String imageUrl;
 
     private Boolean isThumbnail;
+
+    private Integer ordering;
 }
 

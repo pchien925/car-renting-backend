@@ -1,5 +1,6 @@
 package com.base.dto.user;
 
+import com.base.dto.address.AddressDto;
 import com.base.dto.role.RoleDto;
 import com.base.validation.JsonWebString;
 import lombok.Getter;
@@ -25,6 +26,7 @@ public class UserDto {
     private String avatarUrl;
     private Integer gender;
     private Integer kind;
+    private AddressDto address;
 
     private Integer status;
 }

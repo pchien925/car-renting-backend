@@ -189,5 +189,155 @@
             <column name="permission_id" valueNumeric="8911540000000013"/>
         </insert>
     </changeSet>
+
+    <changeSet author="base" id="20260424-609">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000014"/>
+            <column name="name" value="Create booking"/>
+            <column name="action" value="/v1/booking/create"/>
+            <column name="description" value="Create booking"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-24T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-24T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000015"/>
+            <column name="name" value="Get booking"/>
+            <column name="action" value="/v1/booking/get"/>
+            <column name="description" value="Get booking"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_R"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-24T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-24T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000016"/>
+            <column name="name" value="List booking"/>
+            <column name="action" value="/v1/booking/list"/>
+            <column name="description" value="List booking"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-24T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-24T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000017"/>
+            <column name="name" value="List booking histories"/>
+            <column name="action" value="/v1/booking/histories"/>
+            <column name="description" value="List booking histories"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_HIS_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-24T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-24T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000018"/>
+            <column name="name" value="Cancel booking"/>
+            <column name="action" value="/v1/booking/cancel"/>
+            <column name="description" value="Cancel booking"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_CAN_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-24T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-24T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000019"/>
+            <column name="name" value="Confirm booking"/>
+            <column name="action" value="/v1/booking/confirm"/>
+            <column name="description" value="Confirm booking"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_CON_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-24T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-24T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000020"/>
+            <column name="name" value="Complete booking"/>
+            <column name="action" value="/v1/booking/complete"/>
+            <column name="description" value="Complete booking"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_COM_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-24T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-24T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000021"/>
+            <column name="name" value="Handover booking"/>
+            <column name="action" value="/v1/booking/handover"/>
+            <column name="description" value="Handover booking"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_HAN_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-24T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-24T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000022"/>
+            <column name="name" value="Return booking"/>
+            <column name="action" value="/v1/booking/return"/>
+            <column name="description" value="Return booking"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_RET_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-24T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-24T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260424-610">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000014"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000015"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000016"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000017"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000018"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000019"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000020"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000021"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000022"/></insert>
+    </changeSet>
+
 </databaseChangeLog>
 

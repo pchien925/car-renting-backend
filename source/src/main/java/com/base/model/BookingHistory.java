@@ -28,4 +28,8 @@ public class BookingHistory extends Auditable<String> {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_id")
     Booking booking;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "change_by_id")
+    User changeBy;
 }

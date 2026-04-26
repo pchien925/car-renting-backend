@@ -2,6 +2,7 @@ package com.base.mapper;
 
 import com.base.dto.carPricing.CarPricingDto;
 import com.base.model.CarPricing;
+import com.base.request.car.CreateCarPricingForCarRequest;
 import com.base.request.car.CreateCarPricingRequest;
 import com.base.request.car.UpdateCarPricingRequest;
 import org.mapstruct.*;
@@ -24,8 +25,9 @@ public interface CarPricingMapper {
     @Mapping(source = "securityDeposit", target = "securityDeposit")
     @Mapping(source = "startDate", target = "startDate")
     @Mapping(source = "endDate", target = "endDate")
-    @Named("fromNestedCreateRequestToEntity")
-    CarPricing fromNestedCreateRequestToEntity(CreateCarPricingRequest request);
+    @Mapping(source = "isDefault", target = "isDefault")
+    @Named("fromCreateForCarRequestToEntity")
+    CarPricing fromCreateForCarRequestToEntity(CreateCarPricingForCarRequest request);
 
     @BeanMapping(ignoreByDefault = true)
     @Mapping(source = "dailyRate", target = "dailyRate")

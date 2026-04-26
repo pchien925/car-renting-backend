@@ -1,6 +1,7 @@
 package com.base.model;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,6 +20,12 @@ public class Address extends Auditable<String>{
     @GeneratedValue(generator = "idGenerator")
     private Long id;
 
+    @Column(name = "lat", precision = 10, scale = 7)
+    private BigDecimal lat;
+
+    @Column(name = "lon", precision = 10, scale = 7)
+    private BigDecimal lon;
+
     @Column(name = "address")
     private String address;
 
@@ -34,13 +41,4 @@ public class Address extends Auditable<String>{
     @JoinColumn(name = "province_id")
     private AdministrativeArea province;
 
-    @Column(name = "name")
-    private String name;
-
-    @Column(name = "phone")
-    private String phone;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
-    private User user;
 }
