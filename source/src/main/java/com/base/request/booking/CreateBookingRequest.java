@@ -17,5 +17,7 @@ public class CreateBookingRequest {
     private Date endDate;
 
     private String note;
+
+    private String couponCode;
 }
 

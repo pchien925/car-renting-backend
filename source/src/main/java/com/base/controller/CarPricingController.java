@@ -55,7 +55,6 @@ public class CarPricingController extends ABasicController {
     }
 
     @GetMapping(value = "/auto-complete", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAR_PRI_AC')")
     public ApiResponse<ResponseListDto<List<CarPricingDto>>> autoComplete(CarPricingCriteria criteria) {
         return makeSuccessResponse(carPricingService.autoComplete(criteria), "Get car pricing auto-complete successfully");
     }

@@ -1,0 +1,188 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260428-611">
+        <addColumn tableName="db_base_coupon">
+            <column name="is_used" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet author="base" id="20260428-612">
+        <addColumn tableName="db_base_promotion">
+            <column name="state" type="INT"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- Promotion Create Permission -->
+    <changeSet author="base" id="20260428-613">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000023"/>
+            <column name="name" value="Create promotion"/>
+            <column name="action" value="/api/v1/promotion/create"/>
+            <column name="description" value="Create promotion"/>
+            <column name="name_group" value="Promotion"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PROM_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-28T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-28T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Promotion Read Permission -->
+    <changeSet author="base" id="20260428-614">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000024"/>
+            <column name="name" value="Get promotion"/>
+            <column name="action" value="/api/v1/promotion/get"/>
+            <column name="description" value="Get promotion"/>
+            <column name="name_group" value="Promotion"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PROM_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-28T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-28T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Promotion List Permission -->
+    <changeSet author="base" id="20260428-615">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000025"/>
+            <column name="name" value="List promotion"/>
+            <column name="action" value="/api/v1/promotion/list"/>
+            <column name="description" value="List promotion"/>
+            <column name="name_group" value="Promotion"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PROM_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-28T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-28T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Promotion Update Permission -->
+    <changeSet author="base" id="20260428-616">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000026"/>
+            <column name="name" value="Update promotion"/>
+            <column name="action" value="/api/v1/promotion/update"/>
+            <column name="description" value="Update promotion"/>
+            <column name="name_group" value="Promotion"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PROM_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-28T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-28T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Promotion Change State Permission -->
+    <changeSet author="base" id="20260428-617">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000027"/>
+            <column name="name" value="Change promotion state"/>
+            <column name="action" value="/api/v1/promotion/change-state"/>
+            <column name="description" value="Change promotion state"/>
+            <column name="name_group" value="Promotion"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PROM_C_S"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-28T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-28T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Promotion Delete Permission -->
+    <changeSet author="base" id="20260428-618">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000028"/>
+            <column name="name" value="Delete promotion"/>
+            <column name="action" value="/api/v1/promotion/delete"/>
+            <column name="description" value="Delete promotion"/>
+            <column name="name_group" value="Promotion"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PROM_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-28T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-28T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Coupon List Permission -->
+    <changeSet author="base" id="20260428-619">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000029"/>
+            <column name="name" value="List coupon"/>
+            <column name="action" value="/api/v1/coupon/list"/>
+            <column name="description" value="List coupon"/>
+            <column name="name_group" value="Coupon"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="COU_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-28T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-28T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Coupon Collect Permission -->
+    <changeSet author="base" id="20260428-620">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000030"/>
+            <column name="name" value="Collect coupon"/>
+            <column name="action" value="/api/v1/coupon/collect"/>
+            <column name="description" value="Collect coupon"/>
+            <column name="name_group" value="Coupon"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="COU_COL"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-04-28T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-04-28T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Assign Promotion Permissions to Staff Role (role_id = 15) -->
+    <changeSet author="base" id="20260428-622">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000023"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000024"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000025"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000026"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000027"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000028"/></insert>
+    </changeSet>
+
+    <!-- Assign Coupon Permissions to Staff Role (role_id = 15) -->
+    <changeSet author="base" id="20260428-623">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000029"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000030"/></insert>
+    </changeSet>
+
+    <!-- Add discount_amount column to booking table -->
+    <changeSet author="base" id="20260430-701">
+        <addColumn tableName="db_base_booking">
+            <column name="discount_amount" type="DECIMAL(19,2)" defaultValue="0" remarks="Discount amount from coupon"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>
+

@@ -37,7 +37,6 @@ public interface CarCalendarExceptionMapper {
     @Mapping(source = "startDate", target = "startDate")
     @Mapping(source = "endDate", target = "endDate")
     @Mapping(source = "reason", target = "reason")
-    @Mapping(source = "status", target = "status")
     void fromUpdateRequestToEntity(UpdateCarCalendarExceptionRequest request, @MappingTarget CarCalendarException entity);
 }
 

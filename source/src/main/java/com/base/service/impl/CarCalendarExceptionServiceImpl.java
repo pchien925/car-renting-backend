@@ -1,7 +1,9 @@
 package com.base.service.impl;
 
+import com.base.constant.BaseConstant;
 import com.base.dto.ResponseListDto;
 import com.base.dto.carCalendarException.CarCalendarExceptionDto;
+import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
 import com.base.mapper.CarCalendarExceptionMapper;
@@ -20,6 +22,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -33,11 +36,21 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
     @Override
     @Transactional
     public CarCalendarExceptionDto create(CreateCarCalendarExceptionRequest request) {
+        validateDateRange(request.getStartDate(), request.getEndDate());
+
         Car car = carRepository.findById(request.getCarId())
                 .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
 
+        Date queryStartDate = request.getStartDate();
+        Date queryEndDate = request.getEndDate();
+
+        if (carCalendarExceptionRepository.existsOverlap(car.getId(), queryStartDate, queryEndDate)) {
+            throw new BadRequestException("Car calendar exception overlaps with an existing schedule", ErrorCode.CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT);
+        }
+
         CarCalendarException entity = carCalendarExceptionMapper.fromCreateRequestToEntity(request);
         entity.setCar(car);
+        entity.setStatus(BaseConstant.STATUS_ACTIVE);
 
         return carCalendarExceptionMapper.fromEntityToDto(carCalendarExceptionRepository.save(entity));
     }
@@ -46,13 +59,20 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
     @Transactional
     public CarCalendarExceptionDto update(UpdateCarCalendarExceptionRequest request) {
         CarCalendarException entity = carCalendarExceptionRepository.findById(request.getId())
-                .orElseThrow(() -> new NotFoundException("Car calendar exception not found", ErrorCode.ERROR_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException("Car calendar exception not found", ErrorCode.CAR_CALENDAR_EXCEPTION_NOT_FOUND));
 
-        Car car = carRepository.findById(request.getCarId())
-                .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
+        validateDateRange(request.getStartDate(), request.getEndDate());
+
+        Date queryStartDate = request.getStartDate();
+        Date queryEndDate = request.getEndDate();
+
+        if (entity.getCar() != null
+                && carCalendarExceptionRepository.existsOverlapExceptId(entity.getCar().getId(), queryStartDate, queryEndDate, entity.getId())) {
+            throw new BadRequestException("Car calendar exception overlaps with an existing schedule", ErrorCode.CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT);
+        }
 
         carCalendarExceptionMapper.fromUpdateRequestToEntity(request, entity);
-        entity.setCar(car);
+        entity.setStatus(BaseConstant.STATUS_ACTIVE);
 
         return carCalendarExceptionMapper.fromEntityToDto(carCalendarExceptionRepository.save(entity));
     }
@@ -61,14 +81,14 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
     public CarCalendarExceptionDto getById(Long id) {
         return carCalendarExceptionRepository.findById(id)
                 .map(carCalendarExceptionMapper::fromEntityToDto)
-                .orElseThrow(() -> new NotFoundException("Car calendar exception not found", ErrorCode.ERROR_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException("Car calendar exception not found", ErrorCode.CAR_CALENDAR_EXCEPTION_NOT_FOUND));
     }
 
     @Override
     @Transactional
     public void delete(Long id) {
         CarCalendarException entity = carCalendarExceptionRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Car calendar exception not found", ErrorCode.ERROR_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException("Car calendar exception not found", ErrorCode.CAR_CALENDAR_EXCEPTION_NOT_FOUND));
 
         carCalendarExceptionRepository.delete(entity);
     }
@@ -81,6 +101,12 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
                 .totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages())
                 .build();
+    }
+
+    private void validateDateRange(Date startDate, Date endDate) {
+        if (startDate.after(endDate)) {
+            throw new BadRequestException("Start date must be before or equal to end date", ErrorCode.BOOKING_ERROR_DATE_INVALID);
+        }
     }
 }
 

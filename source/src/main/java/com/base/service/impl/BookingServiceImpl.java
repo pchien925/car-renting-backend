@@ -3,35 +3,21 @@ package com.base.service.impl;
 import com.base.constant.BaseConstant;
 import com.base.dto.ResponseListDto;
 import com.base.dto.booking.BookingDto;
+import com.base.dto.booking.CalculatePriceDto;
 import com.base.dto.bookingHistory.BookingHistoryDto;
 import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
 import com.base.mapper.BookingHistoryMapper;
 import com.base.mapper.BookingMapper;
-import com.base.model.Booking;
-import com.base.model.BookingHistory;
-import com.base.model.Car;
-import com.base.model.CarPricing;
-import com.base.model.HandoverImage;
-import com.base.model.HandoverReport;
-import com.base.model.User;
+import com.base.model.*;
 import com.base.model.criteria.BookingCriteria;
 import com.base.model.criteria.BookingHistoryCriteria;
-import com.base.repository.BookingHistoryRepository;
-import com.base.repository.BookingRepository;
-import com.base.repository.CarCalendarExceptionRepository;
-import com.base.repository.CarPricingRepository;
-import com.base.repository.CarRepository;
-import com.base.repository.HandoverReportRepository;
-import com.base.repository.UserRepository;
-import com.base.request.booking.BookingActionRequest;
-import com.base.request.booking.CompleteBookingRequest;
-import com.base.request.booking.CreateBookingRequest;
-import com.base.request.booking.CreateHandoverImageRequest;
-import com.base.request.booking.CreateHandoverReportRequest;
+import com.base.repository.*;
+import com.base.request.booking.*;
 import com.base.service.ABasicService;
 import com.base.service.BookingService;
+import com.base.service.CarPricingService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -39,24 +25,27 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.time.temporal.ChronoUnit;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.TimeZone;
+import java.util.concurrent.TimeUnit;
 
 @Service
 @RequiredArgsConstructor
 public class BookingServiceImpl extends ABasicService implements BookingService {
-
     private final BookingRepository bookingRepository;
     private final BookingHistoryRepository bookingHistoryRepository;
     private final HandoverReportRepository handoverReportRepository;
     private final CarRepository carRepository;
-    private final CarPricingRepository carPricingRepository;
+    private final CarPricingService carPricingService;
     private final CarCalendarExceptionRepository carCalendarExceptionRepository;
     private final UserRepository userRepository;
+    private final CouponRepository couponRepository;
     private final BookingMapper bookingMapper;
     private final BookingHistoryMapper bookingHistoryMapper;
 
@@ -72,20 +61,27 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
             throw new BadRequestException("Car is not available for booking", ErrorCode.BOOKING_ERROR_INVALID_STATE);
         }
 
-        if (bookingRepository.findOverlaps(car.getId(), request.getStartDate(), request.getEndDate(), BaseConstant.BOOKING_STATE_CANCELLED).size() > 0) {
-            throw new BadRequestException("Car has been booked for selected date range", ErrorCode.BOOKING_ERROR_TIME_CONFLICT);
+        if (!bookingRepository.findOverlaps(car.getId(), request.getStartDate(), request.getEndDate(), BaseConstant.BOOKING_STATE_CANCELLED).isEmpty()) {
+            throw new BadRequestException("Car has already been booked for the selected dates", ErrorCode.BOOKING_ERROR_TIME_CONFLICT);
         }
 
         if (carCalendarExceptionRepository.existsOverlap(car.getId(), request.getStartDate(), request.getEndDate())) {
-            throw new BadRequestException("Car is blocked for selected date range", ErrorCode.BOOKING_ERROR_TIME_CONFLICT);
+            throw new BadRequestException("Car is blocked for the selected date range", ErrorCode.BOOKING_ERROR_TIME_CONFLICT);
         }
 
-        CarPricing pricing = carPricingRepository.findByCarIdAndIsDefaultTrue(car.getId())
-                .orElseThrow(() -> new NotFoundException("Car pricing not found", ErrorCode.CAR_PRICING_NOT_FOUND));
+        CarPricing startDayPricing = carPricingService.getPricingByDateRange(car.getId(), request.getStartDate());
 
-        long totalDays = countDays(request.getStartDate(), request.getEndDate());
-        BigDecimal totalAmount = pricing.getDailyRate().multiply(BigDecimal.valueOf(totalDays));
-        BigDecimal depositAmount = pricing.getSecurityDeposit() == null ? BigDecimal.ZERO : pricing.getSecurityDeposit();
+        BigDecimal totalAmount = calculateTotalAmount(car.getId(), request.getStartDate(), request.getEndDate());
+        BigDecimal depositAmount = startDayPricing.getSecurityDeposit() == null ? BigDecimal.ZERO : startDayPricing.getSecurityDeposit();
+
+        // Process coupon if provided
+        BigDecimal discountAmount = BigDecimal.ZERO;
+        Coupon appliedCoupon = null;
+        
+        if (request.getCouponCode() != null && !request.getCouponCode().isBlank()) {
+            appliedCoupon = validateAndApplyCoupon(request.getCouponCode(), totalAmount, getCurrentSessionUser());
+            discountAmount = calculateDiscount(appliedCoupon.getPromotion(), totalAmount);
+        }
 
         Booking booking = bookingMapper.fromCreateRequestToEntity(request);
         booking.setCar(car);
@@ -94,10 +90,21 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         booking.setPaymentStatus(BaseConstant.BOOKING_PAYMENT_STATUS_UNPAID);
         booking.setDepositAmount(depositAmount);
         booking.setTotalAmount(totalAmount);
+        booking.setDiscountAmount(discountAmount);
+        booking.setCoupon(appliedCoupon);
         booking.setStatus(BaseConstant.STATUS_ACTIVE);
 
         Booking saved = bookingRepository.save(booking);
-        createHistory(saved, "Tạo yêu cầu đặt xe", saved.getState());
+        
+        // Mark coupon as used if applied
+        if (appliedCoupon != null) {
+            appliedCoupon.setIsUsed(true);
+            couponRepository.save(appliedCoupon);
+        }
+
+        String couponNote = (appliedCoupon != null) ? "Mã: " + appliedCoupon.getCode() : "Không dùng mã";
+        createHistory(saved, String.format(BaseConstant.MSG_HISTORY_CREATE, couponNote), saved.getState());
+
         return bookingMapper.fromEntityToDetailDto(saved);
     }
 
@@ -105,7 +112,6 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
     @Transactional(readOnly = true)
     public BookingDto getById(Long id) {
         Booking booking = getBookingOrThrow(id);
-        ensureCanRead(booking);
         return bookingMapper.fromEntityToDetailDto(booking);
     }
 
@@ -160,7 +166,8 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         }
 
         Booking saved = bookingRepository.save(booking);
-        createHistory(saved, request.getReason() == null ? "Khach thue huy don" : request.getReason(), saved.getState());
+        String reason = (request.getReason() != null && !request.getReason().isBlank()) ? request.getReason() : "Người dùng hủy";
+        createHistory(saved, String.format(BaseConstant.MSG_HISTORY_CANCEL, reason), saved.getState());
         return bookingMapper.fromEntityToDetailDto(saved);
     }
 
@@ -180,7 +187,8 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         }
 
         Booking saved = bookingRepository.save(booking);
-        createHistory(saved, request.getReason() == null ? "Chu xe xac nhan don" : request.getReason(), saved.getState());
+        createHistory(saved, BaseConstant.MSG_HISTORY_CONFIRM, saved.getState());
+
         return bookingMapper.fromEntityToDetailDto(saved);
     }
 
@@ -194,13 +202,15 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
             throw new BadRequestException("Only returned booking can be completed", ErrorCode.BOOKING_ERROR_INVALID_STATE);
         }
 
-        BigDecimal additionalAmount = request.getAdditionalAmount() == null ? BigDecimal.ZERO : request.getAdditionalAmount();
-        booking.setTotalAmount(booking.getTotalAmount().add(additionalAmount));
+        BigDecimal extra = request.getAdditionalAmount() == null ? BigDecimal.ZERO : request.getAdditionalAmount();
+        booking.setTotalAmount(booking.getTotalAmount().add(extra));
         booking.setState(BaseConstant.BOOKING_STATE_COMPLETED);
         booking.setPaymentStatus(BaseConstant.BOOKING_PAYMENT_STATUS_FULLY_PAID);
 
         Booking saved = bookingRepository.save(booking);
-        createHistory(saved, request.getReason() == null ? "Hoan tat don thue" : request.getReason(), saved.getState());
+        String reason = (request.getReason() != null) ? request.getReason() : "Thanh toán xong";
+        createHistory(saved, String.format(BaseConstant.MSG_HISTORY_COMPLETE, extra, reason), saved.getState());
+
         return bookingMapper.fromEntityToDetailDto(saved);
     }
 
@@ -218,7 +228,10 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
 
         booking.setState(BaseConstant.BOOKING_STATE_PICKED_UP);
         Booking saved = bookingRepository.save(booking);
-        createHistory(saved, "Ban giao xe", saved.getState());
+
+        String note = (request.getNote() != null && !request.getNote().isBlank()) ? request.getNote() : "N/A";
+        createHistory(saved, String.format(BaseConstant.MSG_HISTORY_HANDOVER,
+                request.getOdometer(), request.getFuelLevel(), note), saved.getState());
         return bookingMapper.fromEntityToDetailDto(saved);
     }
 
@@ -236,8 +249,56 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
 
         booking.setState(BaseConstant.BOOKING_STATE_RETURNED);
         Booking saved = bookingRepository.save(booking);
-        createHistory(saved, "Nhan lai xe", saved.getState());
+
+        String note = (request.getNote() != null && !request.getNote().isBlank()) ? request.getNote() : "N/A";
+        createHistory(saved, String.format(BaseConstant.MSG_HISTORY_RETURN,
+                request.getOdometer(), request.getFuelLevel(), note), saved.getState());
         return bookingMapper.fromEntityToDetailDto(saved);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public CalculatePriceDto calculatePrice(CalculatePriceRequest request) {
+        validateBookingDateRange(request.getStartDate(), request.getEndDate());
+
+        Car car = carRepository.findById(request.getCarId())
+                .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
+
+        if (!BaseConstant.CAR_STATE_VERIFIED.equals(car.getState())) {
+            throw new BadRequestException("Car is not available for booking", ErrorCode.BOOKING_ERROR_INVALID_STATE);
+        }
+
+        CarPricing startDayPricing = carPricingService.getPricingByDateRange(car.getId(), request.getStartDate());
+
+        long totalDays = countDays(request.getStartDate(), request.getEndDate());
+        BigDecimal totalAmount = calculateTotalAmount(car.getId(), request.getStartDate(), request.getEndDate());
+        BigDecimal depositAmount = startDayPricing.getSecurityDeposit() == null ? BigDecimal.ZERO : startDayPricing.getSecurityDeposit();
+
+        // ✨ Process coupon if provided
+        BigDecimal discountAmount = BigDecimal.ZERO;
+        String couponCode = null;
+        String promotionName = null;
+
+        if (request.getCouponCode() != null && !request.getCouponCode().isBlank()) {
+            Coupon appliedCoupon = validateAndApplyCoupon(request.getCouponCode(), totalAmount, getCurrentSessionUser());
+            discountAmount = calculateDiscount(appliedCoupon.getPromotion(), totalAmount);
+            couponCode = appliedCoupon.getCode();
+            promotionName = appliedCoupon.getPromotion().getName();
+        }
+
+        BigDecimal finalAmount = totalAmount.subtract(discountAmount);
+
+        return CalculatePriceDto.builder()
+                .carId(car.getId())
+                .totalDays(totalDays)
+                .dailyRate(resolveEffectiveRate(startDayPricing, request.getStartDate()))
+                .totalAmount(totalAmount)
+                .discountAmount(discountAmount)
+                .finalAmount(finalAmount)
+                .depositAmount(depositAmount)
+                .couponCode(couponCode)
+                .promotionName(promotionName)
+                .build();
     }
 
     private void createHandoverReport(Booking booking, CreateHandoverReportRequest request, Integer reportType) {
@@ -262,35 +323,7 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         handoverReportRepository.save(report);
     }
 
-    private void ensureCanRead(Booking booking) {
-        if (isAdmin() || isStaff()) {
-            return;
-        }
-
-        User current = getCurrentSessionUser();
-        if (isOwner()) {
-            if (booking.getCar() == null || booking.getCar().getOwner() == null
-                    || !booking.getCar().getOwner().getId().equals(current.getId())) {
-                throw new BadRequestException("Permission denied", ErrorCode.BOOKING_ERROR_PERMISSION_DENIED);
-            }
-            return;
-        }
-
-        if (isRenter()) {
-            if (booking.getRenter() == null || !booking.getRenter().getId().equals(current.getId())) {
-                throw new BadRequestException("Permission denied", ErrorCode.BOOKING_ERROR_PERMISSION_DENIED);
-            }
-            return;
-        }
-
-        throw new BadRequestException("Permission denied", ErrorCode.BOOKING_ERROR_PERMISSION_DENIED);
-    }
-
     private void ensureOwnerAction(Booking booking) {
-        if (isAdmin() || isStaff()) {
-            return;
-        }
-
         User current = getCurrentSessionUser();
         if (!isOwner() || booking.getCar() == null || booking.getCar().getOwner() == null
                 || !booking.getCar().getOwner().getId().equals(current.getId())) {
@@ -299,10 +332,6 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
     }
 
     private void ensureRenterAction(Booking booking) {
-        if (isAdmin() || isStaff()) {
-            return;
-        }
-
         User current = getCurrentSessionUser();
         if (!isRenter() || booking.getRenter() == null || !booking.getRenter().getId().equals(current.getId())) {
             throw new BadRequestException("Only renter can perform this action", ErrorCode.BOOKING_ERROR_PERMISSION_DENIED);
@@ -324,15 +353,68 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
     }
 
     private void validateBookingDateRange(Date startDate, Date endDate) {
-        if (startDate.after(endDate)) {
-            throw new BadRequestException("Start date must be before or equal to end date", ErrorCode.BOOKING_ERROR_DATE_INVALID);
+        LocalDate start   = startDate.toInstant().atZone(ZoneOffset.UTC).toLocalDate();
+        LocalDate end     = endDate.toInstant().atZone(ZoneOffset.UTC).toLocalDate();
+        LocalDate todayUTC = LocalDate.now(ZoneOffset.UTC);
+
+        if (start.isBefore(todayUTC)) {
+            throw new BadRequestException(
+                    "Start date cannot be in the past",
+                    ErrorCode.BOOKING_ERROR_DATE_INVALID);
+        }
+
+        if (start.isAfter(end)) {
+            throw new BadRequestException(
+                    "Start date must be before or equal to end date",
+                    ErrorCode.BOOKING_ERROR_DATE_INVALID);
         }
     }
 
     private long countDays(Date startDate, Date endDate) {
-        LocalDate start = startDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-        LocalDate end = endDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-        return ChronoUnit.DAYS.between(start, end) + 1;
+        LocalDate start = startDate.toInstant().atZone(ZoneOffset.UTC).toLocalDate();
+        LocalDate end   = endDate.toInstant().atZone(ZoneOffset.UTC).toLocalDate();
+        return end.toEpochDay() - start.toEpochDay() + 1;
+    }
+
+    private BigDecimal calculateTotalAmount(Long carId, Date startDate, Date endDate) {
+        LocalDate current = startDate.toInstant().atZone(ZoneOffset.UTC).toLocalDate();
+        LocalDate last    = endDate.toInstant().atZone(ZoneOffset.UTC).toLocalDate();
+
+        BigDecimal total = BigDecimal.ZERO;
+
+        while (!current.isAfter(last)) {
+            Date currentAsDate = Date.from(current.atStartOfDay(ZoneOffset.UTC).toInstant());
+            CarPricing pricing = carPricingService.getPricingByDateRange(carId, currentAsDate);
+            total = total.add(resolveEffectiveRate(pricing, currentAsDate));
+            current = current.plusDays(1);
+        }
+
+        return total;
+    }
+
+    private BigDecimal resolveEffectiveRate(CarPricing pricing, Date date) {
+        boolean weekend = isWeekend(date);
+
+        if (weekend && pricing.getWeekendRate() != null) {
+            return pricing.getWeekendRate();
+        }
+
+        if (pricing.getDailyRate() != null) {
+            return pricing.getDailyRate();
+        }
+
+        if (pricing.getWeekendRate() != null) {
+            return pricing.getWeekendRate();
+        }
+
+        return BigDecimal.ZERO;
+    }
+
+    private boolean isWeekend(Date date) {
+        Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        calendar.setTime(date);
+        int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
+        return dayOfWeek == Calendar.SATURDAY || dayOfWeek == Calendar.SUNDAY;
     }
 
     private User getCurrentSessionUser() {
@@ -340,5 +422,79 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         return userRepository.findFirstByAccount_Id(accountId)
                 .orElseThrow(() -> new NotFoundException("User not found", ErrorCode.USER_ERROR_NOT_FOUND));
     }
-}
 
+    private Coupon validateAndApplyCoupon(String couponCode, BigDecimal bookingAmount, User currentUser) {
+        // 1. Check coupon exists and belongs to current user
+        Coupon coupon = couponRepository.findByCodeAndUserId(couponCode, currentUser.getId())
+                .orElseThrow(() -> new NotFoundException(
+                        "Coupon not found or doesn't belong to you",
+                        ErrorCode.COUPON_ERROR_NOT_FOUND
+                ));
+
+        // 2. Check not already used
+        if (Boolean.TRUE.equals(coupon.getIsUsed())) {
+            throw new BadRequestException(
+                    "Coupon has already been used",
+                    ErrorCode.COUPON_ERROR_ALREADY_USED
+            );
+        }
+
+        // 3. Check promotion is ACTIVE
+        Promotion promotion = coupon.getPromotion();
+        if (!BaseConstant.PROMOTION_STATE_ACTIVE.equals(promotion.getState())) {
+            throw new BadRequestException(
+                    "Promotion is not active",
+                    ErrorCode.PROMOTION_ERROR_INACTIVE
+            );
+        }
+
+        // 4. Check promotion dates
+        Date now = new Date();
+        if (now.before(promotion.getStartDate())) {
+            throw new BadRequestException(
+                    "Promotion has not started yet",
+                    ErrorCode.PROMOTION_ERROR_NOT_STARTED
+            );
+        }
+        if (now.after(promotion.getEndDate())) {
+            throw new BadRequestException(
+                    "Promotion has expired",
+                    ErrorCode.PROMOTION_ERROR_EXPIRED
+            );
+        }
+
+        // 5. Check minimum order value
+        if (promotion.getMinOrderValue() != null &&
+                bookingAmount.compareTo(BigDecimal.valueOf(promotion.getMinOrderValue())) < 0) {
+            throw new BadRequestException(
+                    "Order amount is below minimum requirement: " + promotion.getMinOrderValue(),
+                    ErrorCode.BOOKING_ERROR_AMOUNT_TOO_LOW
+            );
+        }
+
+        return coupon;
+    }
+
+    private BigDecimal calculateDiscount(Promotion promotion, BigDecimal bookingAmount) {
+        BigDecimal discount = BigDecimal.ZERO;
+
+        if (BaseConstant.PROMOTION_TYPE_FIXED.equals(promotion.getDiscountType())) {
+            // FIXED: discount = min(discountValue, bookingAmount)
+            discount = promotion.getDiscountValue().min(bookingAmount);
+        } else if (BaseConstant.PROMOTION_TYPE_PERCENTAGE.equals(promotion.getDiscountType())) {
+            // PERCENTAGE: discount = (amount * percentage / 100), capped by maxDiscount
+            BigDecimal percentDiscount = bookingAmount
+                    .multiply(promotion.getDiscountValue())
+                    .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+
+            if (promotion.getMaxDiscount() != null) {
+                discount = percentDiscount.min(promotion.getMaxDiscount());
+            } else {
+                discount = percentDiscount;
+            }
+        }
+
+        return discount;
+    }
+
+}

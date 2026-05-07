@@ -1,0 +1,87 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Payment Init Permission -->
+    <changeSet author="base" id="20260507-801">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000031"/>
+            <column name="name" value="Init payment"/>
+            <column name="action" value="/api/v1/payment/init"/>
+            <column name="description" value="Initialize payment"/>
+            <column name="name_group" value="Payment"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PAY_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-07T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-07T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Payment View Permission -->
+    <changeSet author="base" id="20260507-802">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000032"/>
+            <column name="name" value="View transaction"/>
+            <column name="action" value="/api/v1/payment/transaction/get"/>
+            <column name="description" value="View transaction details"/>
+            <column name="name_group" value="Payment"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PAY_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-07T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-07T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Payment List Permission -->
+    <changeSet author="base" id="20260507-803">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000033"/>
+            <column name="name" value="List transactions"/>
+            <column name="action" value="/api/v1/payment/transaction/list"/>
+            <column name="description" value="List all transactions"/>
+            <column name="name_group" value="Payment"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PAY_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-07T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-07T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Payment Refund Permission -->
+    <changeSet author="base" id="20260507-804">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000034"/>
+            <column name="name" value="Refund payment"/>
+            <column name="action" value="/api/v1/payment/refund"/>
+            <column name="description" value="Initiate payment refund"/>
+            <column name="name_group" value="Payment"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PAY_REFUND"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-07T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-07T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Assign Payment Permissions to Staff Role (role_id = 15) -->
+    <changeSet author="base" id="20260507-805">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000031"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000032"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000033"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000034"/></insert>
+    </changeSet>
+
+</databaseChangeLog>
+

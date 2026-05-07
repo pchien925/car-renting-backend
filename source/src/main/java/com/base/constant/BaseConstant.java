@@ -73,7 +73,8 @@ public class BaseConstant {
     public static final Integer BOOKING_PAYMENT_STATUS_UNPAID = 1;
     public static final Integer BOOKING_PAYMENT_STATUS_DEPOSIT_PAID = 2;
     public static final Integer BOOKING_PAYMENT_STATUS_FULLY_PAID = 3;
-    public static final Integer BOOKING_PAYMENT_STATUS_REFUNDED = 4;
+    public static final Integer BOOKING_PAYMENT_STATUS_REFUND_PENDING = 4;
+    public static final Integer BOOKING_PAYMENT_STATUS_REFUNDED = 5;
 
     public static final Integer BOOKING_HISTORY_STATUS_PENDING = 1;
     public static final Integer BOOKING_HISTORY_STATUS_CONFIRMED = 2;
@@ -85,10 +86,40 @@ public class BaseConstant {
     public static final Integer REPORT_TYPE_PICKUP = 1;
     public static final Integer REPORT_TYPE_RETURN = 2;
 
-    public static final Integer DISCOUNT_TYPE_FIXED = 1;
-    public static final Integer DISCOUNT_TYPE_PERCENTAGE = 2;
+    public static final Integer PROMOTION_TYPE_FIXED = 1;
+    public static final Integer PROMOTION_TYPE_PERCENTAGE = 2;
 
-    public static final Integer TRANSACTION_TYPE_DEPOSIT = 1;
-    public static final Integer TRANSACTION_TYPE_FULL_PAYMENT = 2;
-    public static final Integer TRANSACTION_TYPE_REFUND = 3;
+    public static final Integer PROMOTION_STATE_PENDING = 1;
+    public static final Integer PROMOTION_STATE_ACTIVE = 2;
+    public static final Integer PROMOTION_STATE_PAUSED = 3;
+    public static final Integer PROMOTION_STATE_OUT_OF_STOCK = 4;
+    public static final Integer PROMOTION_STATE_FINISHED = 5;
+
+    // Transaction type codes
+    public static final Integer TRANSACTION_TYPE_DEPOSIT   = 1;
+    public static final Integer TRANSACTION_TYPE_REMAINING = 2;
+    public static final Integer TRANSACTION_TYPE_FULL      = 3;
+    public static final Integer TRANSACTION_TYPE_REFUND    = 4;
+
+    // Transaction direction codes
+    public static final Integer TRANSACTION_DIRECTION_INBOUND  = 1;
+    public static final Integer TRANSACTION_DIRECTION_OUTBOUND = 2;
+
+    // Transaction gateway codes
+    public static final Integer TRANSACTION_GATEWAY_VNPAY = 1;
+    public static final Integer TRANSACTION_GATEWAY_MOMO = 2;
+
+    // Transaction state codes
+    public static final Integer TRANSACTION_STATE_PENDING = 1;
+    public static final Integer TRANSACTION_STATE_SUCCESS = 2;
+    public static final Integer TRANSACTION_STATE_FAILED = 3;
+    public static final Integer TRANSACTION_STATE_CANCELLED = 4;
+    public static final Integer TRANSACTION_STATE_REFUNDED = 5;
+
+    public static final String MSG_HISTORY_CREATE = "Đặt xe. %s";
+    public static final String MSG_HISTORY_CANCEL = "Hủy đơn. Lý do: %s";
+    public static final String MSG_HISTORY_CONFIRM = "Đã xác nhận đơn.";
+    public static final String MSG_HISTORY_HANDOVER = "Bàn giao: %s km, %s%% xăng. %s";
+    public static final String MSG_HISTORY_RETURN = "Thu hồi: %s km, %s%% xăng. %s";
+    public static final String MSG_HISTORY_COMPLETE = "Hoàn tất. Phí phát sinh: %s. %s";
 }

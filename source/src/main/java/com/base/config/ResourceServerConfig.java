@@ -43,7 +43,8 @@ public class ResourceServerConfig {
                                         "/api/v1/car/public-list"
                                 ).permitAll()
                                 .requestMatchers("/api/v1/file/download/**").permitAll()
-//                        .requestMatchers("/api/v1/*/auto-complete").permitAll()
+                                .requestMatchers("/api/v1/payment/vnpay-ipn").permitAll()
+                                .requestMatchers("/api/v1/payment/vnpay-return").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
