@@ -78,9 +78,3 @@ rsa:
 file:
   upload-dir: D:/uploads
 
-vnpay:
-  tmn-code: W0MI1ZMG
-  hash-secret: W5AF1T7ITXWOP1PC960RXCWYW0UWBBYZ
-  pay-url: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
-  ipn-url: http://localhost:8787/api/v1/payment/vnpay-ipn
-  return-url: http://localhost:8787/api/v1/payment/vnpay-return

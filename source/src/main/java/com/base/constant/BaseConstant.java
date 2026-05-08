@@ -16,9 +16,7 @@ public class BaseConstant {
     public static final Integer STATUS_LOCK = -1;
     public static final Integer STATUS_DELETE = -2;
 
-    public static final Integer REGISTRATION_PENDING = 1;
-    public static final Integer REGISTRATION_VERIFIED = 2;
-    public static final Integer REGISTRATION_REJECTED = 3;
+    public static final String SETTING_GROUP_NAME_VNPAY = "vnpay_config";
 
     public static final int ADMINISTRATIVE_AREA_KIND_PROVINCE = 1; // Tỉnh / Thành phố
     public static final int ADMINISTRATIVE_AREA_KIND_DISTRICT = 2; // Quận / Huyện

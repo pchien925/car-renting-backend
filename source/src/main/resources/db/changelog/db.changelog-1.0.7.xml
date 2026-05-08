@@ -3,21 +3,6 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet author="base" id="20260428-611">
-        <addColumn tableName="db_base_coupon">
-            <column name="is_used" type="BOOLEAN" defaultValueBoolean="false">
-                <constraints nullable="false"/>
-            </column>
-        </addColumn>
-    </changeSet>
-
-    <changeSet author="base" id="20260428-612">
-        <addColumn tableName="db_base_promotion">
-            <column name="state" type="INT"/>
-        </addColumn>
-    </changeSet>
-
-    <!-- Promotion Create Permission -->
     <changeSet author="base" id="20260428-613">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000023"/>
@@ -35,7 +20,6 @@
         </insert>
     </changeSet>
 
-    <!-- Promotion Read Permission -->
     <changeSet author="base" id="20260428-614">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000024"/>
@@ -53,7 +37,6 @@
         </insert>
     </changeSet>
 
-    <!-- Promotion List Permission -->
     <changeSet author="base" id="20260428-615">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000025"/>
@@ -71,7 +54,6 @@
         </insert>
     </changeSet>
 
-    <!-- Promotion Update Permission -->
     <changeSet author="base" id="20260428-616">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000026"/>
@@ -89,7 +71,6 @@
         </insert>
     </changeSet>
 
-    <!-- Promotion Change State Permission -->
     <changeSet author="base" id="20260428-617">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000027"/>
@@ -107,7 +88,6 @@
         </insert>
     </changeSet>
 
-    <!-- Promotion Delete Permission -->
     <changeSet author="base" id="20260428-618">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000028"/>
@@ -125,7 +105,6 @@
         </insert>
     </changeSet>
 
-    <!-- Coupon List Permission -->
     <changeSet author="base" id="20260428-619">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000029"/>
@@ -143,7 +122,6 @@
         </insert>
     </changeSet>
 
-    <!-- Coupon Collect Permission -->
     <changeSet author="base" id="20260428-620">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000030"/>
@@ -161,7 +139,6 @@
         </insert>
     </changeSet>
 
-    <!-- Assign Promotion Permissions to Staff Role (role_id = 15) -->
     <changeSet author="base" id="20260428-622">
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000023"/></insert>
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000024"/></insert>
@@ -171,17 +148,9 @@
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000028"/></insert>
     </changeSet>
 
-    <!-- Assign Coupon Permissions to Staff Role (role_id = 15) -->
     <changeSet author="base" id="20260428-623">
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000029"/></insert>
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000030"/></insert>
-    </changeSet>
-
-    <!-- Add discount_amount column to booking table -->
-    <changeSet author="base" id="20260430-701">
-        <addColumn tableName="db_base_booking">
-            <column name="discount_amount" type="DECIMAL(19,2)" defaultValue="0" remarks="Discount amount from coupon"/>
-        </addColumn>
     </changeSet>
 
 </databaseChangeLog>

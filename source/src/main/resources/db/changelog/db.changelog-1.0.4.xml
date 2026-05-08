@@ -17,6 +17,7 @@
             <column name="min_order_value" type="INT"/>
             <column name="start_date" type="DATE"/>
             <column name="end_date" type="DATE"/>
+            <column name="state" type="INT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
             </column>
@@ -43,6 +44,9 @@
             <column name="code" type="VARCHAR(255)"/>
             <column name="promotion_id" type="BIGINT"/>
             <column name="user_id" type="BIGINT"/>
+            <column name="is_used" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
             </column>
@@ -84,6 +88,7 @@
             <column name="state" type="INT"/>
             <column name="payment_status" type="INT"/>
             <column name="deposit_amount" type="DECIMAL(19,2)"/>
+            <column name="discount_amount" type="DECIMAL(19,2)" defaultValue="0"/>
             <column name="total_amount" type="DECIMAL(19,2)"/>
             <column name="coupon_id" type="BIGINT"/>
             <column name="renter_id" type="BIGINT"/>

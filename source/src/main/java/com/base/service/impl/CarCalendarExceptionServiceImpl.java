@@ -16,6 +16,7 @@ import com.base.request.car.CreateCarCalendarExceptionRequest;
 import com.base.request.car.UpdateCarCalendarExceptionRequest;
 import com.base.service.ABasicService;
 import com.base.service.CarCalendarExceptionService;
+import com.base.util.DateUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -36,19 +37,22 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
     @Override
     @Transactional
     public CarCalendarExceptionDto create(CreateCarCalendarExceptionRequest request) {
-        validateDateRange(request.getStartDate(), request.getEndDate());
+        Date startDate = DateUtils.normalizeToStartOfDayUTC(request.getStartDate());
+        Date endDate   = DateUtils.normalizeToStartOfDayUTC(request.getEndDate());
+
+        validateDateRange(startDate, endDate);
 
         Car car = carRepository.findById(request.getCarId())
                 .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
 
-        Date queryStartDate = request.getStartDate();
-        Date queryEndDate = request.getEndDate();
-
-        if (carCalendarExceptionRepository.existsOverlap(car.getId(), queryStartDate, queryEndDate)) {
-            throw new BadRequestException("Car calendar exception overlaps with an existing schedule", ErrorCode.CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT);
+        if (carCalendarExceptionRepository.existsOverlap(car.getId(), startDate, endDate)) {
+            throw new BadRequestException("Car calendar exception overlaps with an existing schedule",
+                    ErrorCode.CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT);
         }
 
         CarCalendarException entity = carCalendarExceptionMapper.fromCreateRequestToEntity(request);
+        entity.setStartDate(startDate);
+        entity.setEndDate(endDate);
         entity.setCar(car);
         entity.setStatus(BaseConstant.STATUS_ACTIVE);
 
@@ -59,19 +63,24 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
     @Transactional
     public CarCalendarExceptionDto update(UpdateCarCalendarExceptionRequest request) {
         CarCalendarException entity = carCalendarExceptionRepository.findById(request.getId())
-                .orElseThrow(() -> new NotFoundException("Car calendar exception not found", ErrorCode.CAR_CALENDAR_EXCEPTION_NOT_FOUND));
+                .orElseThrow(() -> new NotFoundException("Car calendar exception not found",
+                        ErrorCode.CAR_CALENDAR_EXCEPTION_NOT_FOUND));
 
-        validateDateRange(request.getStartDate(), request.getEndDate());
+        Date startDate = DateUtils.normalizeToStartOfDayUTC(request.getStartDate());
+        Date endDate   = DateUtils.normalizeToStartOfDayUTC(request.getEndDate());
 
-        Date queryStartDate = request.getStartDate();
-        Date queryEndDate = request.getEndDate();
+        validateDateRange(startDate, endDate);
 
         if (entity.getCar() != null
-                && carCalendarExceptionRepository.existsOverlapExceptId(entity.getCar().getId(), queryStartDate, queryEndDate, entity.getId())) {
-            throw new BadRequestException("Car calendar exception overlaps with an existing schedule", ErrorCode.CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT);
+                && carCalendarExceptionRepository.existsOverlapExceptId(
+                entity.getCar().getId(), startDate, endDate, entity.getId())) {
+            throw new BadRequestException("Car calendar exception overlaps with an existing schedule",
+                    ErrorCode.CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT);
         }
 
         carCalendarExceptionMapper.fromUpdateRequestToEntity(request, entity);
+        entity.setStartDate(startDate); // ✅
+        entity.setEndDate(endDate);
         entity.setStatus(BaseConstant.STATUS_ACTIVE);
 
         return carCalendarExceptionMapper.fromEntityToDto(carCalendarExceptionRepository.save(entity));
@@ -104,8 +113,14 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
     }
 
     private void validateDateRange(Date startDate, Date endDate) {
+        Date today = DateUtils.todayUTC();
+        if (startDate.before(today)) {
+            throw new BadRequestException("Start date cannot be in the past",
+                    ErrorCode.BOOKING_ERROR_DATE_INVALID);
+        }
         if (startDate.after(endDate)) {
-            throw new BadRequestException("Start date must be before or equal to end date", ErrorCode.BOOKING_ERROR_DATE_INVALID);
+            throw new BadRequestException("Start date must be before or equal to end date",
+                    ErrorCode.BOOKING_ERROR_DATE_INVALID);
         }
     }
 }

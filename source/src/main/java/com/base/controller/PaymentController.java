@@ -69,7 +69,7 @@ public class PaymentController extends ABasicController {
     }
 
     @PostMapping(value = "/refund/{bookingId}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('PAY_REFUND')")
+    @PreAuthorize("hasRole('PAY_REF')")
     public ApiResponse<TransactionDto> refund(@PathVariable Long bookingId) {
         return makeSuccessResponse(
                 paymentService.initiateRefund(bookingId),

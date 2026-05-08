@@ -1,8 +1,11 @@
 package com.base.config;
 
-import lombok.Getter;
-import lombok.Setter;
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import com.base.constant.BaseConstant;
+import com.base.exception.BadRequestException;
+import com.base.exception.ErrorCode;
+import com.base.model.Setting;
+import com.base.repository.SettingRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.Mac;
@@ -17,19 +20,32 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 @Component
-@ConfigurationProperties(prefix = "vnpay")
-@Getter
-@Setter
+@RequiredArgsConstructor
 public class VNPayConfig {
-    private String tmnCode;
-    private String hashSecret;
-    private String payUrl;
-    private String ipnUrl;
-    private String returnUrl;
-    private String version = "2.1.0";
+
+    private final SettingRepository settingRepository;
+
+    private String getConfig(String key) {
+        return settingRepository.findFirstByGroupNameAndKeyName(BaseConstant.SETTING_GROUP_NAME_VNPAY, key)
+                .map(Setting::getValueData)
+                .orElse("");
+    }
 
     public String buildPaymentUrl(String txnRef, BigDecimal amount, String ip, String orderInfo) {
-        // VNPay yêu cầu amount * 100 (đơn vị VND nhân 100)
+        String tmnCode = getConfig("tmn_code");
+        String hashSecret = getConfig("hash_secret");
+        String payUrl = getConfig("pay_url");
+        String returnUrl = getConfig("return_url");
+        String version = getConfig("version");
+        if (version.isBlank()) version = "2.1.0";
+
+        if (tmnCode.isBlank() || payUrl.isBlank() || returnUrl.isBlank()) {
+            throw new BadRequestException("Missing VNPay configuration (tmn_code/pay_url/return_url)", ErrorCode.PAYMENT_ERROR_NOT_FOUND);
+        }
+        if (hashSecret.isBlank()) {
+            throw new BadRequestException("VNPay Hash Secret is empty", ErrorCode.PAYMENT_ERROR_INVALID_SIGNATURE);
+        }
+
         long vnpAmount = amount.multiply(BigDecimal.valueOf(100)).longValue();
 
         Map<String, String> params = new TreeMap<>();
@@ -56,9 +72,15 @@ public class VNPayConfig {
 
     public boolean verifyIpn(Map<String, String> params) {
         String receivedHash = params.get("vnp_SecureHash");
-        if (receivedHash == null) return false;
+        if (receivedHash == null) {
+            throw new BadRequestException("Missing vnp_SecureHash in IPN params", ErrorCode.PAYMENT_ERROR_INVALID_SIGNATURE);
+        }
 
-        // Bỏ vnp_SecureHash ra khỏi params trước khi tính lại
+        String hashSecret = getConfig("hash_secret");
+        if (hashSecret.isBlank()) {
+            throw new BadRequestException("VNPay Hash Secret is empty", ErrorCode.PAYMENT_ERROR_INVALID_SIGNATURE);
+        }
+
         Map<String, String> signParams = new TreeMap<>(params);
         signParams.remove("vnp_SecureHash");
         signParams.remove("vnp_SecureHashType");
@@ -66,12 +88,13 @@ public class VNPayConfig {
         String hashData = buildHashData(signParams);
         String expectedHash = hmacSHA512(hashSecret, hashData);
 
-        return expectedHash.equalsIgnoreCase(receivedHash);
+        if (!expectedHash.equalsIgnoreCase(receivedHash)) {
+            throw new BadRequestException("Invalid VNPay signature", ErrorCode.PAYMENT_ERROR_INVALID_SIGNATURE);
+        }
+
+        return true;
     }
 
-    /**
-     * Backwards-compatible name expected by service layer.
-     */
     public boolean verifySignature(Map<String, String> params) {
         return verifyIpn(params);
     }
@@ -85,6 +108,7 @@ public class VNPayConfig {
 
     private String buildQueryString(Map<String, String> params) {
         return params.entrySet().stream()
+                .filter(e -> e.getValue() != null)
                 .map(e -> e.getKey() + "=" + URLEncoder.encode(e.getValue(), StandardCharsets.UTF_8))
                 .map(s -> s.replace("+", "%20"))
                 .collect(Collectors.joining("&"));
@@ -92,14 +116,17 @@ public class VNPayConfig {
 
     private String hmacSHA512(String key, String data) {
         try {
+            if (key == null || key.isBlank()) throw new BadRequestException("VNPay Hash Secret is empty", ErrorCode.PAYMENT_ERROR_INVALID_SIGNATURE);
             Mac mac = Mac.getInstance("HmacSHA512");
             mac.init(new SecretKeySpec(key.getBytes(StandardCharsets.UTF_8), "HmacSHA512"));
             byte[] hash = mac.doFinal(data.getBytes(StandardCharsets.UTF_8));
             StringBuilder sb = new StringBuilder();
             for (byte b : hash) sb.append(String.format("%02x", b));
             return sb.toString();
+        } catch (BadRequestException e) {
+            throw e;
         } catch (Exception e) {
-            throw new RuntimeException("HMAC-SHA512 error", e);
+            throw new BadRequestException("HMAC-SHA512 error", ErrorCode.PAYMENT_ERROR_INVALID_SIGNATURE);
         }
     }
 }

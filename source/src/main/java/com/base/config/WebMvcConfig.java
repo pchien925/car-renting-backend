@@ -26,6 +26,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.TimeZone;
 
 @Configuration
 @EnableAsync
@@ -63,6 +64,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
             builder.deserializers(new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern(BaseConstant.DATE_TIME_FORMAT)));
 
             builder.simpleDateFormat(BaseConstant.DATE_TIME_FORMAT);
+            builder.timeZone(TimeZone.getTimeZone("UTC"));
 
             builder.featuresToDisable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
             builder.serializationInclusion(JsonInclude.Include.NON_NULL);

@@ -3,7 +3,6 @@
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <!-- Payment Init Permission -->
     <changeSet author="base" id="20260507-801">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000031"/>
@@ -21,7 +20,6 @@
         </insert>
     </changeSet>
 
-    <!-- Payment View Permission -->
     <changeSet author="base" id="20260507-802">
         <insert tableName="db_base_permission">
             <column name="id" valueNumeric="8911540000000032"/>
@@ -66,7 +64,7 @@
             <column name="description" value="Initiate payment refund"/>
             <column name="name_group" value="Payment"/>
             <column name="show_menu" valueBoolean="false"/>
-            <column name="p_code" value="PAY_REFUND"/>
+            <column name="p_code" value="PAY_REF"/>
             <column name="status" valueNumeric="1"/>
             <column name="created_by" value="Admin"/>
             <column name="created_date" valueDate="2026-05-07T00:00:00"/>
@@ -81,6 +79,92 @@
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000032"/></insert>
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000033"/></insert>
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000034"/></insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260507-807">
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398570000001"/>
+            <column name="group_name" value="vnpay_config"/>
+            <column name="key_name" value="tmn_code"/>
+            <column name="value_data" value=""/>
+            <column name="data_type" value="string"/>
+            <column name="is_system" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398570000002"/>
+            <column name="group_name" value="vnpay_config"/>
+            <column name="key_name" value="hash_secret"/>
+            <column name="value_data" value=""/>
+            <column name="data_type" value="string"/>
+            <column name="is_system" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398570000003"/>
+            <column name="group_name" value="vnpay_config"/>
+            <column name="key_name" value="pay_url"/>
+            <column name="value_data" value=""/>
+            <column name="data_type" value="string"/>
+            <column name="is_system" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398570000004"/>
+            <column name="group_name" value="vnpay_config"/>
+            <column name="key_name" value="ipn_url"/>
+            <column name="value_data" value=""/>
+            <column name="data_type" value="string"/>
+            <column name="is_system" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398570000005"/>
+            <column name="group_name" value="vnpay_config"/>
+            <column name="key_name" value="return_url"/>
+            <column name="value_data" value=""/>
+            <column name="data_type" value="string"/>
+            <column name="is_system" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
+
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398570000006"/>
+            <column name="group_name" value="vnpay_config"/>
+            <column name="key_name" value="version"/>
+            <column name="value_data" value="2.1.0"/>
+            <column name="data_type" value="string"/>
+            <column name="is_system" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2024-09-28T04:09:36"/>
+            <column name="modified_by" value="admin"/>
+            <column name="modified_date" valueDate="2024-09-28T04:09:36"/>
+        </insert>
     </changeSet>
 
 </databaseChangeLog>
