@@ -93,4 +93,16 @@ public class CarFeatureServiceImpl extends ABasicService implements CarFeatureSe
                 .totalPages(page.getTotalPages())
                 .build();
     }
+
+    @Override
+    public ResponseListDto<List<CarFeatureDto>> publicList(CarFeatureCriteria criteria, Pageable pageable) {
+        criteria.setStatus(BaseConstant.STATUS_ACTIVE);
+
+        Page<CarFeature> page = carFeatureRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<CarFeatureDto>>builder()
+                .content(carFeatureMapper.fromEntityToDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
 }

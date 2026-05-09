@@ -47,7 +47,7 @@ public class CarController extends ABasicController {
     }
 
     @GetMapping(value = "/get/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAR_V')")
+//    @PreAuthorize("hasRole('CAR_V')")
     public ApiResponse<CarDto> get(@PathVariable("id") Long id) {
         return makeSuccessResponse(carService.getById(id), "Get car successfully");
     }
@@ -64,13 +64,11 @@ public class CarController extends ABasicController {
     }
 
     @GetMapping(value = "/my-list", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAR_L')")
     public ApiResponse<ResponseListDto<List<CarDto>>> myList(CarCriteria criteria, Pageable pageable) {
         return makeSuccessResponse(carService.myList(criteria, pageable), "Get my car list successfully");
     }
 
     @GetMapping(value = "/auto-complete", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAR_AC')")
     public ApiResponse<ResponseListDto<List<CarDto>>> autoComplete(CarCriteria criteria) {
         return makeSuccessResponse(carService.autoComplete(criteria), "Get car auto-complete successfully");
     }

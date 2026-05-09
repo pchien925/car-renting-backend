@@ -24,7 +24,7 @@ public class Promotion extends Auditable<String> {
     String description;
 
     @Column(name = "discount_type")
-    Integer discountType; // 1: fixed, 2: percentage
+    Integer discountType; // 1: FIXED, 2: PERCENTAGE
     
     @Column(name = "discount_value", precision = 19, scale = 2)
     BigDecimal discountValue;
@@ -43,4 +43,7 @@ public class Promotion extends Auditable<String> {
 
     @Column(name = "end_date")
     Date endDate;
+
+    @Column(name = "state")
+    Integer state; // 1: PENDING, 2: ACTIVE, 3: PAUSED, 4: OUT_OF_STOCK, 5: FINISHED
 }

@@ -55,8 +55,12 @@ public class CarFeatureController extends ABasicController {
     }
 
     @GetMapping(value = "/auto-complete", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAR_FEA_AC')")
     public ApiResponse<ResponseListDto<List<CarFeatureDto>>> autoComplete(CarFeatureCriteria criteria) {
         return makeSuccessResponse(carFeatureService.autoComplete(criteria), "Get car feature auto-complete successfully");
+    }
+
+    @GetMapping(value = "/public-list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<ResponseListDto<List<CarFeatureDto>>> publicList(CarFeatureCriteria criteria, Pageable pageable) {
+        return makeSuccessResponse(carFeatureService.publicList(criteria, pageable), "Get public car feature list successfully");
     }
 }

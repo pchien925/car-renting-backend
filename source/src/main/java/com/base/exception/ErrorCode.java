@@ -7,6 +7,29 @@ public class ErrorCode {
     public static final String GENERAL_ERROR_REQUIRE_PARAMS = "ERROR-GENERAL-0000";
     public static final String GENERAL_ERROR_NOT_HAS_PERMISSION = "ERROR-GENERAL-0001";
 
+     /**
+      * Starting error code Promotion
+      * */
+    public static final String PROMOTION_ERROR_NOT_FOUND = "ERROR-PROMOTION-0000";
+    public static final String PROMOTION_ERROR_ALREADY_EXIST = "ERROR-PROMOTION-0001";
+    public static final String PROMOTION_ERROR_INACTIVE = "ERROR-PROMOTION-0002";
+    public static final String PROMOTION_ERROR_EXPIRED = "ERROR-PROMOTION-0003";
+    public static final String PROMOTION_ERROR_NOT_STARTED = "ERROR-PROMOTION-0004";
+    public static final String PROMOTION_ERROR_OUT_OF_STOCK = "ERROR-PROMOTION-0005";
+    public static final String PROMOTION_ERROR_INVALID_DATE_RANGE = "ERROR-PROMOTION-0006";
+    public static final String PROMOTION_ERROR_NEGATIVE_VALUE = "ERROR-PROMOTION-0007";
+    public static final String PROMOTION_ERROR_DISCOUNT_EXCEEDS_LIMIT = "ERROR-PROMOTION-0008";
+    public static final String PROMOTION_ERROR_CANNOT_MODIFY_ACTIVE = "ERROR-PROMOTION-0009";
+    public static final String PROMOTION_ERROR_INVALID_STATE_TRANSITION = "ERROR-PROMOTION-0010";
+
+    /**
+     * Starting error code Coupon
+     * */
+    public static final String COUPON_ERROR_NOT_FOUND = "ERROR-COUPON-0000";
+    public static final String COUPON_ERROR_ALREADY_COLLECTED = "ERROR-COUPON-0001";
+    public static final String COUPON_ERROR_ALREADY_USED = "ERROR-COUPON-0002";
+    public static final String COUPON_ERROR_NOT_OWNED_BY_USER = "ERROR-COUPON-0003";
+
     /**
      * Starting error code Account
      * */
@@ -103,12 +126,14 @@ public class ErrorCode {
     public static final String CAR_MODEL_NOT_FOUND = "ERROR-CAR-MODEL-0000";
     public static final String CAR_PRICING_NOT_FOUND = "ERROR-CAR-PRICING-0000";
     public static final String CAR_CALENDAR_EXCEPTION_NOT_FOUND = "ERROR-CAR-CALENDAR-EXCEPTION-0000";
+    public static final String CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT = "ERROR-CAR-CALENDAR-EXCEPTION-0001";
 
     public static final String BOOKING_ERROR_NOT_FOUND = "ERROR-BOOKING-0000";
     public static final String BOOKING_ERROR_INVALID_STATE = "ERROR-BOOKING-0001";
     public static final String BOOKING_ERROR_PERMISSION_DENIED = "ERROR-BOOKING-0002";
     public static final String BOOKING_ERROR_TIME_CONFLICT = "ERROR-BOOKING-0003";
     public static final String BOOKING_ERROR_DATE_INVALID = "ERROR-BOOKING-0004";
+    public static final String BOOKING_ERROR_AMOUNT_TOO_LOW = "ERROR-BOOKING-0005";
 
     public static final String USER_IDENTIFICATION_ERROR_NOT_FOUND = "ERROR-USER-IDENTIFICATION-0000";
     public static final String USER_IDENTIFICATION_ERROR_USER_ALREADY_LINKED = "ERROR-USER-IDENTIFICATION-0001";
@@ -116,5 +141,16 @@ public class ErrorCode {
     public static final String USER_IDENTIFICATION_ERROR_INVALID_STATE = "ERROR-USER-IDENTIFICATION-0003";
     public static final String USER_IDENTIFICATION_ERROR_PERMISSION_DENIED = "ERROR-USER-IDENTIFICATION-0004";
 
-    public static final String USER_IDENTIFICATION_LOG_ERROR_NOT_FOUND = "ERROR-USER-IDENTIFICATION-LOG-0000";
+     public static final String USER_IDENTIFICATION_LOG_ERROR_NOT_FOUND = "ERROR-USER-IDENTIFICATION-LOG-0000";
+
+     /**
+      * Starting error code PAYMENT
+      */
+     public static final String PAYMENT_ERROR_DUPLICATE_PENDING = "ERROR-PAYMENT-0000";
+     public static final String PAYMENT_ERROR_INVALID_SIGNATURE = "ERROR-PAYMENT-0001";
+     public static final String PAYMENT_ERROR_NOT_FOUND = "ERROR-PAYMENT-0002";
+     public static final String PAYMENT_ERROR_INVALID_STATE = "ERROR-PAYMENT-0003";
+     public static final String PAYMENT_ERROR_NOTHING_TO_REFUND = "ERROR-PAYMENT-0004";
+     public static final String PAYMENT_ERROR_ALREADY_PAID = "ERROR-PAYMENT-0005";
+     public static final String PAYMENT_ERROR_INVALID_TYPE = "ERROR-PAYMENT-0006";
 }

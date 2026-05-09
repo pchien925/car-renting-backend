@@ -48,6 +48,9 @@ public class Booking extends Auditable<String>{
     @Column(name = "total_amount", precision = 19, scale = 2)
     BigDecimal totalAmount;
 
+    @Column(name = "discount_amount", precision = 19, scale = 2)
+    BigDecimal discountAmount = BigDecimal.ZERO;
+
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "coupon_id")
     Coupon coupon;

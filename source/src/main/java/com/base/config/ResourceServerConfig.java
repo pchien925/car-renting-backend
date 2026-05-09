@@ -40,10 +40,14 @@ public class ResourceServerConfig {
                                         "/api/v1/auth/register/**",
                                         "/api/v1/auth/forget-password",
                                         "/api/v1/auth/reset-password",
-                                        "/api/v1/car/public-list"
+                                        "/api/v1/car/public-list",
+                                        "/api/v1/car/get/**",
+                                        "/api/v1/car-feature/public-list",
+                                        "/api/v1/car-brand/public-list"
                                 ).permitAll()
                                 .requestMatchers("/api/v1/file/download/**").permitAll()
-//                        .requestMatchers("/api/v1/*/auto-complete").permitAll()
+                                .requestMatchers("/api/v1/payment/vnpay-ipn").permitAll()
+                                .requestMatchers("/api/v1/payment/vnpay-return").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

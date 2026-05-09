@@ -22,6 +22,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -116,6 +117,22 @@ public class CarPricingServiceImpl extends ABasicService implements CarPricingSe
                 .totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages())
                 .build();
+    }
+
+    @Override
+    public CarPricing getPricingByDateRange(Long carId, Date bookingDate) {
+        // 1. Try to find pricing within date range
+        return carPricingRepository.findFirstByCarIdAndStartDateLessThanEqualAndEndDateGreaterThanEqualAndStatusOrderByIsDefaultAscStartDateDescEndDateDesc(
+                        carId,
+                        bookingDate,
+                        bookingDate,
+                        BaseConstant.STATUS_ACTIVE)
+                // 2. If not found, fallback to default pricing
+                .orElseGet(() -> carPricingRepository.findByCarIdAndIsDefaultTrueAndStatus(carId, BaseConstant.STATUS_ACTIVE)
+                        .orElseThrow(() -> new NotFoundException(
+                                "Car pricing not found",
+                                ErrorCode.CAR_PRICING_NOT_FOUND
+                        )));
     }
 }
 
