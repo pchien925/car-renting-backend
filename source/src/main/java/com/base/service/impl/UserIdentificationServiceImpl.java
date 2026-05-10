@@ -101,7 +101,7 @@ public class UserIdentificationServiceImpl extends ABasicService implements User
     }
 
     @Override
-    public ResponseListDto<List<UserIdentificationDto>> myList(UserIdentificationCriteria criteria, Pageable pageable) {
+    public ResponseListDto<List<UserIdentificationDto>>  myList(UserIdentificationCriteria criteria, Pageable pageable) {
         criteria.setUserId(getCurrentSessionUser().getId());
 
         Page<UserIdentification> page = userIdentificationRepository.findAll(criteria.getCriteria(), pageable);

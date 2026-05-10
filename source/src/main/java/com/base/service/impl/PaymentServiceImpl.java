@@ -27,10 +27,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Slf4j
 @Service
@@ -315,7 +312,7 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
     }
 
     private Date addMinutes(Date date, int minutes) {
-        Calendar cal = Calendar.getInstance();
+        Calendar cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         cal.setTime(date);
         cal.add(Calendar.MINUTE, minutes);
         return cal.getTime();

@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
 import java.util.TreeMap;
@@ -48,6 +49,9 @@ public class VNPayConfig {
 
         long vnpAmount = amount.multiply(BigDecimal.valueOf(100)).longValue();
 
+        ZoneId vnZone = ZoneId.of("Asia/Ho_Chi_Minh");
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+
         Map<String, String> params = new TreeMap<>();
         params.put("vnp_Version",    version);
         params.put("vnp_Command",    "pay");
@@ -60,9 +64,8 @@ public class VNPayConfig {
         params.put("vnp_Locale",     "vn");
         params.put("vnp_ReturnUrl",  returnUrl);
         params.put("vnp_IpAddr",     ip);
-        params.put("vnp_CreateDate", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")));
-        params.put("vnp_ExpireDate", LocalDateTime.now().plusMinutes(15)
-                .format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss")));
+        params.put("vnp_CreateDate", LocalDateTime.now(vnZone).format(fmt));
+        params.put("vnp_ExpireDate", LocalDateTime.now(vnZone).plusMinutes(15).format(fmt));
 
         String hashData = buildHashData(params);
         String secureHash = hmacSHA512(hashSecret, hashData);
