@@ -28,7 +28,7 @@ import java.util.Objects;
 @Service
 @RequiredArgsConstructor
 public class FileServiceImpl extends ABasicService implements FileService {
-    protected static final String[] UPLOAD_TYPES = new String[]{"LOGO", "AVATAR","IMAGE", "VIDEO", "DOCUMENT", "FEATURE"};
+    protected static final String[] UPLOAD_TYPES = new String[]{"LOGO", "AVATAR","IMAGE", "VIDEO", "DOCUMENT", "FEATURE", "IDENTIFICATION"};
 
     @Value("${file.upload-dir}")
     private String rootDirectory;
