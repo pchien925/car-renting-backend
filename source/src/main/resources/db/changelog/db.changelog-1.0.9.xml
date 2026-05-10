@@ -1,0 +1,84 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260509-001">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="6778614941024270"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260509-002">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="7750702260125710"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260509-003">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="7750702260125711"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260509-004">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="7750702260125712"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260509-005">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="7750702260125713"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260509-006">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="7750702260125714"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260509-007">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="8911200000000001"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260509-008">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="8911200000000002"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260509-009">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="8911200000000003"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="20260509-010">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="8911200000000004"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="20260509-011">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="17"/>
+            <column name="permission_id" valueNumeric="8911200000000005"/>
+        </insert>
+    </changeSet>
+
+
+
+</databaseChangeLog>
+
