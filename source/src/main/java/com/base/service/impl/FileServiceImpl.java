@@ -23,12 +23,19 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
 public class FileServiceImpl extends ABasicService implements FileService {
     protected static final String[] UPLOAD_TYPES = new String[]{"LOGO", "AVATAR","IMAGE", "VIDEO", "DOCUMENT", "FEATURE", "IDENTIFICATION"};
+
+    private static final List<String> ALLOWED_EXTENSIONS = Arrays.asList(
+            "jpg", "jpeg", "png", "gif", "webp",  // image
+            "mp4", "mov", "avi",                   // video
+            "pdf", "doc", "docx", "xls", "xlsx"   // document
+    );
 
     @Value("${file.upload-dir}")
     private String rootDirectory;
@@ -58,6 +65,12 @@ public class FileServiceImpl extends ABasicService implements FileService {
 
             String originalFileName = StringUtils.cleanPath(Objects.requireNonNull(request.getFile().getOriginalFilename()));
             String ext = FilenameUtils.getExtension(originalFileName);
+            if (ext.isBlank()) {
+                throw new BadRequestException("File must have an extension");
+            }
+            if (!ALLOWED_EXTENSIONS.contains(ext.toLowerCase())) {
+                throw new BadRequestException("File extension not allowed: " + ext);
+            }
 
             String fileName = RandomStringUtils.secure().nextAlphanumeric(10) + "." + ext;
 
