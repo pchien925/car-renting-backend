@@ -27,6 +27,8 @@ public class BookingDto {
 
     private BigDecimal depositAmount;
 
+    private BigDecimal discountAmount;
+
     private BigDecimal totalAmount;
 
     private UserDto renter;

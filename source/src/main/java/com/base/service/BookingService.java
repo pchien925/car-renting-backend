@@ -2,10 +2,12 @@ package com.base.service;
 
 import com.base.dto.ResponseListDto;
 import com.base.dto.booking.BookingDto;
+import com.base.dto.booking.CalculatePriceDto;
 import com.base.dto.bookingHistory.BookingHistoryDto;
 import com.base.model.criteria.BookingCriteria;
 import com.base.model.criteria.BookingHistoryCriteria;
 import com.base.request.booking.BookingActionRequest;
+import com.base.request.booking.CalculatePriceRequest;
 import com.base.request.booking.CompleteBookingRequest;
 import com.base.request.booking.CreateBookingRequest;
 import com.base.request.booking.CreateHandoverReportRequest;
@@ -31,5 +33,7 @@ public interface BookingService {
     BookingDto handover(CreateHandoverReportRequest request);
 
     BookingDto doReturn(CreateHandoverReportRequest request);
+
+    CalculatePriceDto calculatePrice(CalculatePriceRequest request);
 }
 

@@ -17,6 +17,7 @@
             <column name="min_order_value" type="INT"/>
             <column name="start_date" type="DATE"/>
             <column name="end_date" type="DATE"/>
+            <column name="state" type="INT"/>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
             </column>
@@ -43,6 +44,9 @@
             <column name="code" type="VARCHAR(255)"/>
             <column name="promotion_id" type="BIGINT"/>
             <column name="user_id" type="BIGINT"/>
+            <column name="is_used" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
             <column name="status" type="INT">
                 <constraints nullable="false"/>
             </column>
@@ -84,6 +88,7 @@
             <column name="state" type="INT"/>
             <column name="payment_status" type="INT"/>
             <column name="deposit_amount" type="DECIMAL(19,2)"/>
+            <column name="discount_amount" type="DECIMAL(19,2)" defaultValue="0"/>
             <column name="total_amount" type="DECIMAL(19,2)"/>
             <column name="coupon_id" type="BIGINT"/>
             <column name="renter_id" type="BIGINT"/>
@@ -277,12 +282,34 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_transactionPK"/>
             </column>
             <column name="amount" type="DECIMAL(19,2)"/>
-            <column name="payment_gateway_code" type="VARCHAR(255)"/>
+            <column name="type" type="INT" defaultValueNumeric="1"/>
+            <column name="direction" type="INT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="state" type="INT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="gateway" type="INT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="gateway_txn_ref" type="VARCHAR(100)"/>
+            <column name="gateway_transaction_no" type="VARCHAR(100)"/>
+            <column name="gateway_bank_code" type="VARCHAR(20)"/>
+            <column name="gateway_response_code" type="VARCHAR(10)"/>
+            <column name="gateway_order_info" type="TEXT"/>
+            <column name="gateway_pay_date" type="VARCHAR(20)"/>
+            <column name="gateway_raw_callback" type="TEXT"/>
+
+            <column name="ip_address" type="VARCHAR(50)"/>
+            <column name="expired_at" type="DATETIME"/>
+
             <column name="booking_id" type="BIGINT"/>
-            <column name="type" type="INT"/>
+
             <column name="status" type="INT">
                 <constraints nullable="false"/>
             </column>
+
             <column name="created_by" type="VARCHAR(255)">
                 <constraints nullable="false"/>
             </column>
@@ -296,6 +323,24 @@
                 <constraints nullable="false"/>
             </column>
         </createTable>
+
+        <!-- Unique constraint on gateway_txn_ref for idempotency/audit -->
+        <addUniqueConstraint tableName="db_base_transaction"
+                             columnNames="gateway_txn_ref"
+                             constraintName="uk_transaction_gateway_txn_ref"/>
+
+        <!-- Indexes for frequently queried columns -->
+        <createIndex indexName="idx_transaction_gateway_txn_ref" tableName="db_base_transaction">
+            <column name="gateway_txn_ref"/>
+        </createIndex>
+
+        <createIndex indexName="idx_transaction_booking_id" tableName="db_base_transaction">
+            <column name="booking_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_transaction_state" tableName="db_base_transaction">
+            <column name="status"/>
+        </createIndex>
 
         <addForeignKeyConstraint baseTableName="db_base_transaction"
                                  baseColumnNames="booking_id"

@@ -26,6 +26,9 @@ public interface CarMapper {
     @Mapping(source = "transmissionType", target = "transmissionType")
     @Mapping(source = "fuelType", target = "fuelType")
     @Mapping(source = "images", target = "images")
+    @Mapping(source = "model", target = "model", qualifiedByName = "fromEntityToDetailDto")
+    @Mapping(source = "address", target = "address")
+    @Mapping(source = "carPricing", target = "carPricing")
     @Mapping(source = "state", target = "state")
     CarDto fromEntityToListDto(Car entity);
 

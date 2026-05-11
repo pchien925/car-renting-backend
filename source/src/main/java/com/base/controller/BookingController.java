@@ -3,10 +3,12 @@ package com.base.controller;
 import com.base.dto.ApiResponse;
 import com.base.dto.ResponseListDto;
 import com.base.dto.booking.BookingDto;
+import com.base.dto.booking.CalculatePriceDto;
 import com.base.dto.bookingHistory.BookingHistoryDto;
 import com.base.model.criteria.BookingCriteria;
 import com.base.model.criteria.BookingHistoryCriteria;
 import com.base.request.booking.BookingActionRequest;
+import com.base.request.booking.CalculatePriceRequest;
 import com.base.request.booking.CompleteBookingRequest;
 import com.base.request.booking.CreateBookingRequest;
 import com.base.request.booking.CreateHandoverReportRequest;
@@ -85,6 +87,12 @@ public class BookingController extends ABasicController {
     @PreAuthorize("hasRole('BOOK_RET_U')")
     public ApiResponse<BookingDto> doReturn(@Valid @RequestBody CreateHandoverReportRequest request) {
         return makeSuccessResponse(bookingService.doReturn(request), "Return booking successfully");
+    }
+
+    @PostMapping(value = "/calculate-price", produces = MediaType.APPLICATION_JSON_VALUE)
+    // @PreAuthorize("hasRole('BOOK_C')")
+    public ApiResponse<CalculatePriceDto> calculatePrice(@Valid @RequestBody CalculatePriceRequest request) {
+        return makeSuccessResponse(bookingService.calculatePrice(request), "Calculate price successfully");
     }
 }
 

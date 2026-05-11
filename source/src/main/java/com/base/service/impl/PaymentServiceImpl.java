@@ -1,0 +1,320 @@
+package com.base.service.impl;
+
+import com.base.config.VNPayConfig;
+import com.base.constant.BaseConstant;
+import com.base.dto.ResponseListDto;
+import com.base.dto.payment.PaymentInitDto;
+import com.base.dto.transaction.TransactionDto;
+import com.base.exception.BadRequestException;
+import com.base.exception.ErrorCode;
+import com.base.exception.NotFoundException;
+import com.base.model.Booking;
+import com.base.model.Transaction;
+import com.base.model.User;
+import com.base.model.criteria.TransactionCriteria;
+import com.base.mapper.TransactionMapper;
+import com.base.repository.BookingRepository;
+import com.base.repository.TransactionRepository;
+import com.base.repository.UserRepository;
+import com.base.request.payment.InitPaymentRequest;
+import com.base.service.ABasicService;
+import com.base.service.PaymentService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.*;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class PaymentServiceImpl extends ABasicService implements PaymentService {
+
+    private final BookingRepository bookingRepository;
+    private final TransactionRepository transactionRepository;
+    private final UserRepository userRepository;
+    private final VNPayConfig vnPayConfig;
+    private final TransactionMapper transactionMapper;
+
+    @Override
+    @Transactional
+    public PaymentInitDto initPayment(InitPaymentRequest request, String clientIp) {
+        Booking booking = getBookingOrThrow(request.getBookingId());
+        User currentUser = getCurrentSessionUser();
+
+        validateRenterOwnership(booking, currentUser);
+
+        BigDecimal amount = resolvePaymentAmount(booking, request.getPaymentType());
+
+        if (transactionRepository.existsByBooking_IdAndTypeAndState(
+                booking.getId(), request.getPaymentType(), BaseConstant.TRANSACTION_STATE_PENDING)) {
+            throw new BadRequestException(
+                    "A pending transaction already exists for this booking",
+                    ErrorCode.PAYMENT_ERROR_DUPLICATE_PENDING
+            );
+        }
+
+        String gatewayTxnRef = booking.getId() + "_" + System.currentTimeMillis();
+        String orderInfo = "Thanh toan don thue xe #" + booking.getId();
+
+        Date expiredAt = addMinutes(new Date(), 15);
+
+        Transaction transaction = Transaction.builder()
+                .booking(booking)
+                .type(request.getPaymentType())
+                .direction(BaseConstant.TRANSACTION_DIRECTION_INBOUND)
+                .amount(amount)
+                .state(BaseConstant.TRANSACTION_STATE_PENDING)
+                .gateway(BaseConstant.TRANSACTION_GATEWAY_VNPAY)
+                .gatewayTxnRef(gatewayTxnRef)
+                .gatewayOrderInfo(orderInfo)
+                .ipAddress(clientIp)
+                .expiredAt(expiredAt)
+                .build();
+
+        transactionRepository.save(transaction);
+
+        String paymentUrl = vnPayConfig.buildPaymentUrl(
+                gatewayTxnRef, amount, clientIp, orderInfo);
+
+        return PaymentInitDto.builder()
+                .gatewayTxnRef(gatewayTxnRef)
+                .paymentUrl(paymentUrl)
+                .amount(amount)
+                .paymentType(request.getPaymentType())
+                .expiredAt(expiredAt)
+                .build();
+    }
+
+    @Override
+    @Transactional
+    public Map<String, String> handleIpnCallback(Map<String, String> params) {
+        // Bước 1: Xác thực chữ ký — từ chối ngay nếu sai
+        if (!vnPayConfig.verifySignature(params)) {
+            log.warn("[IPN] Invalid signature. Params={}", params);
+            return Map.of("RspCode", "97", "Message", "Invalid signature");
+        }
+
+        String txnRef       = params.get("vnp_TxnRef");
+        String responseCode = params.get("vnp_ResponseCode");
+        String transactionNo = params.get("vnp_TransactionNo");
+        String bankCode     = params.get("vnp_BankCode");
+        String payDate      = params.get("vnp_PayDate");
+        String rawAmount    = params.get("vnp_Amount"); // đơn vị * 100
+
+        // Bước 2: Tìm transaction
+        Transaction txn = transactionRepository.findByGatewayTxnRef(txnRef).orElse(null);
+        if (txn == null) {
+            log.warn("[IPN] Transaction not found. txnRef={}", txnRef);
+            return Map.of("RspCode", "01", "Message", "Order not found");
+        }
+
+        // Bước 3: Idempotency — đã xử lý thì báo OK luôn, không xử lý lại
+        if (!BaseConstant.TRANSACTION_STATE_PENDING.equals(txn.getState())) {
+            log.info("[IPN] Already processed. txnRef={}, state={}", txnRef, txn.getState());
+            return Map.of("RspCode", "02", "Message", "Order already confirmed");
+        }
+
+        // Bước 4: Kiểm tra số tiền khớp (VNPay gửi amount * 100)
+        long expectedAmount = txn.getAmount().longValue() * 100;
+        long receivedAmount = Long.parseLong(rawAmount);
+        if (expectedAmount != receivedAmount) {
+            log.error("[IPN] Amount mismatch. expected={}, got={}", expectedAmount, receivedAmount);
+            return Map.of("RspCode", "04", "Message", "Invalid amount");
+        }
+
+        // Bước 5: Cập nhật transaction & booking trong cùng 1 DB transaction
+        boolean success = "00".equals(responseCode);
+
+        txn.setResponseCode(responseCode);
+        txn.setGatewayTxnId(transactionNo);
+        txn.setGatewayBankCode(bankCode);
+        txn.setGatewayPayDate(payDate);
+        txn.setGatewayRawCallback(params.toString());
+        txn.setState(success
+                ? BaseConstant.TRANSACTION_STATE_SUCCESS
+                : BaseConstant.TRANSACTION_STATE_FAILED);
+        transactionRepository.save(txn);
+
+        if (success) {
+            updateBookingPaymentStatus(txn);
+        }
+
+        log.info("[IPN] Processed. txnRef={}, responseCode={}, success={}", txnRef, responseCode, success);
+        return Map.of("RspCode", "00", "Message", "Confirm success");
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public TransactionDto handleReturnCallback(Map<String, String> params) {
+        // Return URL chỉ dùng để đọc kết quả — KHÔNG thay đổi state
+        if (!vnPayConfig.verifySignature(params)) {
+            throw new BadRequestException("Invalid payment signature", ErrorCode.PAYMENT_ERROR_INVALID_SIGNATURE);
+        }
+
+        String txnRef = params.get("vnp_TxnRef");
+        Transaction txn = transactionRepository.findByGatewayTxnRef(txnRef)
+                .orElseThrow(() -> new NotFoundException("Transaction not found", ErrorCode.PAYMENT_ERROR_NOT_FOUND));
+
+        return transactionMapper.toDto(txn);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public TransactionDto getByTxnRef(String txnRef) {
+        Transaction txn = transactionRepository.findByGatewayTxnRef(txnRef)
+                .orElseThrow(() -> new NotFoundException("Transaction not found", ErrorCode.PAYMENT_ERROR_NOT_FOUND));
+
+        // Chỉ renter của booking mới được xem
+        validateRenterOwnership(txn.getBooking(), getCurrentSessionUser());
+
+        return transactionMapper.toDto(txn);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ResponseListDto<List<TransactionDto>> list(TransactionCriteria criteria, Pageable pageable) {
+        // Renter chỉ xem được transaction của mình
+        if (isRenter()) {
+            criteria.setRenterId(getCurrentSessionUser().getId());
+        }
+
+        Page<Transaction> page = transactionRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<TransactionDto>>builder()
+                .content(transactionMapper.toDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+    @Override
+    @Transactional
+    public TransactionDto initiateRefund(Long bookingId) {
+        Booking booking = getBookingOrThrow(bookingId);
+
+        // Chỉ cho refund khi booking đã cancelled và có tiền đã thu
+        if (!BaseConstant.BOOKING_STATE_CANCELLED.equals(booking.getState())) {
+            throw new BadRequestException("Only cancelled bookings can be refunded",
+                    ErrorCode.PAYMENT_ERROR_INVALID_STATE);
+        }
+
+        // Tổng tiền inbound đã SUCCESS
+        BigDecimal totalPaid = transactionRepository.sumAmountByBookingAndStateAndDirection(
+                bookingId,
+                BaseConstant.TRANSACTION_STATE_SUCCESS,
+                BaseConstant.TRANSACTION_DIRECTION_INBOUND
+        );
+
+        if (totalPaid == null || totalPaid.compareTo(BigDecimal.ZERO) == 0) {
+            throw new BadRequestException("No successful payment found to refund",
+                    ErrorCode.PAYMENT_ERROR_NOTHING_TO_REFUND);
+        }
+
+        // Tránh refund 2 lần
+        if (transactionRepository.existsByBooking_IdAndTypeAndState(
+                bookingId, BaseConstant.TRANSACTION_TYPE_REFUND, BaseConstant.TRANSACTION_STATE_PENDING)) {
+            throw new BadRequestException("A refund is already in progress",
+                    ErrorCode.PAYMENT_ERROR_DUPLICATE_PENDING);
+        }
+
+        Transaction refundTxn = Transaction.builder()
+                .booking(booking)
+                .type(BaseConstant.TRANSACTION_TYPE_REFUND)
+                .direction(BaseConstant.TRANSACTION_DIRECTION_OUTBOUND)
+                .amount(totalPaid)
+                .state(BaseConstant.TRANSACTION_STATE_PENDING)
+                .gateway(BaseConstant.TRANSACTION_GATEWAY_VNPAY)
+                .gatewayOrderInfo("Hoan tien don #" + bookingId)
+                .build();
+
+        transactionRepository.save(refundTxn);
+
+        // Cập nhật booking — refund đang xử lý
+        booking.setPaymentStatus(BaseConstant.BOOKING_PAYMENT_STATUS_REFUND_PENDING);
+        bookingRepository.save(booking);
+
+        // TODO: Gọi VNPay Refund API async ở đây (qua @Async hoặc message queue)
+        // vnPayRefundGateway.process(refundTxn);
+
+        return transactionMapper.toDto(refundTxn);
+    }
+
+    private void updateBookingPaymentStatus(Transaction txn) {
+        Booking booking = txn.getBooking();
+        Integer type = txn.getType();
+        Integer newStatus = booking.getPaymentStatus();
+
+        if (BaseConstant.TRANSACTION_TYPE_DEPOSIT.equals(type)) {
+            newStatus = BaseConstant.BOOKING_PAYMENT_STATUS_DEPOSIT_PAID;
+        }
+        else if (BaseConstant.TRANSACTION_TYPE_REMAINING.equals(type) ||
+                BaseConstant.TRANSACTION_TYPE_FULL.equals(type)) {
+            newStatus = BaseConstant.BOOKING_PAYMENT_STATUS_FULLY_PAID;
+        }
+        else if (BaseConstant.TRANSACTION_TYPE_REFUND.equals(type)) {
+            newStatus = BaseConstant.BOOKING_PAYMENT_STATUS_REFUNDED;
+        }
+
+        booking.setPaymentStatus(newStatus);
+        bookingRepository.save(booking);
+
+        log.info("[Payment] Booking {} payment_status updated to {}", booking.getId(), newStatus);
+    }
+
+    private BigDecimal resolvePaymentAmount(Booking booking, Integer paymentType) {
+        if (BaseConstant.TRANSACTION_TYPE_DEPOSIT.equals(paymentType)) {
+            if (!BaseConstant.BOOKING_PAYMENT_STATUS_UNPAID.equals(booking.getPaymentStatus())) {
+                throw new BadRequestException("Deposit already paid", ErrorCode.PAYMENT_ERROR_ALREADY_PAID);
+            }
+            return booking.getDepositAmount();
+        }
+
+        else if (BaseConstant.TRANSACTION_TYPE_REMAINING.equals(paymentType)) {
+            if (!BaseConstant.BOOKING_PAYMENT_STATUS_DEPOSIT_PAID.equals(booking.getPaymentStatus())) {
+                throw new BadRequestException("Deposit must be paid first", ErrorCode.PAYMENT_ERROR_INVALID_STATE);
+            }
+            return booking.getTotalAmount()
+                    .subtract(booking.getDiscountAmount())
+                    .subtract(booking.getDepositAmount());
+        }
+
+        else if (BaseConstant.TRANSACTION_TYPE_FULL.equals(paymentType)) {
+            if (!BaseConstant.BOOKING_PAYMENT_STATUS_UNPAID.equals(booking.getPaymentStatus())) {
+                throw new BadRequestException("Payment already made", ErrorCode.PAYMENT_ERROR_ALREADY_PAID);
+            }
+            return booking.getTotalAmount().subtract(booking.getDiscountAmount());
+        }
+
+        else {
+            throw new BadRequestException("Invalid payment type", ErrorCode.PAYMENT_ERROR_INVALID_TYPE);
+        }
+    }
+    private void validateRenterOwnership(Booking booking, User currentUser) {
+        if (booking.getRenter() == null || !booking.getRenter().getId().equals(currentUser.getId())) {
+            throw new BadRequestException("You do not have permission to pay for this booking",
+                    ErrorCode.BOOKING_ERROR_PERMISSION_DENIED);
+        }
+    }
+
+    private Booking getBookingOrThrow(Long id) {
+        return bookingRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Booking not found", ErrorCode.BOOKING_ERROR_NOT_FOUND));
+    }
+
+    private User getCurrentSessionUser() {
+        Long accountId = getCurrentUser();
+        return userRepository.findFirstByAccount_Id(accountId)
+                .orElseThrow(() -> new NotFoundException("User not found", ErrorCode.USER_ERROR_NOT_FOUND));
+    }
+
+    private Date addMinutes(Date date, int minutes) {
+        Calendar cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        cal.setTime(date);
+        cal.add(Calendar.MINUTE, minutes);
+        return cal.getTime();
+    }
+}

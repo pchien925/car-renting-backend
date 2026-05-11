@@ -31,4 +31,5 @@ public class Coupon extends Auditable<String> {
     @JoinColumn(name = "user_id")
     User user;
 
+    Boolean isUsed = false;
 }

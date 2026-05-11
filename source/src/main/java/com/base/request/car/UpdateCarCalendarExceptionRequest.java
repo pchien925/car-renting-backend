@@ -20,9 +20,6 @@ public class UpdateCarCalendarExceptionRequest {
     @Size(max = 255, message = "Reason must be less than or equal to 255 characters")
     private String reason;
 
-    @NotNull(message = "Car id cannot be null")
-    private Long carId;
-
     private Integer status;
 }
 

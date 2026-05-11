@@ -93,4 +93,16 @@ public class CarBrandServiceImpl extends ABasicService implements CarBrandServic
                 .totalPages(page.getTotalPages())
                 .build();
     }
+
+    @Override
+    public ResponseListDto<List<CarBrandDto>> publicList(CarBrandCriteria criteria, Pageable pageable) {
+        criteria.setStatus(BaseConstant.STATUS_ACTIVE);
+
+        Page<CarBrand> page = carBrandRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<CarBrandDto>>builder()
+                .content(carBrandMapper.fromEntityToDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
 }

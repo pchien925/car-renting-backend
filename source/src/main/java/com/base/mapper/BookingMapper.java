@@ -45,6 +45,7 @@ public interface BookingMapper {
     @Mapping(source = "paymentStatus", target = "paymentStatus")
     @Mapping(source = "depositAmount", target = "depositAmount")
     @Mapping(source = "totalAmount", target = "totalAmount")
+    @Mapping(source = "discountAmount", target = "discountAmount")
     @Mapping(source = "renter", target = "renter", qualifiedByName = "fromUserToSimpleDto")
     @Mapping(source = "car", target = "car", qualifiedByName = "fromEntityToDetailDto")
     BookingDto fromEntityToDetailDto(Booking entity);
@@ -52,6 +53,7 @@ public interface BookingMapper {
     @Mapping(target = "car", ignore = true)
     @Mapping(target = "renter", ignore = true)
     @Mapping(target = "coupon", ignore = true)
+    @Mapping(target = "discountAmount", ignore = true)
     @Mapping(target = "state", ignore = true)
     @Mapping(target = "paymentStatus", ignore = true)
     @Mapping(target = "depositAmount", ignore = true)
