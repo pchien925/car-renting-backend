@@ -13,7 +13,6 @@ public class LocationKindValidation implements ConstraintValidator<LocationKind,
 
     private final List<Integer> validLocationKinds = Arrays.asList(
             BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE,
-            BaseConstant.ADMINISTRATIVE_AREA_KIND_DISTRICT,
             BaseConstant.ADMINISTRATIVE_AREA_KIND_WARD
     );
 

@@ -20,8 +20,6 @@ public class CreateAddressRequest {
     //chưa sử dụng
     private Long wardId;
 
-    private Long districtId;
-
     private Long provinceId;
 }
 

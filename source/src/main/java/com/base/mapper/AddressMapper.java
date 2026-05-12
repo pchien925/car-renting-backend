@@ -11,17 +11,14 @@ import org.mapstruct.*;
 public interface AddressMapper {
 
     @Mapping(source = "ward", target = "ward")
-    @Mapping(source = "district", target = "district")
     @Mapping(source = "province", target = "province")
     AddressDto fromEntityToDto(Address entity);
 
     @Mapping(target = "ward", ignore = true)
-    @Mapping(target = "district", ignore = true)
     @Mapping(target = "province", ignore = true)
     Address fromCreateRequestToEntity(CreateAddressRequest request);
 
     @Mapping(target = "ward", ignore = true)
-    @Mapping(target = "district", ignore = true)
     @Mapping(target = "province", ignore = true)
     void updateEntityFromCreateRequest(CreateAddressRequest request, @MappingTarget Address entity);
 }

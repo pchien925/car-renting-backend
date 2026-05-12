@@ -90,7 +90,6 @@ public class BookingController extends ABasicController {
     }
 
     @PostMapping(value = "/calculate-price", produces = MediaType.APPLICATION_JSON_VALUE)
-    // @PreAuthorize("hasRole('BOOK_C')")
     public ApiResponse<CalculatePriceDto> calculatePrice(@Valid @RequestBody CalculatePriceRequest request) {
         return makeSuccessResponse(bookingService.calculatePrice(request), "Calculate price successfully");
     }

@@ -10,4 +10,5 @@ import java.util.Optional;
 @Repository
 public interface AdministrativeAreaRepository extends JpaRepository<AdministrativeArea, Long>, JpaSpecificationExecutor<AdministrativeArea> {
     Optional<AdministrativeArea> findFirstByPostalCode(String postalCode);
+    boolean existsByParentId(Long parentId);
 }

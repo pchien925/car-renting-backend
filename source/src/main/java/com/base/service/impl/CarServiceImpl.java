@@ -77,9 +77,6 @@ public class CarServiceImpl extends ABasicService implements CarService {
             if (request.getAddress().getWardId() != null) {
                 address.setWard(administrativeAreaRepository.findById(request.getAddress().getWardId()).orElse(null));
             }
-            if (request.getAddress().getDistrictId() != null) {
-                address.setDistrict(administrativeAreaRepository.findById(request.getAddress().getDistrictId()).orElse(null));
-            }
             if (request.getAddress().getProvinceId() != null) {
                 address.setProvince(administrativeAreaRepository.findById(request.getAddress().getProvinceId()).orElse(null));
             }
@@ -115,9 +112,6 @@ public class CarServiceImpl extends ABasicService implements CarService {
             Address address = addressMapper.fromCreateRequestToEntity(request.getAddress());
             if (request.getAddress().getWardId() != null) {
                 address.setWard(administrativeAreaRepository.findById(request.getAddress().getWardId()).orElse(null));
-            }
-            if (request.getAddress().getDistrictId() != null) {
-                address.setDistrict(administrativeAreaRepository.findById(request.getAddress().getDistrictId()).orElse(null));
             }
             if (request.getAddress().getProvinceId() != null) {
                 address.setProvince(administrativeAreaRepository.findById(request.getAddress().getProvinceId()).orElse(null));

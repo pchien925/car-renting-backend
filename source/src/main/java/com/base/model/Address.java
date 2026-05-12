@@ -34,10 +34,6 @@ public class Address extends Auditable<String>{
     private AdministrativeArea ward;
 
     @ManyToOne
-    @JoinColumn(name = "district_id")
-    private AdministrativeArea district;
-
-    @ManyToOne
     @JoinColumn(name = "province_id")
     private AdministrativeArea province;
 

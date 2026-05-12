@@ -19,7 +19,6 @@ public class BaseConstant {
     public static final String SETTING_GROUP_NAME_VNPAY = "vnpay_config";
 
     public static final int ADMINISTRATIVE_AREA_KIND_PROVINCE = 1; // Tỉnh / Thành phố
-    public static final int ADMINISTRATIVE_AREA_KIND_DISTRICT = 2; // Quận / Huyện
     public static final int ADMINISTRATIVE_AREA_KIND_WARD = 3;
 
     public static final Integer ROLE_KIND_ADMIN = 1;

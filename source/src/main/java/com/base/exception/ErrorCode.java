@@ -75,6 +75,7 @@ public class ErrorCode {
     public static final String ADMINISTRATIVE_AREA_ERROR_NOT_FOUND = "ERROR-LOCATION-0000";
     public static final String ADMINISTRATIVE_AREA_ERROR_EXISTED = "ERROR-LOCATION-0001";
     public static final String ADMINISTRATIVE_AREA_ERROR_INVALID = "ERROR-LOCATION-0002";
+    public static final String ADMINISTRATIVE_AREA_ERROR_HAS_CHILDREN = "ERROR-LOCATION-0003";
 
     /**
      * Authentication error code
