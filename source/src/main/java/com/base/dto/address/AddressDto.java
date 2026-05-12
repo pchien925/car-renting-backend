@@ -22,8 +22,6 @@ public class AddressDto {
 
     private AdministrativeAreaDto ward;
 
-    private AdministrativeAreaDto district;
-
     private AdministrativeAreaDto province;
 }
 

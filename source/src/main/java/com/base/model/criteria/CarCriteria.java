@@ -34,7 +34,6 @@ public class CarCriteria implements Serializable {
 
     // ── Địa chỉ ───────────────────────────────────────────────────────────────
     private Long provinceId;
-    private Long districtId;
     private Long wardId;
     private String address;
 
@@ -115,15 +114,12 @@ public class CarCriteria implements Serializable {
             }
 
             // ── Địa chỉ ───────────────────────────────────────────────────────
-            // car → address → province / district / ward
-            if (getProvinceId() != null || getDistrictId() != null || getWardId() != null || StringUtils.hasText(getAddress())) {
+            // car → address → province / ward
+            if (getProvinceId() != null || getWardId() != null || StringUtils.hasText(getAddress())) {
                 Join<Object, Object> address = root.join("address", JoinType.LEFT);
 
                 if (getProvinceId() != null) {
                     predicates.add(cb.equal(address.get("province").get("id"), getProvinceId()));
-                }
-                if (getDistrictId() != null) {
-                    predicates.add(cb.equal(address.get("district").get("id"), getDistrictId()));
                 }
                 if (getWardId() != null) {
                     predicates.add(cb.equal(address.get("ward").get("id"), getWardId()));

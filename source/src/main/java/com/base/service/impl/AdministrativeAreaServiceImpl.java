@@ -86,6 +86,14 @@ public class AdministrativeAreaServiceImpl extends ABasicService implements Admi
         AdministrativeArea location = administrativeAreaRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
 
+        boolean hasChildren = administrativeAreaRepository.existsByParentId(id);
+        if (hasChildren) {
+            throw new BadRequestException(
+                    "Cannot delete: This area has sub-administrative units. Please delete children first.",
+                    ErrorCode.ADMINISTRATIVE_AREA_ERROR_HAS_CHILDREN
+            );
+        }
+
         administrativeAreaRepository.delete(location);
     }
 
@@ -127,11 +135,7 @@ public class AdministrativeAreaServiceImpl extends ABasicService implements Admi
         AdministrativeArea parent = administrativeAreaRepository.findById(parentId)
                 .orElseThrow(() -> new NotFoundException("Parent administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
 
-        if (currentKind == BaseConstant.ADMINISTRATIVE_AREA_KIND_DISTRICT && parent.getKind() != BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE) {
-            throw new BadRequestException("District's parent must be a Province", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
-        }
-
-        if (currentKind == BaseConstant.ADMINISTRATIVE_AREA_KIND_WARD && parent.getKind() != BaseConstant.ADMINISTRATIVE_AREA_KIND_DISTRICT) {
+        if (currentKind == BaseConstant.ADMINISTRATIVE_AREA_KIND_WARD && parent.getKind() != BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE) {
             throw new BadRequestException("Ward's parent must be a District", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
         }
     }

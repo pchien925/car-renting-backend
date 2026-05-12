@@ -152,10 +152,6 @@ public class UserServiceImpl extends ABasicService implements UserService {
                 address.setWard(administrativeAreaRepository.findById(request.getAddress().getWardId())
                         .orElseThrow(() -> new NotFoundException("Ward not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND)));
             }
-            if (request.getAddress().getDistrictId() != null) {
-                address.setDistrict(administrativeAreaRepository.findById(request.getAddress().getDistrictId())
-                        .orElseThrow(() -> new NotFoundException("District not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND)));
-            }
             if (request.getAddress().getProvinceId() != null) {
                 address.setProvince(administrativeAreaRepository.findById(request.getAddress().getProvinceId())
                         .orElseThrow(() -> new NotFoundException("Province not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND)));
