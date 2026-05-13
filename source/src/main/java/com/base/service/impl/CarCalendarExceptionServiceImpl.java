@@ -118,7 +118,7 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
             throw new BadRequestException("Start date cannot be in the past",
                     ErrorCode.BOOKING_ERROR_DATE_INVALID);
         }
-        if (startDate.after(endDate)) {
+        if (!startDate.before(endDate)) {
             throw new BadRequestException("Start date must be before or equal to end date",
                     ErrorCode.BOOKING_ERROR_DATE_INVALID);
         }

@@ -16,8 +16,8 @@ public interface CarCalendarExceptionRepository extends JpaRepository<CarCalenda
 			from CarCalendarException c
 			where c.car.id = :carId
 			  and c.status = 1
-			  and c.startDate <= :endDate
-			  and c.endDate >= :startDate
+			  and c.startDate < :endDate
+			  and c.endDate > :startDate
 			""")
 	boolean existsOverlap(@Param("carId") Long carId,
 						  @Param("startDate") Date startDate,
@@ -29,8 +29,8 @@ public interface CarCalendarExceptionRepository extends JpaRepository<CarCalenda
 			where c.car.id = :carId
 			  and c.status = 1
 			  and c.id <> :excludeId
-			  and c.startDate <= :endDate
-			  and c.endDate >= :startDate
+			  and c.startDate < :endDate
+			  and c.endDate > :startDate
 			""")
 	boolean existsOverlapExceptId(@Param("carId") Long carId,
 								 @Param("startDate") Date startDate,

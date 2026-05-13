@@ -23,7 +23,7 @@ public class CouponController extends ABasicController {
 
     @GetMapping(value = "/list", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('COU_L')")
-    public ApiResponse<ResponseListDto<List<CouponDto>>> list(@RequestBody CouponCriteria criteria, Pageable pageable) {
+    public ApiResponse<ResponseListDto<List<CouponDto>>> list(CouponCriteria criteria, Pageable pageable) {
         ResponseListDto<List<CouponDto>> listDto = couponService.list(criteria, pageable);
         return makeSuccessResponse(listDto, "Get list coupon successfully");
     }

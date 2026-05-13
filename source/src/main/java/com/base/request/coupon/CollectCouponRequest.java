@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 public class CollectCouponRequest {
-    @NotNull(message = "Coupon id cannot be null")
-    private Long couponId;
+    @NotNull(message = "Promotion id cannot be null")
+    private Long promotionId;
 }
 

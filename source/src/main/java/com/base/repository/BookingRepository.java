@@ -16,10 +16,10 @@ public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpec
     @Query("""
             select b from Booking b
             where b.car.id = :carId
-              and b.status = 1
-              and b.state <> :cancelledState
-              and b.startDate <= :endDate
-              and b.endDate >= :startDate
+            and b.status = 1
+            and b.state <> :cancelledState
+            and b.startDate < :endDate
+            and b.endDate > :startDate
             """)
     List<Booking> findOverlaps(@Param("carId") Long carId,
                                @Param("startDate") Date startDate,

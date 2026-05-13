@@ -47,7 +47,7 @@ public interface BookingMapper {
     @Mapping(source = "totalAmount", target = "totalAmount")
     @Mapping(source = "discountAmount", target = "discountAmount")
     @Mapping(source = "renter", target = "renter", qualifiedByName = "fromUserToSimpleDto")
-    @Mapping(source = "car", target = "car", qualifiedByName = "fromEntityToDetailDto")
+    @Mapping(source = "car", target = "car", qualifiedByName = "fromEntityToListDto")
     BookingDto fromEntityToDetailDto(Booking entity);
 
     @Mapping(target = "car", ignore = true)
