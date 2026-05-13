@@ -131,7 +131,7 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
         boolean success = "00".equals(responseCode);
 
         txn.setResponseCode(responseCode);
-        txn.setGatewayTxnId(transactionNo);
+        txn.setGatewayTxnNo(transactionNo);
         txn.setGatewayBankCode(bankCode);
         txn.setGatewayPayDate(payDate);
         txn.setGatewayRawCallback(params.toString());
