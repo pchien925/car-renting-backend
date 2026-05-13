@@ -21,7 +21,7 @@ import java.util.List;
 public class CouponController extends ABasicController {
     private final CouponService couponService;
 
-    @PostMapping(value = "/list", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/list", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('COU_L')")
     public ApiResponse<ResponseListDto<List<CouponDto>>> list(@RequestBody CouponCriteria criteria, Pageable pageable) {
         ResponseListDto<List<CouponDto>> listDto = couponService.list(criteria, pageable);
