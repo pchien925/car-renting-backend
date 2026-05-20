@@ -17,11 +17,11 @@ public class TransactionDto {
     private Long bookingId;
     private Integer type;
     private Integer direction;
-    private Integer status;
+    private Integer state;
     private Integer gateway;
     private BigDecimal amount;
     private String gatewayTxnRef;
-    private String gatewayTransactionNo;
+    private String gatewayTxnNo;
     private String gatewayBankCode;
     private String gatewayResponseCode;
     private String gatewayOrderInfo;

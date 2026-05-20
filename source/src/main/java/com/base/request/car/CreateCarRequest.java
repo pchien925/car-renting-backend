@@ -66,5 +66,6 @@ public class CreateCarRequest {
     private CreateCarPricingForCarRequest pricing;
 
     @Valid
+    @NotNull(message = "Address cannot be null")
     private CreateAddressRequest address;
 }

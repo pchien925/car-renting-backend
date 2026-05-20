@@ -1,0 +1,28 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260519-001">
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="7811398570000007"/>
+            <column name="group_name" value="rental_config"/>
+            <column name="key_name" value="max_distance_km"/>
+            <column name="value_data" value="50"/>
+            <column name="data_type" value="double"/>
+            <column name="is_system" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-19T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-19T00:00:00"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="20260519-002">
+        <addColumn tableName="db_base_promotion">
+            <column name="banner_url" type="VARCHAR(255)"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>
+

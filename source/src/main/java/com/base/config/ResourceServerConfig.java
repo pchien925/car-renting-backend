@@ -42,6 +42,7 @@ public class ResourceServerConfig {
                                         "/api/v1/auth/reset-password",
                                         "/api/v1/car/public-list",
                                         "/api/v1/car/get/**",
+                                        "/api/v1/car/*/unavailable-dates",
                                         "/api/v1/car-feature/public-list",
                                         "/api/v1/car-brand/public-list",
                                         "/api/v1/booking/calculate-price"

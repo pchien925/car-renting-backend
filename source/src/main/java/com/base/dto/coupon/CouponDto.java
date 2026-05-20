@@ -1,6 +1,7 @@
 package com.base.dto.coupon;
 
 import com.base.dto.promotion.PromotionDto;
+import com.base.dto.user.UserDto;
 import com.base.validation.JsonWebString;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,8 +15,7 @@ public class CouponDto {
     private Long id;
     private String code;
     private PromotionDto promotion;
-    @JsonWebString
-    private Long userId;
+    private UserDto user;
     private Boolean isUsed;
     private Integer status;
     private String createdBy;

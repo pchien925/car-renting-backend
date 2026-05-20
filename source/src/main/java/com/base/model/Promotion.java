@@ -44,6 +44,9 @@ public class Promotion extends Auditable<String> {
     @Column(name = "end_date")
     Date endDate;
 
+    @Column(name = "banner_url")
+    String bannerUrl;
+
     @Column(name = "state")
     Integer state; // 1: PENDING, 2: ACTIVE, 3: PAUSED, 4: OUT_OF_STOCK, 5: FINISHED
 }

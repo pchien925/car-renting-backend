@@ -2,6 +2,7 @@ package com.base.service;
 
 import com.base.dto.ResponseListDto;
 import com.base.dto.car.CarDto;
+import com.base.dto.car.UnavailableDateDto;
 import com.base.dto.carVerifyLog.CarVerifyLogDto;
 import com.base.model.criteria.CarCriteria;
 import com.base.model.criteria.CarVerifyLogCriteria;
@@ -30,4 +31,6 @@ public interface CarService {
     ResponseListDto<List<CarDto>> autoComplete(CarCriteria criteria);
 
     ResponseListDto<List<CarVerifyLogDto>> listLogs(CarVerifyLogCriteria criteria, Pageable pageable);
+
+    List<UnavailableDateDto> getUnavailableDates(Long carId);
 }

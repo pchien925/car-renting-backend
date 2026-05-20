@@ -233,7 +233,7 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         booking.setState(BaseConstant.BOOKING_STATE_PICKED_UP);
         Booking saved = bookingRepository.save(booking);
 
-        String note = (request.getNote() != null && !request.getNote().isBlank()) ? request.getNote() : "N/A";
+        String note = (request.getNote() != null && !request.getNote().isBlank()) ? request.getNote() : "";
         createHistory(saved, String.format(BaseConstant.MSG_HISTORY_HANDOVER,
                 request.getOdometer(), request.getFuelLevel(), note), saved.getState());
         return bookingMapper.fromEntityToDetailDto(saved);
@@ -254,7 +254,7 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         booking.setState(BaseConstant.BOOKING_STATE_RETURNED);
         Booking saved = bookingRepository.save(booking);
 
-        String note = (request.getNote() != null && !request.getNote().isBlank()) ? request.getNote() : "N/A";
+        String note = (request.getNote() != null && !request.getNote().isBlank()) ? request.getNote() : "";
         createHistory(saved, String.format(BaseConstant.MSG_HISTORY_RETURN,
                 request.getOdometer(), request.getFuelLevel(), note), saved.getState());
         return bookingMapper.fromEntityToDetailDto(saved);

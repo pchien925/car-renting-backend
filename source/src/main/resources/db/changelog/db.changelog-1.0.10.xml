@@ -11,5 +11,6 @@
         <dropColumn tableName="db_base_address" columnName="district_id"/>
     </changeSet>
 
+
 </databaseChangeLog>
 

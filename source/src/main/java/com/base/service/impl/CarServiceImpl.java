@@ -3,6 +3,7 @@ package com.base.service.impl;
 import com.base.constant.BaseConstant;
 import com.base.dto.ResponseListDto;
 import com.base.dto.car.CarDto;
+import com.base.dto.car.UnavailableDateDto;
 import com.base.dto.carVerifyLog.CarVerifyLogDto;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
@@ -20,6 +21,8 @@ import com.base.model.CarPricing;
 import com.base.model.CarVerifyLog;
 import com.base.model.User;
 import com.base.model.Address;
+import com.base.model.Booking;
+import com.base.model.CarCalendarException;
 import com.base.model.criteria.CarCriteria;
 import com.base.model.criteria.CarVerifyLogCriteria;
 import com.base.repository.CarFeatureRepository;
@@ -28,6 +31,8 @@ import com.base.repository.CarRepository;
 import com.base.repository.CarVerifyLogRepository;
 import com.base.repository.UserRepository;
 import com.base.repository.AdministrativeAreaRepository;
+import com.base.repository.BookingRepository;
+import com.base.repository.CarCalendarExceptionRepository;
 import com.base.request.car.*;
 import com.base.request.car.CreateCarImageRequest;
 import com.base.service.ABasicService;
@@ -41,6 +46,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.base.exception.BadRequestException;
 
+import java.util.Date;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -61,6 +67,8 @@ public class CarServiceImpl extends ABasicService implements CarService {
     private final CarVerifyLogRepository carVerifyLogRepository;
     private final AddressMapper addressMapper;
     private final AdministrativeAreaRepository administrativeAreaRepository;
+    private final BookingRepository bookingRepository;
+    private final CarCalendarExceptionRepository carCalendarExceptionRepository;
 
     @Override
     @Transactional
@@ -230,6 +238,45 @@ public class CarServiceImpl extends ABasicService implements CarService {
                 .totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages())
                 .build();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<UnavailableDateDto> getUnavailableDates(Long carId) {
+        carRepository.findById(carId)
+                .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
+
+        Date nowUtc = new Date();
+
+        List<Booking> bookings = bookingRepository.findAll((root, query, cb) -> cb.and(
+                cb.equal(root.get("car").get("id"), carId),
+                cb.equal(root.get("status"), BaseConstant.STATUS_ACTIVE),
+                cb.notEqual(root.get("state"), BaseConstant.BOOKING_STATE_CANCELLED),
+                cb.greaterThanOrEqualTo(root.get("endDate"), nowUtc)
+        ));
+
+        List<CarCalendarException> calendarExceptions = carCalendarExceptionRepository.findAll((root, query, cb) -> cb.and(
+                cb.equal(root.get("car").get("id"), carId),
+                cb.equal(root.get("status"), BaseConstant.STATUS_ACTIVE),
+                cb.greaterThanOrEqualTo(root.get("endDate"), nowUtc)
+        ));
+
+        List<UnavailableDateDto> fromBookings = bookings.stream()
+                .map(booking -> UnavailableDateDto.builder()
+                        .startDate(booking.getStartDate())
+                        .endDate(booking.getEndDate())
+                        .build())
+                .collect(Collectors.toList());
+
+        List<UnavailableDateDto> fromExceptions = calendarExceptions.stream()
+                .map(exception -> UnavailableDateDto.builder()
+                        .startDate(exception.getStartDate())
+                        .endDate(exception.getEndDate())
+                        .build())
+                .collect(Collectors.toList());
+
+        fromBookings.addAll(fromExceptions);
+        return fromBookings;
     }
 
     private void replaceFeatures(Car car, List<Long> featureIds) {

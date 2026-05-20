@@ -24,7 +24,7 @@ public class Transaction extends Auditable<String> {
     private BigDecimal amount;
 
     @Column(name = "type", nullable = false)
-    private Integer type; // 1: DEPOSIT_PAYMENT, 2: FULL_PAYMENT, 3: REMAINING_PAYMENT, 4: REFUND
+    private Integer type; // 1: DEPOSIT_PAYMENT, 3: FULL_PAYMENT, 2: REMAINING_PAYMENT, 4: REFUND
 
     @Column(name = "direction", nullable = false)
     private Integer direction = BaseConstant.TRANSACTION_DIRECTION_INBOUND; // 1: INBOUND, 2: OUTBOUND
@@ -39,7 +39,7 @@ public class Transaction extends Auditable<String> {
     private String gatewayTxnRef;
 
     @Column(name = "gateway_transaction_no", length = 100)
-    private String gatewayTxnId;
+    private String gatewayTxnNo;
 
     @Column(name = "gateway_bank_code", length = 20)
     private String gatewayBankCode;

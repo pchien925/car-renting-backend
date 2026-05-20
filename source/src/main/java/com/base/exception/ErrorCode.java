@@ -29,6 +29,7 @@ public class ErrorCode {
     public static final String COUPON_ERROR_ALREADY_COLLECTED = "ERROR-COUPON-0001";
     public static final String COUPON_ERROR_ALREADY_USED = "ERROR-COUPON-0002";
     public static final String COUPON_ERROR_NOT_OWNED_BY_USER = "ERROR-COUPON-0003";
+    public static final String COUPON_ERROR_OUT_OF_STOCK = "ERROR-COUPON-0004";
 
     /**
      * Starting error code Account

@@ -16,15 +16,16 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 import org.springframework.format.FormatterRegistry;
 import org.springframework.format.datetime.DateFormatter;
-import org.springframework.http.converter.HttpMessageConverter;
-import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.List;
 import java.util.TimeZone;
 
@@ -40,13 +41,37 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addInterceptor(logInterceptor);
     }
 
+
     @Override
     public void addFormatters(FormatterRegistry registry) {
         DateFormatter dateFormatter = new DateFormatter(BaseConstant.DATE_TIME_FORMAT);
         dateFormatter.setLenient(true);
         registry.addFormatter(dateFormatter);
-    }
 
+        registry.addConverter(String.class, Date.class, source -> {
+            if (source.isBlank()) return null;
+
+            String decoded = URLDecoder.decode(source, StandardCharsets.UTF_8);
+
+            List<String> patterns = List.of(
+                    BaseConstant.DATE_TIME_FORMAT,
+                    BaseConstant.DATE_FORMAT
+            );
+
+            for (String pattern : patterns) {
+                try {
+                    SimpleDateFormat sdf = new SimpleDateFormat(pattern);
+                    sdf.setLenient(false);
+                    return sdf.parse(decoded);
+                } catch (ParseException ignored) {}
+            }
+
+            throw new IllegalArgumentException(
+                    "Cannot parse date value [" + decoded + "]. " +
+                            "Expected formats: dd/MM/yyyy HH:mm:ss | dd/MM/yyyy"
+            );
+        });
+    }
 
     @Bean
     public static PropertySourcesPlaceholderConfigurer propertySourcesPlaceholderConfigurer() {

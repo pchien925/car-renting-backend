@@ -19,6 +19,7 @@ import java.util.List;
 @Getter
 @Setter
 public class CarCriteria implements Serializable {
+
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -54,6 +55,20 @@ public class CarCriteria implements Serializable {
     private Date startDate;
     private Date endDate;
 
+    // ── Tọa độ & Bán kính tìm kiếm ───────────────────────────────────────────
+    private BigDecimal lat;
+    private BigDecimal lon;
+    private Double maxDistanceKm;
+
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private boolean needsAddressJoin() {
+        return getProvinceId() != null
+                || getWardId() != null
+                || StringUtils.hasText(getAddress())
+                || (getLat() != null && getLon() != null && getMaxDistanceKm() != null);
+    }
+
     public Specification<Car> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
@@ -61,7 +76,7 @@ public class CarCriteria implements Serializable {
             assert query != null;
             query.distinct(true);
 
-            // ── Existing ──────────────────────────────────────────────────────
+            // ── Thông tin cơ bản ──────────────────────────────────────────────
             if (StringUtils.hasText(getPlateNumber())) {
                 predicates.add(cb.like(cb.lower(root.get("plateNumber")),
                         "%" + getPlateNumber().toLowerCase() + "%"));
@@ -96,48 +111,65 @@ public class CarCriteria implements Serializable {
                 predicates.add(cb.equal(root.get("status"), getStatus()));
             }
 
-            // ── Có tài xế ─────────────────────────────────────────────────────
             if (getIsDriverRent() != null) {
                 predicates.add(cb.equal(root.get("isDriverRent"), getIsDriverRent()));
             }
 
-            // ── Số ghế ────────────────────────────────────────────────────────
-            // car → model → seatCount
+            // ── Model: số ghế & brand ─────────────────────────────────────────
             if (getSeatCount() != null) {
                 predicates.add(cb.equal(root.get("model").get("seatCount"), getSeatCount()));
             }
 
-            // ── Brand ─────────────────────────────────────────────────────────
-            // car → model → brand → id
             if (getBrandId() != null) {
                 predicates.add(cb.equal(root.get("model").get("brand").get("id"), getBrandId()));
             }
 
-            // ── Địa chỉ ───────────────────────────────────────────────────────
-            // car → address → province / ward
-            if (getProvinceId() != null || getWardId() != null || StringUtils.hasText(getAddress())) {
-                Join<Object, Object> address = root.join("address", JoinType.LEFT);
+            if (needsAddressJoin()) {
+                Join<Object, Object> addressJoin = root.join("address", JoinType.LEFT);
 
                 if (getProvinceId() != null) {
-                    predicates.add(cb.equal(address.get("province").get("id"), getProvinceId()));
+                    predicates.add(cb.equal(addressJoin.get("province").get("id"), getProvinceId()));
                 }
+
                 if (getWardId() != null) {
-                    predicates.add(cb.equal(address.get("ward").get("id"), getWardId()));
+                    predicates.add(cb.equal(addressJoin.get("ward").get("id"), getWardId()));
                 }
+
                 if (StringUtils.hasText(getAddress())) {
-                    predicates.add(cb.like(cb.lower(address.get("address")),
+                    predicates.add(cb.like(cb.lower(addressJoin.get("address")),
                             "%" + getAddress().toLowerCase() + "%"));
+                }
+
+                // ── Tìm theo bán kính (Bounding Box) ──────────────────────────
+                // Dùng xấp xỉ bounding box: nhanh, không cần hàm DB đặc biệt.
+                // Sai số chấp nhận được ở khoảng cách < 50km.
+                if (getLat() != null && getLon() != null && getMaxDistanceKm() != null) {
+                    double km       = getMaxDistanceKm();
+                    double centerLat = getLat().doubleValue();
+                    double centerLon = getLon().doubleValue();
+
+                    double deltaLat = km / 111.0;
+                    double deltaLon = km / (111.0 * Math.cos(Math.toRadians(centerLat)));
+
+                    predicates.add(cb.between(
+                            addressJoin.<BigDecimal>get("lat").as(Double.class),
+                            centerLat - deltaLat,
+                            centerLat + deltaLat));
+
+                    predicates.add(cb.between(
+                            addressJoin.<BigDecimal>get("lon").as(Double.class),
+                            centerLon - deltaLon,
+                            centerLon + deltaLon));
                 }
             }
 
-            // ── Khoảng giá ────────────────────────────────────────────────────────────
-            // Ưu tiên: pricing có startDate <= startDate AND endDate >= endDate
-            // Fallback: isDefault = true nếu không có pricing theo ngày
+            // ── Khoảng giá ───────────────────────────────────────────────────
+            // Ưu tiên: pricing khớp khoảng ngày [startDate, endDate]
+            // Fallback: pricing mặc định (isDefault = true) nếu không có pricing theo ngày
             if (getMinPrice() != null || getMaxPrice() != null) {
                 Subquery<Long> pricingSub = query.subquery(Long.class);
                 Root<CarPricing> pricingRoot = pricingSub.from(CarPricing.class);
 
-                // Điều kiện giá (dùng chung cho cả 2 nhánh)
                 List<Predicate> priceRange = new ArrayList<>();
                 priceRange.add(cb.equal(pricingRoot.get("car").get("id"), root.get("id")));
                 if (getMinPrice() != null) {
@@ -147,65 +179,52 @@ public class CarCriteria implements Serializable {
                     priceRange.add(cb.lessThanOrEqualTo(pricingRoot.get("dailyRate"), getMaxPrice()));
                 }
 
-                Predicate byDateRange;
-                Predicate byDefault;
+                // Nhánh 1: pricing khớp với khoảng ngày được truyền vào
+                Predicate byDateRange = (getStartDate() != null && getEndDate() != null)
+                        ? cb.and(
+                        cb.lessThanOrEqualTo(pricingRoot.get("startDate"), getStartDate()),
+                        cb.greaterThanOrEqualTo(pricingRoot.get("endDate"), getEndDate()))
+                        : cb.disjunction(); // không có ngày → bỏ nhánh này
 
-                if (getStartDate() != null && getEndDate() != null) {
-                    // Có ngày → lấy pricing giao với khoảng [startDate, endDate]
-                    byDateRange = cb.and(
-                            cb.lessThanOrEqualTo(pricingRoot.get("startDate"), getStartDate()),
-                            cb.greaterThanOrEqualTo(pricingRoot.get("endDate"), getEndDate())
-                    );
-                } else {
-                    // Không có ngày → bỏ điều kiện date, chỉ xét isDefault
-                    byDateRange = cb.disjunction(); // false — không match nhánh này
-                }
-
-                // Fallback: isDefault = true AND không có pricing theo ngày nào tồn tại
+                // Nhánh 2: pricing mặc định, chỉ dùng khi không tồn tại pricing theo ngày
                 Subquery<Long> hasDatePricingSub = query.subquery(Long.class);
                 Root<CarPricing> hasDatePricingRoot = hasDatePricingSub.from(CarPricing.class);
+                Predicate datePricingExists = (getStartDate() != null && getEndDate() != null)
+                        ? cb.and(
+                        cb.lessThanOrEqualTo(hasDatePricingRoot.get("startDate"), getStartDate()),
+                        cb.greaterThanOrEqualTo(hasDatePricingRoot.get("endDate"), getEndDate()))
+                        : cb.disjunction();
+
                 hasDatePricingSub.select(hasDatePricingRoot.get("id"))
                         .where(
                                 cb.equal(hasDatePricingRoot.get("car").get("id"), root.get("id")),
-                                getStartDate() != null && getEndDate() != null
-                                        ? cb.and(
-                                        cb.lessThanOrEqualTo(hasDatePricingRoot.get("startDate"), getStartDate()),
-                                        cb.greaterThanOrEqualTo(hasDatePricingRoot.get("endDate"), getEndDate())
-                                )
-                                        : cb.disjunction()
-                        );
+                                datePricingExists);
 
-                byDefault = cb.and(
+                Predicate byDefault = cb.and(
                         cb.equal(pricingRoot.get("isDefault"), true),
-                        cb.not(cb.exists(hasDatePricingSub))
-                );
+                        cb.not(cb.exists(hasDatePricingSub)));
 
                 pricingSub.select(pricingRoot.get("id"))
                         .where(
-                                cb.and(
-                                        cb.and(priceRange.toArray(new Predicate[0])),
-                                        cb.or(byDateRange, byDefault)
-                                )
-                        );
+                                cb.and(priceRange.toArray(new Predicate[0])),
+                                cb.or(byDateRange, byDefault));
 
                 predicates.add(cb.exists(pricingSub));
             }
 
-            // ── Khoảng ngày không available ───────────────────────────────────
-            // Loại trừ xe có CarCalendarException giao với [startDate, endDate]:
-            //   exception.startDate <= endDate AND exception.endDate >= startDate
+            // ── Loại trừ xe không available trong khoảng ngày ─────────────────
+            // Xe bị loại nếu có CalendarException giao với [startDate, endDate]
             if (getStartDate() != null && getEndDate() != null) {
-                Subquery<Long> sub = query.subquery(Long.class);
-                Root<CarCalendarException> ex = sub.from(CarCalendarException.class);
+                Subquery<Long> calSub = query.subquery(Long.class);
+                Root<CarCalendarException> ex = calSub.from(CarCalendarException.class);
 
-                sub.select(ex.get("id"))
+                calSub.select(ex.get("id"))
                         .where(
                                 cb.equal(ex.get("car").get("id"), root.get("id")),
                                 cb.lessThanOrEqualTo(ex.get("startDate"), getEndDate()),
-                                cb.greaterThanOrEqualTo(ex.get("endDate"), getStartDate())
-                        );
+                                cb.greaterThanOrEqualTo(ex.get("endDate"), getStartDate()));
 
-                predicates.add(cb.not(cb.exists(sub)));
+                predicates.add(cb.not(cb.exists(calSub)));
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));
