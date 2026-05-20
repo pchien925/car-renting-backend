@@ -36,6 +36,8 @@ public class UpdatePromotionRequest {
 
     private Date endDate;
 
+    private String bannerUrl;
+
     private Integer status;
 }
 

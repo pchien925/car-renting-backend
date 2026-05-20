@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import com.base.dto.ApiResponse;
 import com.base.dto.ResponseListDto;
 import com.base.dto.car.CarDto;
+import com.base.dto.car.UnavailableDateDto;
 import com.base.dto.carVerifyLog.CarVerifyLogDto;
 import com.base.model.criteria.CarCriteria;
 import com.base.model.criteria.CarVerifyLogCriteria;
@@ -77,6 +78,11 @@ public class CarController extends ABasicController {
     @PreAuthorize("hasRole('CAR_LOG_L')")
     public ApiResponse<ResponseListDto<List<CarVerifyLogDto>>> listLogs(CarVerifyLogCriteria criteria, Pageable pageable) {
         return makeSuccessResponse(carService.listLogs(criteria, pageable), "Get car verify logs successfully");
+    }
+
+    @GetMapping(value = "/{id}/unavailable-dates", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<List<UnavailableDateDto>> getUnavailableDates(@PathVariable("id") Long id) {
+        return makeSuccessResponse(carService.getUnavailableDates(id), "Get unavailable dates successfully");
     }
 }
 

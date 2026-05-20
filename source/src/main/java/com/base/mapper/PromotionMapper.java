@@ -21,6 +21,7 @@ public interface PromotionMapper {
     @Mapping(source = "limitCoupon", target = "limitCoupon")
     @Mapping(source = "startDate", target = "startDate")
     @Mapping(source = "endDate", target = "endDate")
+    @Mapping(source = "bannerUrl", target = "bannerUrl")
     @Mapping(source = "state", target = "state")
     @Mapping(source = "status", target = "status")
     @Mapping(source = "createdBy", target = "createdBy")
@@ -43,6 +44,7 @@ public interface PromotionMapper {
     @Mapping(source = "limitCoupon", target = "limitCoupon")
     @Mapping(source = "startDate", target = "startDate")
     @Mapping(source = "endDate", target = "endDate")
+    @Mapping(source = "bannerUrl", target = "bannerUrl")
     @BeanMapping(ignoreByDefault = true)
     Promotion fromCreatePromotionRequestToPromotion(CreatePromotionRequest request);
 
@@ -55,6 +57,7 @@ public interface PromotionMapper {
     @Mapping(source = "limitCoupon", target = "limitCoupon")
     @Mapping(source = "startDate", target = "startDate")
     @Mapping(source = "endDate", target = "endDate")
+    @Mapping(source = "bannerUrl", target = "bannerUrl")
     @Mapping(source = "status", target = "status")
     @BeanMapping(ignoreByDefault = true)
     void fromUpdatePromotionRequestToPromotion(UpdatePromotionRequest request, @MappingTarget Promotion promotion);

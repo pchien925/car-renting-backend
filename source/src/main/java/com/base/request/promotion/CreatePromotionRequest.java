@@ -36,5 +36,7 @@ public class CreatePromotionRequest {
     private Date startDate;
 
     private Date endDate;
+
+    private String bannerUrl;
 }
 

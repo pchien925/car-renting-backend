@@ -21,6 +21,7 @@ public class PromotionDto {
     private Integer limitCoupon;
     private Date startDate;
     private Date endDate;
+    private String bannerUrl;
     private Integer state; // 1: PENDING, 2: ACTIVE, 3: PAUSED, 4: OUT_OF_STOCK, 5: FINISHED
     private Integer status;
     private String createdBy;
