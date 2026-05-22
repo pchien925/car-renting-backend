@@ -34,7 +34,7 @@ public class UpdateCarRequest {
     private BigDecimal fuelConsumption;
 
     @CarTransmissionType
-    private Integer transmission;
+    private Integer transmissionType;
 
     @CarFuelType
     private Integer fuelType;
@@ -45,7 +45,6 @@ public class UpdateCarRequest {
 
     @Valid
     private List<CreateCarDocumentRequest> carDocuments;
-
 
     @Valid
     private List<CreateCarImageRequest> images;

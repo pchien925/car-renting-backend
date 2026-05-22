@@ -6,7 +6,7 @@ import lombok.Getter;
 @Getter
 public class CreateCarImageRequest {
     @NotBlank(message = "Image cannot be blank")
-    private String image;
+    private String imageUrl;
 
     private Boolean isThumbnail;
 

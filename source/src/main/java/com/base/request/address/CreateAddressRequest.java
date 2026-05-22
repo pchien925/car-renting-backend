@@ -17,7 +17,6 @@ public class CreateAddressRequest {
 
     private BigDecimal lon;
 
-    //chưa sử dụng
     private Long wardId;
 
     private Long provinceId;

@@ -73,6 +73,10 @@ public class CarServiceImpl extends ABasicService implements CarService {
     @Override
     @Transactional
     public CarDto create(CreateCarRequest request) {
+        if (carRepository.existsByPlateNumber(request.getPlateNumber())) {
+            throw new BadRequestException("Plate number already exists", ErrorCode.CAR_PLATE_NUMBER_EXISTED);
+        }
+
         Car car = carMapper.fromCreateRequestToEntity(request);
         car.setState(BaseConstant.CAR_STATE_PENDING);
         car.setOwner(getCurrentSessionUser());
@@ -106,6 +110,16 @@ public class CarServiceImpl extends ABasicService implements CarService {
     public CarDto update(UpdateCarRequest request) {
         Car car = carRepository.findById(request.getId())
                 .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
+
+        User currentUser = getCurrentSessionUser();
+        if (!car.getOwner().getId().equals(currentUser.getId())) {
+            throw new BadRequestException("You are not the owner of this car", ErrorCode.ERROR_FORBIDDEN);
+        }
+
+        if (request.getPlateNumber() != null
+                && carRepository.existsByPlateNumberAndIdNot(request.getPlateNumber(), request.getId())) {
+            throw new BadRequestException("Plate number already exists", ErrorCode.CAR_PLATE_NUMBER_EXISTED);
+        }
 
         carMapper.fromUpdateRequestToEntity(request, car);
         car.setState(BaseConstant.CAR_STATE_PENDING);

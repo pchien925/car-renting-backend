@@ -41,7 +41,7 @@ public interface CarImageMapper {
     }
 
     @BeanMapping(ignoreByDefault = true)
-    @Mapping(source = "image", target = "imageUrl")
+    @Mapping(source = "imageUrl", target = "imageUrl")
     @Mapping(source = "isThumbnail", target = "isThumbnail")
     @Mapping(source = "ordering", target = "ordering")
     @Named("fromCreateRequestToEntity")

@@ -11,4 +11,8 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     boolean existsByFeatures_Id(Long featureId);
 
     boolean existsByModel_Id(Long modelId);
+
+    boolean existsByPlateNumber(String plateNumber);
+
+    boolean existsByPlateNumberAndIdNot(String plateNumber, Long id);
 }

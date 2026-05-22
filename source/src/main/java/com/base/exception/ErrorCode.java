@@ -129,6 +129,7 @@ public class ErrorCode {
     public static final String CAR_PRICING_NOT_FOUND = "ERROR-CAR-PRICING-0000";
     public static final String CAR_CALENDAR_EXCEPTION_NOT_FOUND = "ERROR-CAR-CALENDAR-EXCEPTION-0000";
     public static final String CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT = "ERROR-CAR-CALENDAR-EXCEPTION-0001";
+    public static final String CAR_PLATE_NUMBER_EXISTED = "ERROR-CAR-0001";
 
     public static final String BOOKING_ERROR_NOT_FOUND = "ERROR-BOOKING-0000";
     public static final String BOOKING_ERROR_INVALID_STATE = "ERROR-BOOKING-0001";
