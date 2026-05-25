@@ -42,8 +42,8 @@ public class PromotionCriteria implements Serializable {
                 predicates.add(cb.equal(root.get("status"), getStatus()));
             }
             if (getCurrentDate() != null) {
-                predicates.add(cb.greaterThanOrEqualTo(root.get("startDate"), getCurrentDate()));
-                predicates.add(cb.lessThanOrEqualTo(root.get("endDate"), getCurrentDate()));
+                predicates.add(cb.lessThanOrEqualTo(root.get("startDate"), getCurrentDate()));
+                predicates.add(cb.greaterThanOrEqualTo(root.get("endDate"), getCurrentDate()));
             }
             return cb.and(predicates.toArray(new Predicate[0]));
         };

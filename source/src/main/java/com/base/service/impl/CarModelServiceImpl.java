@@ -103,4 +103,16 @@ public class CarModelServiceImpl extends ABasicService implements CarModelServic
                 .totalPages(page.getTotalPages())
                 .build();
     }
+
+    @Override
+    public ResponseListDto<List<CarModelDto>> publicList(CarModelCriteria criteria, Pageable pageable) {
+        criteria.setStatus(BaseConstant.STATUS_ACTIVE);
+
+        Page<CarModel> page = carModelRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<CarModelDto>>builder()
+                .content(carModelMapper.fromEntityToListDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
 }

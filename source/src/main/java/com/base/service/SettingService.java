@@ -21,4 +21,6 @@ public interface SettingService {
     void delete(Long id);
 
     ResponseListDto<List<SettingDto>> list(SettingCriteria criteria, Pageable pageable);
+
+    ResponseListDto<List<SettingDto>> publicList(SettingCriteria criteria, Pageable pageable);
 }

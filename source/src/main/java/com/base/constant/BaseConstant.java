@@ -16,6 +16,7 @@ public class BaseConstant {
     public static final Integer STATUS_LOCK = -1;
     public static final Integer STATUS_DELETE = -2;
 
+    public static final String SETTING_GROUP_NAME_RENTAL = "rental_config";
     public static final String SETTING_GROUP_NAME_VNPAY = "vnpay_config";
 
     public static final int ADMINISTRATIVE_AREA_KIND_PROVINCE = 1; // Tỉnh / Thành phố

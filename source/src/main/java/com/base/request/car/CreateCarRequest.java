@@ -38,7 +38,7 @@ public class CreateCarRequest {
 
     @NotNull(message = "Transmission type cannot be null")
     @CarTransmissionType
-    private Integer transmission;
+    private Integer transmissionType;
 
     @NotNull(message = "Fuel type cannot be null")
     @CarFuelType

@@ -1,5 +1,6 @@
 package com.base.controller;
 
+import com.base.constant.BaseConstant;
 import com.base.dto.ApiResponse;
 import com.base.dto.ResponseListDto;
 import com.base.dto.setting.SettingDto;
@@ -57,5 +58,10 @@ public class SettingController extends ABasicController {
     @PreAuthorize("hasRole('SET_L')")
     public ApiResponse<ResponseListDto<List<SettingDto>>> list(SettingCriteria criteria, Pageable pageable) {
         return makeSuccessResponse(settingService.list(criteria, pageable), "Get setting list successfully");
+    }
+
+    @GetMapping(value = "/public-list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<ResponseListDto<List<SettingDto>>> getPublicGeneral(SettingCriteria criteria, Pageable pageable) {
+        return makeSuccessResponse(settingService.publicList(criteria, pageable), "Get public general setting list successfully");
     }
 }

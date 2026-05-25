@@ -57,7 +57,6 @@ public interface CarMapper {
     CarDto fromEntityToDetailDto(Car entity);
 
 
-     @Mapping(source = "transmission", target = "transmissionType")
      @Mapping(target = "model", ignore = true)
      @Mapping(target = "owner", ignore = true)
      @Mapping(target = "address", ignore = true)
@@ -67,7 +66,6 @@ public interface CarMapper {
      @Mapping(target = "features", ignore = true)
      Car fromCreateRequestToEntity(CreateCarRequest request);
 
-     @Mapping(source = "transmission", target = "transmissionType")
      @Mapping(target = "model", ignore = true)
      @Mapping(target = "owner", ignore = true)
      @Mapping(target = "address", ignore = true)

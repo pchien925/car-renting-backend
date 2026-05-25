@@ -12,6 +12,7 @@ import com.base.request.booking.CompleteBookingRequest;
 import com.base.request.booking.CreateBookingRequest;
 import com.base.request.booking.CreateHandoverReportRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -21,6 +22,8 @@ public interface BookingService {
     BookingDto getById(Long id);
 
     ResponseListDto<List<BookingDto>> list(BookingCriteria criteria, Pageable pageable);
+
+    ResponseListDto<List<BookingDto>> myList(BookingCriteria criteria, Pageable pageable);
 
     ResponseListDto<List<BookingHistoryDto>> histories(BookingHistoryCriteria criteria, Pageable pageable);
 

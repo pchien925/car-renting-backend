@@ -34,7 +34,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.TimeZone;
-import java.util.concurrent.TimeUnit;
 
 @Service
 @RequiredArgsConstructor
@@ -122,6 +121,24 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
     @Override
     @Transactional(readOnly = true)
     public ResponseListDto<List<BookingDto>> list(BookingCriteria criteria, Pageable pageable) {
+        if (isOwner()) {
+            criteria.setOwnerId(getCurrentSessionUser().getId());
+        } else if (isRenter()) {
+            criteria.setRenterId(getCurrentSessionUser().getId());
+        }
+
+        Page<Booking> page = bookingRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<BookingDto>>builder()
+                .content(bookingMapper.fromEntityToListDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+
+    @Override
+    @Transactional(readOnly = true)
+    public ResponseListDto<List<BookingDto>> myList(BookingCriteria criteria, Pageable pageable) {
         if (isOwner()) {
             criteria.setOwnerId(getCurrentSessionUser().getId());
         } else if (isRenter()) {
