@@ -177,7 +177,7 @@ public class UserServiceImpl extends ABasicService implements UserService {
 
     private User getCurrentSessionUser() {
         return userRepository.findFirstByAccount_Id(getCurrentUser()).orElseThrow(
-                () -> new NotFoundException(ErrorCode.USER_ERROR_NOT_FOUND, "[User] not found")
+                () -> new NotFoundException("[User] not found", ErrorCode.USER_ERROR_NOT_FOUND)
         );
     }
 }

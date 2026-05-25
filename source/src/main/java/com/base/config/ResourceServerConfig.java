@@ -45,6 +45,7 @@ public class ResourceServerConfig {
                                         "/api/v1/car/*/unavailable-dates",
                                         "/api/v1/car-feature/public-list",
                                         "/api/v1/car-brand/public-list",
+                                        "/api/v1/car-model/public-list",
                                         "/api/v1/booking/calculate-price"
                                 ).permitAll()
                                 .requestMatchers("/api/v1/file/download/**").permitAll()

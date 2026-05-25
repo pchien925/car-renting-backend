@@ -21,4 +21,6 @@ public interface CarModelService {
     ResponseListDto<List<CarModelDto>> list(CarModelCriteria criteria, Pageable pageable);
 
     ResponseListDto<List<CarModelDto>> autoComplete(CarModelCriteria criteria);
+
+    ResponseListDto<List<CarModelDto>> publicList(CarModelCriteria criteria, Pageable pageable);
 }

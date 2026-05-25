@@ -49,6 +49,7 @@ public class Car extends Auditable<String> {
     @Column(name = "year_produced")
     String yearProduced;
 
+    @Column(columnDefinition = "TEXT")
     String description;
 
     @ColumnDefault("false")

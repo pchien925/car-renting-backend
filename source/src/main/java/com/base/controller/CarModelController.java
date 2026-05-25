@@ -60,4 +60,9 @@ public class CarModelController extends ABasicController {
     public ApiResponse<ResponseListDto<List<CarModelDto>>> autoComplete(CarModelCriteria criteria) {
         return makeSuccessResponse(carModelService.autoComplete(criteria), "Get car model auto-complete successfully");
     }
+
+    @GetMapping(value = "/public-list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<ResponseListDto<List<CarModelDto>>> publicList(CarModelCriteria criteria, Pageable pageable) {
+        return makeSuccessResponse(carModelService.publicList(criteria, pageable), "Get public car model list successfully");
+    }
 }
