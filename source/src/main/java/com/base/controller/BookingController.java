@@ -53,6 +53,11 @@ public class BookingController extends ABasicController {
         return makeSuccessResponse(bookingService.list(criteria, pageable), "Get booking list successfully");
     }
 
+    @GetMapping(value = "/my-list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<ResponseListDto<List<BookingDto>>> myList(BookingCriteria criteria, Pageable pageable) {
+        return makeSuccessResponse(bookingService.myList(criteria, pageable), "Get my booking list successfully");
+    }
+
     @GetMapping(value = "/histories", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('BOOK_HIS_L')")
     public ApiResponse<ResponseListDto<List<BookingHistoryDto>>> histories(BookingHistoryCriteria criteria, Pageable pageable) {

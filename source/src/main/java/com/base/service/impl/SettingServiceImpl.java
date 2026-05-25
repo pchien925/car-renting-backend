@@ -1,5 +1,6 @@
 package com.base.service.impl;
 
+import com.base.constant.BaseConstant;
 import com.base.dto.ResponseListDto;
 import com.base.dto.setting.SettingDto;
 import com.base.exception.BadRequestException;
@@ -75,6 +76,18 @@ public class SettingServiceImpl extends ABasicService implements SettingService 
 
     @Override
     public ResponseListDto<List<SettingDto>> list(SettingCriteria criteria, Pageable pageable) {
+        Page<Setting> page = settingRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<SettingDto>>builder()
+                .content(settingMapper.fromEntityToSettingDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+    @Override
+    public ResponseListDto<List<SettingDto>> publicList(SettingCriteria criteria, Pageable pageable) {
+            criteria.setGroupName(BaseConstant.SETTING_GROUP_NAME_RENTAL);
+
         Page<Setting> page = settingRepository.findAll(criteria.getCriteria(), pageable);
         return ResponseListDto.<List<SettingDto>>builder()
                 .content(settingMapper.fromEntityToSettingDtoList(page.getContent()))
