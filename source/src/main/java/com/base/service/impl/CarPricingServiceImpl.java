@@ -3,6 +3,7 @@ package com.base.service.impl;
 import com.base.constant.BaseConstant;
 import com.base.dto.ResponseListDto;
 import com.base.dto.carPricing.CarPricingDto;
+import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
 import com.base.mapper.CarPricingMapper;
@@ -24,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -92,7 +94,9 @@ public class CarPricingServiceImpl extends ABasicService implements CarPricingSe
     public void delete(Long id) {
         CarPricing carPricing = carPricingRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Car pricing not found", ErrorCode.CAR_PRICING_NOT_FOUND));
-
+        if (Boolean.TRUE.equals(carPricing.getIsDefault())) {
+            throw new BadRequestException("Cannot delete default car pricing", ErrorCode.CAR_PRICING_CANNOT_DELETE_DEFAULT);
+        }
         carPricingRepository.delete(carPricing);
     }
 
@@ -121,13 +125,12 @@ public class CarPricingServiceImpl extends ABasicService implements CarPricingSe
 
     @Override
     public CarPricing getPricingByDateRange(Long carId, Date bookingDate) {
-        // 1. Try to find pricing within date range
         return carPricingRepository.findFirstByCarIdAndStartDateLessThanEqualAndEndDateGreaterThanEqualAndStatusOrderByIsDefaultAscStartDateDescEndDateDesc(
                         carId,
                         bookingDate,
                         bookingDate,
                         BaseConstant.STATUS_ACTIVE)
-                // 2. If not found, fallback to default pricing
+
                 .orElseGet(() -> carPricingRepository.findByCarIdAndIsDefaultTrueAndStatus(carId, BaseConstant.STATUS_ACTIVE)
                         .orElseThrow(() -> new NotFoundException(
                                 "Car pricing not found",
