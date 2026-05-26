@@ -116,9 +116,9 @@ public class BaseConstant {
 
     public static final String MSG_HISTORY_CREATE = "Đặt xe. %s";
     public static final String MSG_HISTORY_CANCEL = "Hủy đơn. Lý do: %s";
-    public static final String MSG_HISTORY_CONFIRM = "Đã xác nhận đơn.";
-    public static final String MSG_HISTORY_HANDOVER = "Bàn giao: %s km, %s%% xăng. %s";
-    public static final String MSG_HISTORY_RETURN = "Thu hồi: %s km, %s%% xăng. %s";
+    public static final String MSG_HISTORY_CONFIRM = "Đã xác nhận đơn";
+    public static final String MSG_HISTORY_HANDOVER = "Bàn giao: %s km, %s%% xăng %s";
+    public static final String MSG_HISTORY_RETURN = "Thu hồi: %s km, %s%% xăng %s";
     public static final String MSG_HISTORY_COMPLETE = "Hoàn tất. Phí phát sinh: %s. %s";
 
     public static final String UNAVAILABLE_TYPE_BOOKING = "BOOKING";

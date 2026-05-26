@@ -46,5 +46,25 @@
                         columnName="description"
                         newDataType="TEXT"/>
     </changeSet>
+
+    <changeSet author="base" id="20260526-001">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000123"/>
+            <column name="name" value="Read handover reports"/>
+            <column name="action" value="/v1/booking/handover-reports"/>
+            <column name="description" value="Read handover reports"/>
+            <column name="name_group" value="Booking"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="BOOK_HAN_R"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-26T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-26T00:00:00"/>
+        </insert>
+    </changeSet>
+    <changeSet author="base" id="20260526-002">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000123"/></insert>
+    </changeSet>
 </databaseChangeLog>
 
