@@ -14,5 +14,6 @@ import java.util.Date;
 public class UnavailableDateDto {
     private Date startDate;
     private Date endDate;
+    private String type; //"BOOKING", "EXCEPTION"
 }
 

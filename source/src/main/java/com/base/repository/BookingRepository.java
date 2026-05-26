@@ -25,5 +25,26 @@ public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpec
                                @Param("startDate") Date startDate,
                                @Param("endDate") Date endDate,
                                @Param("cancelledState") Integer cancelledState);
+
+    @Query("SELECT COUNT(b) > 0 FROM Booking b WHERE b.car.id = :carId " +
+            "AND b.state <> :cancelledState " +
+            "AND b.startDate < :endDate " +
+            "AND b.endDate > :startDate")
+    boolean existsBookingOverlapExceptCancelled(
+            @Param("carId") Long carId,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate,
+            @Param("cancelledState") Integer cancelledState
+    );
+
+    @Query("SELECT COUNT(b) > 0 FROM Booking b WHERE b.car.id = :carId " +
+            "AND b.status = 1 " +
+            "AND b.state <> :cancelledState " +
+            "AND b.endDate >= :date")
+    boolean existsActiveBookingAfterDate(
+            @Param("carId") Long carId,
+            @Param("date") Date date,
+            @Param("cancelledState") Integer cancelledState
+    );
 }
 

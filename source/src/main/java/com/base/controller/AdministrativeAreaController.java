@@ -5,6 +5,7 @@ import com.base.dto.ResponseListDto;
 import com.base.dto.administrativeArea.AdministrativeAreaDto;
 import com.base.model.criteria.AdministrativeAreaCriteria;
 import com.base.request.administrativeArea.CreateAdministrativeAreaRequest;
+import com.base.request.administrativeArea.GetOrCreateAdministrativeAreaRequest;
 import com.base.request.administrativeArea.UpdateAdministrativeAreaRequest;
 import com.base.service.AdministrativeAreaService;
 import jakarta.validation.Valid;
@@ -57,5 +58,10 @@ public class AdministrativeAreaController extends ABasicController {
     public ApiResponse<ResponseListDto<List<AdministrativeAreaDto>>> autoComplete(AdministrativeAreaCriteria criteria) {
         ResponseListDto<List<AdministrativeAreaDto>> listDto = administrativeAreaService.autoComplete(criteria);
         return makeSuccessResponse(listDto, "Get list administrative area successfully");
+    }
+
+    @PostMapping(value = "/get-or-create", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<AdministrativeAreaDto> getOrCreate(@Valid @RequestBody GetOrCreateAdministrativeAreaRequest request) {
+        return makeSuccessResponse(administrativeAreaService.getOrCreate(request), "Get or create administrative area successfully");
     }
 }

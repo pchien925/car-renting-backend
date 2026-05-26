@@ -5,6 +5,7 @@ import com.base.dto.ResponseListDto;
 import com.base.dto.coupon.CouponDto;
 import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
+import com.base.exception.NotFoundException;
 import com.base.mapper.CouponMapper;
 import com.base.model.Coupon;
 import com.base.model.Promotion;
@@ -25,7 +26,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -109,6 +109,19 @@ public class CouponServiceImpl extends ABasicService implements CouponService {
                 .totalElements(coupons.getTotalElements())
                 .totalPages(coupons.getTotalPages())
                 .build();
+    }
+
+    @Override
+    public boolean checkOwnership(Long promotionId) {
+        User current = getCurrentSessionUser();
+
+        return couponRepository.existsByPromotion_IdAndUser_Id(promotionId, current.getId());
+    }
+
+    private User getCurrentSessionUser() {
+        Long accountId = getCurrentUser();
+        return userRepository.findFirstByAccount_Id(accountId)
+                .orElseThrow(() -> new NotFoundException("User not found", ErrorCode.USER_ERROR_NOT_FOUND));
     }
 }
 

@@ -47,6 +47,13 @@ public class CarController extends ABasicController {
         return makeSuccessResponse(carService.verify(request), "Verify car successfully");
     }
 
+    @DeleteMapping(value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('CAR_D')")
+    public ApiResponse<String> delete(@PathVariable("id") Long id) {
+        carService.delete(id);
+        return makeSuccessResponse("Delete car successfully");
+    }
+
     @GetMapping(value = "/get/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
 //    @PreAuthorize("hasRole('CAR_V')")
     public ApiResponse<CarDto> get(@PathVariable("id") Long id) {

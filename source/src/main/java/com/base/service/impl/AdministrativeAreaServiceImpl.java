@@ -11,6 +11,7 @@ import com.base.model.AdministrativeArea;
 import com.base.model.criteria.AdministrativeAreaCriteria;
 import com.base.repository.AdministrativeAreaRepository;
 import com.base.request.administrativeArea.CreateAdministrativeAreaRequest;
+import com.base.request.administrativeArea.GetOrCreateAdministrativeAreaRequest;
 import com.base.request.administrativeArea.UpdateAdministrativeAreaRequest;
 import com.base.service.ABasicService;
 import com.base.service.AdministrativeAreaService;
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -120,6 +122,58 @@ public class AdministrativeAreaServiceImpl extends ABasicService implements Admi
                 .build();
     }
 
+    @Transactional
+    @Override
+    public AdministrativeAreaDto getOrCreate(GetOrCreateAdministrativeAreaRequest request) {
+        if (request.getKind() == BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE) {
+            if (request.getParentId() != null) {
+                throw new BadRequestException(
+                        "Province cannot have a parent administrative area",
+                        ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
+            }
+
+            return administrativeAreaRepository
+                    .findFirstByNameAndKindAndParentIdIsNull(request.getName(), request.getKind())
+                    .map(administrativeAreaMapper::fromEntityToAdministrativeAreaDto)
+                    .orElseGet(() -> {
+                        AdministrativeArea newArea = new AdministrativeArea();
+                        newArea.setName(request.getName());
+                        newArea.setKind(request.getKind());
+                        return administrativeAreaMapper.fromEntityToAdministrativeAreaDto(
+                                administrativeAreaRepository.save(newArea));
+                    });
+        }
+
+        if (request.getParentId() == null) {
+            throw new BadRequestException(
+                    "Ward requires a parent Province",
+                    ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
+        }
+
+        AdministrativeArea parent = administrativeAreaRepository.findById(request.getParentId())
+                .orElseThrow(() -> new NotFoundException(
+                        "Parent administrative area not found",
+                        ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
+
+        if (parent.getKind() != BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE) {
+            throw new BadRequestException(
+                    "Ward's parent must be a Province",
+                    ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
+        }
+
+        return administrativeAreaRepository
+                .findFirstByNameAndKindAndParentId(request.getName(), request.getKind(), request.getParentId())
+                .map(administrativeAreaMapper::fromEntityToAdministrativeAreaDto)
+                .orElseGet(() -> {
+                    AdministrativeArea newArea = new AdministrativeArea();
+                    newArea.setName(request.getName());
+                    newArea.setKind(request.getKind());
+                    newArea.setParent(parent);
+                    return administrativeAreaMapper.fromEntityToAdministrativeAreaDto(
+                            administrativeAreaRepository.save(newArea));
+                });
+    }
+
     private void validateLocationHierarchy(Integer currentKind, Long parentId) {
         if (currentKind == BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE) {
             if (parentId != null) {
@@ -136,7 +190,7 @@ public class AdministrativeAreaServiceImpl extends ABasicService implements Admi
                 .orElseThrow(() -> new NotFoundException("Parent administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
 
         if (currentKind == BaseConstant.ADMINISTRATIVE_AREA_KIND_WARD && parent.getKind() != BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE) {
-            throw new BadRequestException("Ward's parent must be a District", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
+            throw new BadRequestException("Ward's parent must be a Province", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
         }
     }
 }

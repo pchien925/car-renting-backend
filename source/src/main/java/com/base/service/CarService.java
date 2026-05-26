@@ -22,6 +22,8 @@ public interface CarService {
 
     CarDto getById(Long id);
 
+    void delete(Long id);
+
     ResponseListDto<List<CarDto>> list(CarCriteria criteria, Pageable pageable);
 
     ResponseListDto<List<CarDto>> publicList(CarCriteria criteria, Pageable pageable);
