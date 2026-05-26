@@ -40,5 +40,11 @@ public class CouponController extends ABasicController {
         ResponseListDto<List<CouponDto>> listDto = couponService.myList(criteria, pageable);
         return makeSuccessResponse(listDto, "Get my coupon list successfully");
     }
+
+    @GetMapping(value = "/check-ownership", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<Boolean> checkOwnership(@RequestParam("promotionId") Long promotionId) {
+        boolean isCollected = couponService.checkOwnership(promotionId);
+        return makeSuccessResponse(isCollected, "Check coupon ownership status successfully");
+    }
 }
 

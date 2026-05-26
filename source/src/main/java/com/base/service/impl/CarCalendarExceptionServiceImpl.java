@@ -10,6 +10,7 @@ import com.base.mapper.CarCalendarExceptionMapper;
 import com.base.model.Car;
 import com.base.model.CarCalendarException;
 import com.base.model.criteria.CarCalendarExceptionCriteria;
+import com.base.repository.BookingRepository;
 import com.base.repository.CarCalendarExceptionRepository;
 import com.base.repository.CarRepository;
 import com.base.request.car.CreateCarCalendarExceptionRequest;
@@ -26,12 +27,15 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Date;
 import java.util.List;
 
+import static com.base.constant.BaseConstant.BOOKING_STATE_CANCELLED;
+
 @Service
 @RequiredArgsConstructor
 public class CarCalendarExceptionServiceImpl extends ABasicService implements CarCalendarExceptionService {
 
     private final CarCalendarExceptionRepository carCalendarExceptionRepository;
     private final CarRepository carRepository;
+    private final BookingRepository bookingRepository;
     private final CarCalendarExceptionMapper carCalendarExceptionMapper;
 
     @Override
@@ -48,6 +52,11 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
         if (carCalendarExceptionRepository.existsOverlap(car.getId(), startDate, endDate)) {
             throw new BadRequestException("Car calendar exception overlaps with an existing schedule",
                     ErrorCode.CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT);
+        }
+
+        if (bookingRepository.existsBookingOverlapExceptCancelled(car.getId(), startDate, endDate, BOOKING_STATE_CANCELLED)) {
+            throw new BadRequestException("Cannot set calendar exception because there is an active/pending booking in this period.",
+                    ErrorCode.BOOKING_ERROR_DATE_INVALID);
         }
 
         CarCalendarException entity = carCalendarExceptionMapper.fromCreateRequestToEntity(request);
@@ -71,15 +80,21 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
 
         validateDateRange(startDate, endDate);
 
-        if (entity.getCar() != null
-                && carCalendarExceptionRepository.existsOverlapExceptId(
-                entity.getCar().getId(), startDate, endDate, entity.getId())) {
-            throw new BadRequestException("Car calendar exception overlaps with an existing schedule",
-                    ErrorCode.CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT);
+        if (entity.getCar() != null) {
+            if (carCalendarExceptionRepository.existsOverlapExceptId(
+                    entity.getCar().getId(), startDate, endDate, entity.getId())) {
+                throw new BadRequestException("Car calendar exception overlaps with an existing schedule",
+                        ErrorCode.CAR_CALENDAR_EXCEPTION_ERROR_TIME_CONFLICT);
+            }
+
+            if (bookingRepository.existsBookingOverlapExceptCancelled(entity.getCar().getId(), startDate, endDate, BOOKING_STATE_CANCELLED)) {
+                throw new BadRequestException("Cannot update calendar exception because there is an active/pending booking in this period.",
+                        ErrorCode.BOOKING_ERROR_DATE_INVALID);
+            }
         }
 
         carCalendarExceptionMapper.fromUpdateRequestToEntity(request, entity);
-        entity.setStartDate(startDate); // ✅
+        entity.setStartDate(startDate);
         entity.setEndDate(endDate);
         entity.setStatus(BaseConstant.STATUS_ACTIVE);
 
@@ -118,7 +133,7 @@ public class CarCalendarExceptionServiceImpl extends ABasicService implements Ca
             throw new BadRequestException("Start date cannot be in the past",
                     ErrorCode.BOOKING_ERROR_DATE_INVALID);
         }
-        if (!startDate.before(endDate)) {
+        if (startDate.after(endDate)) {
             throw new BadRequestException("Start date must be before or equal to end date",
                     ErrorCode.BOOKING_ERROR_DATE_INVALID);
         }

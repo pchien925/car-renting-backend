@@ -1,6 +1,7 @@
 package com.base.service.impl;
 
 import com.base.constant.BaseConstant;
+import com.base.dto.HandoverReportDto;
 import com.base.dto.ResponseListDto;
 import com.base.dto.booking.BookingDto;
 import com.base.dto.booking.CalculatePriceDto;
@@ -10,9 +11,11 @@ import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
 import com.base.mapper.BookingHistoryMapper;
 import com.base.mapper.BookingMapper;
+import com.base.mapper.HandoverReportMapper;
 import com.base.model.*;
 import com.base.model.criteria.BookingCriteria;
 import com.base.model.criteria.BookingHistoryCriteria;
+import com.base.model.criteria.HandoverReportCriteria;
 import com.base.repository.*;
 import com.base.request.booking.*;
 import com.base.service.ABasicService;
@@ -48,6 +51,7 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
     private final CouponRepository couponRepository;
     private final BookingMapper bookingMapper;
     private final BookingHistoryMapper bookingHistoryMapper;
+    private final HandoverReportMapper handoverReportMapper;
 
     @Override
     @Transactional
@@ -165,6 +169,23 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         Page<BookingHistory> page = bookingHistoryRepository.findAll(criteria.getCriteria(), pageable);
         return ResponseListDto.<List<BookingHistoryDto>>builder()
                 .content(bookingHistoryMapper.fromEntityToDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ResponseListDto<List<HandoverReportDto>> listHandoverReports(HandoverReportCriteria criteria, Pageable pageable) {
+        if (isOwner()) {
+            criteria.setOwnerId(getCurrentSessionUser().getId());
+        } else if (isRenter()) {
+            criteria.setRenterId(getCurrentSessionUser().getId());
+        }
+
+        Page<HandoverReport> page = handoverReportRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<HandoverReportDto>>builder()
+                .content(handoverReportMapper.fromEntityToDtoList(page.getContent()))
                 .totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages())
                 .build();

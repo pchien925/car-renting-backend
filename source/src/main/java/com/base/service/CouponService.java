@@ -14,5 +14,7 @@ public interface CouponService {
     CouponDto collect(CollectCouponRequest request);
 
     ResponseListDto<List<CouponDto>> myList(CouponCriteria criteria, Pageable pageable);
+
+    boolean checkOwnership(Long promotionId);
 }
 

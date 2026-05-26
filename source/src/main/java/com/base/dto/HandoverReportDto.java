@@ -1,0 +1,31 @@
+package com.base.dto;
+
+import com.base.validation.JsonWebString;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.Date;
+import java.util.List;
+
+@Getter
+@Setter
+public class HandoverReportDto {
+    @JsonWebString
+    private Long id;
+
+    private Integer reportType;
+
+    private Integer odometer;
+
+    private Integer fuelLevel;
+
+    private String note;
+
+    private List<HandoverImageDto> images;
+
+    @JsonWebString
+    private Long bookingId;
+
+    private Date createdDate;
+}
+

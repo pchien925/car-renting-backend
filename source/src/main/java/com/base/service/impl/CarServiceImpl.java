@@ -183,6 +183,32 @@ public class CarServiceImpl extends ABasicService implements CarService {
         return carMapper.fromEntityToDetailDto(saved);
     }
 
+    //no used
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        Car car = carRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
+
+        User currentUser = getCurrentSessionUser();
+        boolean isOwner = car.getOwner() != null && car.getOwner().getId().equals(currentUser.getId());
+
+        if (!isOwner && !isAdmin()) {
+            throw new BadRequestException("You are not allowed to delete this car", ErrorCode.ERROR_FORBIDDEN);
+        }
+
+        Date nowUtc = new Date();
+        boolean hasActiveBooking = bookingRepository.existsActiveBookingAfterDate(id, nowUtc, BaseConstant.BOOKING_STATE_CANCELLED);
+
+        if (hasActiveBooking) {
+            throw new BadRequestException("Cannot delete car with active bookings", ErrorCode.ERROR_BAD_REQUEST);
+        }
+
+        car.setStatus(BaseConstant.STATUS_DELETE);
+
+        carRepository.save(car);
+    }
+
     @Override
     @Transactional(readOnly = true)
     public CarDto getById(Long id) {
@@ -279,6 +305,7 @@ public class CarServiceImpl extends ABasicService implements CarService {
                 .map(booking -> UnavailableDateDto.builder()
                         .startDate(booking.getStartDate())
                         .endDate(booking.getEndDate())
+                        .type(BaseConstant.UNAVAILABLE_TYPE_BOOKING)
                         .build())
                 .collect(Collectors.toList());
 
@@ -286,6 +313,7 @@ public class CarServiceImpl extends ABasicService implements CarService {
                 .map(exception -> UnavailableDateDto.builder()
                         .startDate(exception.getStartDate())
                         .endDate(exception.getEndDate())
+                        .type(BaseConstant.UNAVAILABLE_TYPE_EXCEPTION)
                         .build())
                 .collect(Collectors.toList());
 
