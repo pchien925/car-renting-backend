@@ -59,5 +59,10 @@ public class ReviewController extends ABasicController {
     public ApiResponse<ResponseListDto<List<ReviewDto>>> list(ReviewCriteria criteria, Pageable pageable) {
         return makeSuccessResponse(reviewService.list(criteria, pageable), "Get review list successfully");
     }
+
+    @GetMapping(value = "/public-list", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<ResponseListDto<List<ReviewDto>>> publicList(ReviewCriteria criteria, Pageable pageable) {
+        return makeSuccessResponse(reviewService.publicList(criteria, pageable), "Get public review list successfully");
+    }
 }
 

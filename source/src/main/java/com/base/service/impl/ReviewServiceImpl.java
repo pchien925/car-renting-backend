@@ -92,6 +92,19 @@ public class ReviewServiceImpl extends ABasicService implements ReviewService {
                 .build();
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public ResponseListDto<List<ReviewDto>> publicList(ReviewCriteria criteria, Pageable pageable) {
+        criteria.setStatus(BaseConstant.STATUS_ACTIVE);
+
+        Page<Review> page = reviewRepository.findAll(criteria.getCriteria(), pageable);
+        return ResponseListDto.<List<ReviewDto>>builder()
+                .content(reviewMapper.fromEntityToReviewDtoList(page.getContent()))
+                .totalElements(page.getTotalElements())
+                .totalPages(page.getTotalPages())
+                .build();
+    }
+
     private Booking getBookingOrThrow(Long id) {
         return bookingRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Booking not found", ErrorCode.BOOKING_ERROR_NOT_FOUND));

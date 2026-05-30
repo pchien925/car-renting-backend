@@ -48,7 +48,8 @@ public class ResourceServerConfig {
                                         "/api/v1/car-model/public-list",
                                         "/api/v1/promotion/public-list",
                                         "/api/v1/booking/calculate-price",
-                                        "/api/v1/setting/public-list"
+                                        "/api/v1/setting/public-list",
+                                        "/api/v1/review/public-list"
                                 ).permitAll()
                                 .requestMatchers("/api/v1/file/download/**").permitAll()
                                 .requestMatchers("/api/v1/payment/vnpay-ipn").permitAll()

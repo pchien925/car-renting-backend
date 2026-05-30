@@ -19,5 +19,7 @@ public interface ReviewService {
     void delete(Long id);
 
     ResponseListDto<List<ReviewDto>> list(ReviewCriteria criteria, Pageable pageable);
+
+    ResponseListDto<List<ReviewDto>> publicList(ReviewCriteria criteria, Pageable pageable);
 }
 
