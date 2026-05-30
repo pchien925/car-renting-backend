@@ -63,8 +63,95 @@
             <column name="modified_date" valueDate="2026-05-26T00:00:00"/>
         </insert>
     </changeSet>
+
     <changeSet author="base" id="20260526-002">
         <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000123"/></insert>
     </changeSet>
+
+    <changeSet author="base" id="20260530-001">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000124"/>
+            <column name="name" value="Create review"/>
+            <column name="action" value="/v1/review/create"/>
+            <column name="description" value="Create review"/>
+            <column name="name_group" value="Review"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="REV_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-30T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-30T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000125"/>
+            <column name="name" value="Get review"/>
+            <column name="action" value="/v1/review/get"/>
+            <column name="description" value="Get review"/>
+            <column name="name_group" value="Review"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="REV_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-30T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-30T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000126"/>
+            <column name="name" value="Update review"/>
+            <column name="action" value="/v1/review/update"/>
+            <column name="description" value="Update review"/>
+            <column name="name_group" value="Review"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="REV_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-30T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-30T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000127"/>
+            <column name="name" value="Delete review"/>
+            <column name="action" value="/v1/review/delete"/>
+            <column name="description" value="Delete review"/>
+            <column name="name_group" value="Review"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="REV_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-30T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-30T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000128"/>
+            <column name="name" value="List review"/>
+            <column name="action" value="/v1/review/list"/>
+            <column name="description" value="List review"/>
+            <column name="name_group" value="Review"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="REV_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-05-30T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-05-30T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260530-002">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000124"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000125"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000126"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000127"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000128"/></insert>
+    </changeSet>
+
 </databaseChangeLog>
 

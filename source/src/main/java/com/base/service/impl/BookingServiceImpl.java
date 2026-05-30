@@ -243,6 +243,9 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         if (!BaseConstant.BOOKING_STATE_RETURNED.equals(booking.getState())) {
             throw new BadRequestException("Only returned booking can be completed", ErrorCode.BOOKING_ERROR_INVALID_STATE);
         }
+        if (!BaseConstant.BOOKING_PAYMENT_STATUS_FULLY_PAID.equals(booking.getPaymentStatus())) {
+            throw new BadRequestException("Booking cannot be completed until fully paid", ErrorCode.BOOKING_ERROR_NOT_PAID_FULLY);
+        }
 
         BigDecimal extra = request.getAdditionalAmount() == null ? BigDecimal.ZERO : request.getAdditionalAmount();
         booking.setTotalAmount(booking.getTotalAmount().add(extra));

@@ -29,6 +29,7 @@ public class Review extends Auditable<String> {
     @Column(name = "owner_rating")
     Integer ownerRating;
 
+    @Column(columnDefinition = "TEXT")
     String comment;
 
     @ManyToOne

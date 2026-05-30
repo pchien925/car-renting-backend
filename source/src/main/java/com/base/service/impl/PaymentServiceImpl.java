@@ -95,7 +95,6 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
     public Map<String, String> handleIpnCallback(Map<String, String> params) {
         // Bước 1: Xác thực chữ ký — từ chối ngay nếu sai
         if (!vnPayConfig.verifySignature(params)) {
-            log.warn("[IPN] Invalid signature. Params={}", params);
             return Map.of("RspCode", "97", "Message", "Invalid signature");
         }
 
@@ -109,13 +108,11 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
         // Bước 2: Tìm transaction
         Transaction txn = transactionRepository.findByGatewayTxnRef(txnRef).orElse(null);
         if (txn == null) {
-            log.warn("[IPN] Transaction not found. txnRef={}", txnRef);
             return Map.of("RspCode", "01", "Message", "Order not found");
         }
 
         // Bước 3: Idempotency — đã xử lý thì báo OK luôn, không xử lý lại
         if (!BaseConstant.TRANSACTION_STATE_PENDING.equals(txn.getState())) {
-            log.info("[IPN] Already processed. txnRef={}, state={}", txnRef, txn.getState());
             return Map.of("RspCode", "02", "Message", "Order already confirmed");
         }
 
@@ -123,11 +120,9 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
         long expectedAmount = txn.getAmount().longValue() * 100;
         long receivedAmount = Long.parseLong(rawAmount);
         if (expectedAmount != receivedAmount) {
-            log.error("[IPN] Amount mismatch. expected={}, got={}", expectedAmount, receivedAmount);
             return Map.of("RspCode", "04", "Message", "Invalid amount");
         }
 
-        // Bước 5: Cập nhật transaction & booking trong cùng 1 DB transaction
         boolean success = "00".equals(responseCode);
 
         txn.setResponseCode(responseCode);
@@ -151,7 +146,6 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
     @Override
     @Transactional(readOnly = true)
     public TransactionDto handleReturnCallback(Map<String, String> params) {
-        // Return URL chỉ dùng để đọc kết quả — KHÔNG thay đổi state
         if (!vnPayConfig.verifySignature(params)) {
             throw new BadRequestException("Invalid payment signature", ErrorCode.PAYMENT_ERROR_INVALID_SIGNATURE);
         }
@@ -260,6 +254,15 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
         }
 
         booking.setPaymentStatus(newStatus);
+
+        if (BaseConstant.TRANSACTION_TYPE_DEPOSIT.equals(type) ||
+                BaseConstant.TRANSACTION_TYPE_FULL.equals(type)) {
+
+            if (BaseConstant.BOOKING_STATE_PENDING.equals(booking.getState())) {
+                booking.setState(BaseConstant.BOOKING_STATE_CONFIRMED);
+            }
+        }
+
         bookingRepository.save(booking);
 
         log.info("[Payment] Booking {} payment_status updated to {}", booking.getId(), newStatus);

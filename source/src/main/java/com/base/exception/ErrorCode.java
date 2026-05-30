@@ -138,6 +138,9 @@ public class ErrorCode {
     public static final String BOOKING_ERROR_TIME_CONFLICT = "ERROR-BOOKING-0003";
     public static final String BOOKING_ERROR_DATE_INVALID = "ERROR-BOOKING-0004";
     public static final String BOOKING_ERROR_AMOUNT_TOO_LOW = "ERROR-BOOKING-0005";
+    public static final String BOOKING_ERROR_NOT_PAID_FULLY = "ERROR-BOOKING-0006";
+
+    public static final String REVIEW_ERROR_NOT_FOUND = "ERROR-REVIEW-0000";
 
     public static final String USER_IDENTIFICATION_ERROR_NOT_FOUND = "ERROR-USER-IDENTIFICATION-0000";
     public static final String USER_IDENTIFICATION_ERROR_USER_ALREADY_LINKED = "ERROR-USER-IDENTIFICATION-0001";
