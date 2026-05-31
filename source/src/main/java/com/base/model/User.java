@@ -1,5 +1,7 @@
 package com.base.model;
 
+import org.hibernate.annotations.ColumnDefault;
+
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -32,6 +34,18 @@ public class User extends Auditable<String>{
 
     private Integer gender; // 1: male, 2: female, 3: other
     private Integer kind;   // 1: admin, 2: staff, 3: owner, 4: renter
+
+    @ColumnDefault("0.0")
+    @Column(name = "rating_average")
+    private Double ratingAverage = 0.0;
+
+    @ColumnDefault("0")
+    @Column(name = "rating_count")
+    private Integer ratingCount = 0;
+
+    @ColumnDefault("{\"1\":0,\"2\":0,\"3\":0,\"4\":0,\"5\":0}")
+    @Column(name = "rating_distribution", columnDefinition = "VARCHAR(255)")
+    private String ratingDistribution = "{\"1\":0,\"2\":0,\"3\":0,\"4\":0,\"5\":0}";
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "account_id")

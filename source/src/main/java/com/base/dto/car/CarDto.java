@@ -51,6 +51,12 @@ public class CarDto {
 
 	private Integer state;
 
+	private Double ratingAverage;
+
+	private Integer ratingCount;
+
+	private String ratingDistribution;
+
 	private AddressDto address;
 }
 

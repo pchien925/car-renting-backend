@@ -68,6 +68,18 @@ public class Car extends Auditable<String> {
     @Column(name = "state")
     Integer state; // 1: PENDING, 2: VERIFIED, 3: REJECTED
 
+    @Builder.Default
+    @Column(name = "rating_average")
+    Double ratingAverage = 0.0;
+
+    @Builder.Default
+    @Column(name = "rating_count")
+    Integer ratingCount = 0;
+
+    @Builder.Default
+    @Column(name = "rating_distribution", columnDefinition = "VARCHAR(255)")
+    String ratingDistribution = "{\"1\":0,\"2\":0,\"3\":0,\"4\":0,\"5\":0}";
+
     @ManyToOne
     @JoinColumn(name = "model_id")
     CarModel model;

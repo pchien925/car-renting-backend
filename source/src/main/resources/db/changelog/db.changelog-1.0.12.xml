@@ -1,0 +1,21 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260531-001">
+        <addColumn tableName="db_base_car">
+            <column name="rating_average" type="DOUBLE" defaultValueNumeric="0.0"/>
+            <column name="rating_count" type="INT" defaultValueNumeric="0"/>
+            <column name="rating_distribution" type="VARCHAR(255)" defaultValue='{"1":0,"2":0,"3":0,"4":0,"5":0}'/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="base" id="20260531-002">
+        <addColumn tableName="db_base_user">
+            <column name="rating_average" type="DOUBLE" defaultValueNumeric="0.0"/>
+            <column name="rating_count" type="INT" defaultValueNumeric="0"/>
+            <column name="rating_distribution" type="VARCHAR(255)" defaultValue='{"1":0,"2":0,"3":0,"4":0,"5":0}'/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>
+

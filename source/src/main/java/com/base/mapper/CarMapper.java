@@ -30,6 +30,9 @@ public interface CarMapper {
     @Mapping(source = "address", target = "address")
     @Mapping(source = "carPricing", target = "carPricing")
     @Mapping(source = "state", target = "state")
+    @Mapping(source = "ratingAverage", target = "ratingAverage")
+    @Mapping(source = "ratingCount", target = "ratingCount")
+    @Mapping(source = "ratingDistribution", target = "ratingDistribution")
     CarDto fromEntityToListDto(Car entity);
 
     @IterableMapping(elementTargetType = CarDto.class, qualifiedByName = "fromEntityToListDto")
@@ -54,6 +57,9 @@ public interface CarMapper {
     @Mapping(source = "carPricing", target = "carPricing")
     @Mapping(source = "features", target = "features")
     @Mapping(source = "state", target = "state")
+    @Mapping(source = "ratingAverage", target = "ratingAverage")
+    @Mapping(source = "ratingCount", target = "ratingCount")
+    @Mapping(source = "ratingDistribution", target = "ratingDistribution")
     CarDto fromEntityToDetailDto(Car entity);
 
 

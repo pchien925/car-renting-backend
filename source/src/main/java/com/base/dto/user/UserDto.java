@@ -28,5 +28,9 @@ public class UserDto {
     private Integer kind;
     private AddressDto address;
 
+    private Double ratingAverage;
+    private Integer ratingCount;
+    private String ratingDistribution;
+
     private Integer status;
 }
