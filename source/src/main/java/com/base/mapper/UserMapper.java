@@ -14,6 +14,18 @@ import java.util.List;
         uses = {RoleMapper.class, AddressMapper.class})
 public interface UserMapper {
     @Mapping(source = "id", target = "id")
+    @Mapping(source = "fullName", target = "fullName")
+    @Mapping(source = "phone", target = "phone")
+    @Mapping(source = "avatarUrl", target = "avatarUrl")
+    @Mapping(source = "kind", target = "kind")
+    @Mapping(source = "ratingAverage", target = "ratingAverage")
+    @Mapping(source = "ratingCount", target = "ratingCount")
+    @Mapping(source = "ratingDistribution", target = "ratingDistribution")
+    @BeanMapping(ignoreByDefault = true)
+    @Named("fromUserToPublicDto")
+    UserDto fromUserToPublicDto(User user);
+
+    @Mapping(source = "id", target = "id")
     @Mapping(source = "account.username", target = "username")
     @Mapping(source = "account.email", target = "email")
     @Mapping(source = "account.isSuperAdmin", target = "isSuperAdmin")

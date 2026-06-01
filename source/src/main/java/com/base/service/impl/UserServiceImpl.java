@@ -46,6 +46,24 @@ public class UserServiceImpl extends ABasicService implements UserService {
     private final AdministrativeAreaRepository administrativeAreaRepository;
     private final PasswordEncoder passwordEncoder;
 
+    @Override
+    public UserDto publicGet(Long id) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("User not found", ErrorCode.USER_ERROR_NOT_FOUND));
+
+        boolean isValidKind = BaseConstant.USER_KIND_OWNER.equals(user.getKind())
+                || BaseConstant.USER_KIND_RENTER.equals(user.getKind());
+
+        boolean isAccountActive = user.getAccount() != null
+                && BaseConstant.STATUS_ACTIVE.equals(user.getAccount().getStatus());
+
+        if (!isValidKind || !isAccountActive) {
+            throw new NotFoundException("User not found", ErrorCode.USER_ERROR_NOT_FOUND);
+        }
+
+        return userMapper.fromUserToPublicDto(user);
+    }
+
     @Transactional
     @Override
     public UserDto create(CreateUserRequest request) {

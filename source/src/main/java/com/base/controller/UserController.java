@@ -64,6 +64,11 @@ public class UserController extends ABasicController {
         return makeSuccessResponse(userService.updateProfile(request), "Update profile successfully");
     }
 
+    @GetMapping(value = "/public-get/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ApiResponse<UserDto> publicGet(@PathVariable("id") Long id) {
+        return makeSuccessResponse(userService.publicGet(id), "Get user info successfully");
+    }
+
     @GetMapping(value = "/auto-complete", produces = MediaType.APPLICATION_JSON_VALUE)
     public ApiResponse<ResponseListDto<List<UserDto>>> autoComplete(UserCriteria criteria) {
         ResponseListDto<List<UserDto>> listDto = userService.autoComplete(criteria);
