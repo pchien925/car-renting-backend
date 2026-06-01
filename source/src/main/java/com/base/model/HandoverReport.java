@@ -38,11 +38,14 @@ public class HandoverReport extends Auditable<String> {
 
     String note;
 
+    @Column(name = "state", nullable = false)
+    Integer state = 0; // 0: PENDING, 1: CONFIRMED
+
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "report_id")
     List<HandoverImage> images;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne()
     @JoinColumn(name = "booking_id")
     Booking booking;
 

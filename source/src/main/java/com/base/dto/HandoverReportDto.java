@@ -21,6 +21,8 @@ public class HandoverReportDto {
 
     private String note;
 
+    private Integer state;
+
     private List<HandoverImageDto> images;
 
     @JsonWebString

@@ -20,6 +20,7 @@ public class HandoverReportCriteria implements Serializable {
     private Long bookingId;
     private Integer reportType;  // 1: PICK_UP, 2: RETURN
     private Integer status;
+    private Integer state;  // 0: PENDING, 1: CONFIRMED
     private Long ownerId;
     private Long renterId;
 
@@ -35,6 +36,9 @@ public class HandoverReportCriteria implements Serializable {
             }
             if (getStatus() != null) {
                 predicates.add(cb.equal(root.get("status"), getStatus()));
+            }
+            if (getState() != null) {
+                predicates.add(cb.equal(root.get("state"), getState()));
             }
             if (getOwnerId() != null) {
                 predicates.add(cb.equal(root.get("booking").get("car").get("owner").get("id"), getOwnerId()));

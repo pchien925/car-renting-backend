@@ -1,0 +1,91 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260601-001">
+        <addColumn tableName="db_base_handover_report">
+            <column name="state" type="INT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet author="base" id="20260601-002-permissions">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9700000000000001"/>
+            <column name="name" value="Create Handover Report"/>
+            <column name="action" value="/v1/handover-reports/create"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Create handover report for pickup/return"/>
+            <column name="name_group" value="HandoverReport"/>
+            <column name="p_code" value="HAN_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-01T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-01T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9700000000000002"/>
+            <column name="name" value="Read Handover Report"/>
+            <column name="action" value="/v1/handover-reports/get"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="View handover report details"/>
+            <column name="name_group" value="HandoverReport"/>
+            <column name="p_code" value="HAN_R"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-01T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-01T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9700000000000003"/>
+            <column name="name" value="List Handover Reports"/>
+            <column name="action" value="/v1/handover-reports/list"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="List handover reports"/>
+            <column name="name_group" value="HandoverReport"/>
+            <column name="p_code" value="HAN_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-01T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-01T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9700000000000004"/>
+            <column name="name" value="Confirm Handover Report"/>
+            <column name="action" value="/v1/handover-reports/confirm"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Confirm handover report"/>
+            <column name="name_group" value="HandoverReport"/>
+            <column name="p_code" value="HAN_CON_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-01T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-01T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9700000000000005"/>
+            <column name="name" value="Delete Handover Report"/>
+            <column name="action" value="/v1/handover-reports/delete"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Delete handover report"/>
+            <column name="name_group" value="HandoverReport"/>
+            <column name="p_code" value="HAN_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-01T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-01T00:00:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

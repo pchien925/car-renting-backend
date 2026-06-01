@@ -18,6 +18,8 @@ import com.base.model.criteria.BookingHistoryCriteria;
 import com.base.model.criteria.HandoverReportCriteria;
 import com.base.repository.*;
 import com.base.request.booking.*;
+import com.base.request.handoverReport.CreateHandoverImageRequest;
+import com.base.request.handoverReport.CreateHandoverReportRequest;
 import com.base.service.ABasicService;
 import com.base.service.BookingService;
 import com.base.service.CarPricingService;

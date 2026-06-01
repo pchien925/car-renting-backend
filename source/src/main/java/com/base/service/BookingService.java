@@ -12,9 +12,8 @@ import com.base.request.booking.BookingActionRequest;
 import com.base.request.booking.CalculatePriceRequest;
 import com.base.request.booking.CompleteBookingRequest;
 import com.base.request.booking.CreateBookingRequest;
-import com.base.request.booking.CreateHandoverReportRequest;
+import com.base.request.handoverReport.CreateHandoverReportRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 

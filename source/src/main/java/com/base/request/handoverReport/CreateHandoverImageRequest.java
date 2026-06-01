@@ -1,4 +1,4 @@
-package com.base.request.booking;
+package com.base.request.handoverReport;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;

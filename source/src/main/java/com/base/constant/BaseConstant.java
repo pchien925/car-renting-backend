@@ -84,6 +84,9 @@ public class BaseConstant {
     public static final Integer REPORT_TYPE_PICKUP = 1;
     public static final Integer REPORT_TYPE_RETURN = 2;
 
+    public static final Integer HANDOVER_REPORT_STATE_PENDING = 0;
+    public static final Integer HANDOVER_REPORT_STATE_CONFIRMED = 1;
+
     public static final Integer PROMOTION_TYPE_FIXED = 1;
     public static final Integer PROMOTION_TYPE_PERCENTAGE = 2;
 

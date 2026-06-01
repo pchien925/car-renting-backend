@@ -160,4 +160,11 @@ public class ErrorCode {
      public static final String PAYMENT_ERROR_NOTHING_TO_REFUND = "ERROR-PAYMENT-0004";
      public static final String PAYMENT_ERROR_ALREADY_PAID = "ERROR-PAYMENT-0005";
      public static final String PAYMENT_ERROR_INVALID_TYPE = "ERROR-PAYMENT-0006";
+
+     /**
+      * Starting error code HANDOVER REPORT
+      */
+     public static final String HANDOVER_REPORT_ERROR_NOT_FOUND = "ERROR-HANDOVER-REPORT-0000";
+     public static final String HANDOVER_REPORT_ERROR_CANNOT_UPDATE_CONFIRMED = "ERROR-HANDOVER-REPORT-0001";
+     public static final String HANDOVER_REPORT_ERROR_CANNOT_DELETE_CONFIRMED = "ERROR-HANDOVER-REPORT-0002";
 }
