@@ -9,10 +9,12 @@ import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
 import com.base.model.Booking;
+import com.base.model.BookingHistory;
 import com.base.model.Transaction;
 import com.base.model.User;
 import com.base.model.criteria.TransactionCriteria;
 import com.base.mapper.TransactionMapper;
+import com.base.repository.BookingHistoryRepository;
 import com.base.repository.BookingRepository;
 import com.base.repository.TransactionRepository;
 import com.base.repository.UserRepository;
@@ -36,6 +38,7 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
 
     private final BookingRepository bookingRepository;
     private final TransactionRepository transactionRepository;
+    private final BookingHistoryRepository bookingHistoryRepository;
     private final UserRepository userRepository;
     private final VNPayConfig vnPayConfig;
     private final TransactionMapper transactionMapper;
@@ -255,11 +258,17 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
 
         booking.setPaymentStatus(newStatus);
 
-        if (BaseConstant.TRANSACTION_TYPE_DEPOSIT.equals(type) ||
-                BaseConstant.TRANSACTION_TYPE_FULL.equals(type)) {
-
+        if (BaseConstant.TRANSACTION_TYPE_DEPOSIT.equals(type) || BaseConstant.TRANSACTION_TYPE_FULL.equals(type)) {
             if (BaseConstant.BOOKING_STATE_PENDING.equals(booking.getState())) {
                 booking.setState(BaseConstant.BOOKING_STATE_CONFIRMED);
+
+                createHistory(booking, BaseConstant.MSG_HISTORY_CONFIRM, booking.getState());
+            }
+        } else if (BaseConstant.TRANSACTION_TYPE_REMAINING.equals(type)) {
+            if (BaseConstant.BOOKING_STATE_RETURNED.equals(booking.getState())) {
+                booking.setState(BaseConstant.BOOKING_STATE_COMPLETED);
+
+                createHistory(booking, BaseConstant.MSG_HISTORY_COMPLETED, booking.getState());
             }
         }
 
@@ -319,5 +328,14 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
         cal.setTime(date);
         cal.add(Calendar.MINUTE, minutes);
         return cal.getTime();
+    }
+
+    private void createHistory(Booking booking, String reason, Integer state) {
+        BookingHistory history = new BookingHistory();
+        history.setBooking(booking);
+        history.setState(state);
+        history.setReason(reason);
+        history.setChangeBy(booking.getRenter());
+        bookingHistoryRepository.save(history);
     }
 }

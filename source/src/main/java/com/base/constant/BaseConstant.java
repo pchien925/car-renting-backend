@@ -124,6 +124,10 @@ public class BaseConstant {
     public static final String MSG_HISTORY_RETURN = "Thu hồi: %s km, %s%% xăng %s";
     public static final String MSG_HISTORY_COMPLETE = "Hoàn tất. Phí phát sinh: %s. %s";
 
+    public static final String MSG_HISTORY_PICKED_UP = "Đã bàn giao xe cho người thuê";
+    public static final String MSG_HISTORY_RETURNED  = "Chủ xe đã nhận lại xe. Chờ thanh toán phần còn lại";
+    public static final String MSG_HISTORY_COMPLETED = "Chuyến đi đã hoàn thành";
+
     public static final String UNAVAILABLE_TYPE_BOOKING = "BOOKING";
     public static final String UNAVAILABLE_TYPE_EXCEPTION = "EXCEPTION";
 }

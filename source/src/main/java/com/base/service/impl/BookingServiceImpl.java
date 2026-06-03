@@ -262,48 +262,6 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
     }
 
     @Override
-    @Transactional
-    public BookingDto handover(CreateHandoverReportRequest request) {
-        Booking booking = getBookingOrThrow(request.getBookingId());
-        ensureOwnerAction(booking);
-
-        if (!BaseConstant.BOOKING_STATE_CONFIRMED.equals(booking.getState())) {
-            throw new BadRequestException("Only confirmed booking can be handed over", ErrorCode.BOOKING_ERROR_INVALID_STATE);
-        }
-
-        createHandoverReport(booking, request, BaseConstant.REPORT_TYPE_PICKUP);
-
-        booking.setState(BaseConstant.BOOKING_STATE_PICKED_UP);
-        Booking saved = bookingRepository.save(booking);
-
-        String note = (request.getNote() != null && !request.getNote().isBlank()) ? request.getNote() : "";
-        createHistory(saved, String.format(BaseConstant.MSG_HISTORY_HANDOVER,
-                request.getOdometer(), request.getFuelLevel(), note), saved.getState());
-        return bookingMapper.fromEntityToDetailDto(saved);
-    }
-
-    @Override
-    @Transactional
-    public BookingDto doReturn(CreateHandoverReportRequest request) {
-        Booking booking = getBookingOrThrow(request.getBookingId());
-        ensureOwnerAction(booking);
-
-        if (!BaseConstant.BOOKING_STATE_PICKED_UP.equals(booking.getState())) {
-            throw new BadRequestException("Only picked up booking can be returned", ErrorCode.BOOKING_ERROR_INVALID_STATE);
-        }
-
-        createHandoverReport(booking, request, BaseConstant.REPORT_TYPE_RETURN);
-
-        booking.setState(BaseConstant.BOOKING_STATE_RETURNED);
-        Booking saved = bookingRepository.save(booking);
-
-        String note = (request.getNote() != null && !request.getNote().isBlank()) ? request.getNote() : "";
-        createHistory(saved, String.format(BaseConstant.MSG_HISTORY_RETURN,
-                request.getOdometer(), request.getFuelLevel(), note), saved.getState());
-        return bookingMapper.fromEntityToDetailDto(saved);
-    }
-
-    @Override
     @Transactional(readOnly = true)
     public CalculatePriceDto calculatePrice(CalculatePriceRequest request) {
         Date startDate = DateUtils.normalizeToStartOfDayUTC(request.getStartDate());
@@ -346,28 +304,6 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
                 .couponCode(couponCode)
                 .promotionName(promotionName)
                 .build();
-    }
-
-    private void createHandoverReport(Booking booking, CreateHandoverReportRequest request, Integer reportType) {
-        HandoverReport report = new HandoverReport();
-        report.setBooking(booking);
-        report.setReportType(reportType);
-        report.setFuelLevel(request.getFuelLevel());
-        report.setOdometer(request.getOdometer());
-        report.setNote(request.getNote());
-
-        List<HandoverImage> images = new ArrayList<>();
-        if (request.getImages() != null) {
-            for (CreateHandoverImageRequest imageRequest : request.getImages()) {
-                HandoverImage image = new HandoverImage();
-                image.setDescription(imageRequest.getDescription());
-                image.setImageUrl(imageRequest.getImageUrl());
-                images.add(image);
-            }
-        }
-        report.setImages(images);
-
-        handoverReportRepository.save(report);
     }
 
     private void ensureOwnerAction(Booking booking) {

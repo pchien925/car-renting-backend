@@ -36,10 +36,6 @@ public interface BookingService {
 
     BookingDto complete(CompleteBookingRequest request);
 
-    BookingDto handover(CreateHandoverReportRequest request);
-
-    BookingDto doReturn(CreateHandoverReportRequest request);
-
     CalculatePriceDto calculatePrice(CalculatePriceRequest request);
 }
 

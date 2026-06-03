@@ -92,18 +92,6 @@ public class BookingController extends ABasicController {
         return makeSuccessResponse(bookingService.complete(request), "Complete booking successfully");
     }
 
-    @PostMapping(value = "/handover", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('BOOK_HAN_U')")
-    public ApiResponse<BookingDto> handover(@Valid @RequestBody CreateHandoverReportRequest request) {
-        return makeSuccessResponse(bookingService.handover(request), "Handover booking successfully");
-    }
-
-    @PostMapping(value = "/return", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('BOOK_RET_U')")
-    public ApiResponse<BookingDto> doReturn(@Valid @RequestBody CreateHandoverReportRequest request) {
-        return makeSuccessResponse(bookingService.doReturn(request), "Return booking successfully");
-    }
-
     @PostMapping(value = "/calculate-price", produces = MediaType.APPLICATION_JSON_VALUE)
     public ApiResponse<CalculatePriceDto> calculatePrice(@Valid @RequestBody CalculatePriceRequest request) {
         return makeSuccessResponse(bookingService.calculatePrice(request), "Calculate price successfully");

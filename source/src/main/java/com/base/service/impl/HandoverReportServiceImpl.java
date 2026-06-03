@@ -12,6 +12,7 @@ import com.base.model.HandoverImage;
 import com.base.model.HandoverReport;
 import com.base.model.User;
 import com.base.model.criteria.HandoverReportCriteria;
+import com.base.repository.BookingHistoryRepository;
 import com.base.repository.BookingRepository;
 import com.base.repository.HandoverReportRepository;
 import com.base.repository.UserRepository;
@@ -34,6 +35,7 @@ import java.util.List;
 public class HandoverReportServiceImpl extends ABasicService implements HandoverReportService {
     private final HandoverReportRepository handoverReportRepository;
     private final BookingRepository bookingRepository;
+    private final BookingHistoryRepository bookingHistoryRepository;
     private final UserRepository userRepository;
     private final HandoverReportMapper handoverReportMapper;
 
@@ -136,8 +138,15 @@ public class HandoverReportServiceImpl extends ABasicService implements Handover
 
         if (BaseConstant.REPORT_TYPE_PICKUP.equals(report.getReportType())) {
             booking.setState(BaseConstant.BOOKING_STATE_PICKED_UP);
+            createHistory(booking, BaseConstant.MSG_HISTORY_PICKED_UP, booking.getState());
         } else if (BaseConstant.REPORT_TYPE_RETURN.equals(report.getReportType())) {
-            booking.setState(BaseConstant.BOOKING_STATE_RETURNED);
+            if (BaseConstant.BOOKING_PAYMENT_STATUS_FULLY_PAID.equals(booking.getPaymentStatus())) {
+                booking.setState(BaseConstant.BOOKING_STATE_COMPLETED);
+                createHistory(booking, BaseConstant.MSG_HISTORY_COMPLETED, booking.getState());
+            } else {
+                booking.setState(BaseConstant.BOOKING_STATE_RETURNED);
+                createHistory(booking, BaseConstant.MSG_HISTORY_RETURNED, booking.getState());
+            }
         }
         bookingRepository.save(booking);
 
@@ -191,5 +200,14 @@ public class HandoverReportServiceImpl extends ABasicService implements Handover
         Long accountId = getCurrentUser();
         return userRepository.findFirstByAccount_Id(accountId)
                 .orElseThrow(() -> new NotFoundException("User not found", ErrorCode.USER_ERROR_NOT_FOUND));
+    }
+
+    private void createHistory(Booking booking, String reason, Integer state) {
+        com.base.model.BookingHistory history = new com.base.model.BookingHistory();
+        history.setBooking(booking);
+        history.setState(state);
+        history.setReason(reason);
+        history.setChangeBy(getCurrentSessionUser());
+        bookingHistoryRepository.save(history);
     }
 }
