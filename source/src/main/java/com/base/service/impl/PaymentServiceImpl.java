@@ -52,13 +52,30 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
         validateRenterOwnership(booking, currentUser);
 
         BigDecimal amount = resolvePaymentAmount(booking, request.getPaymentType());
+        Optional<Transaction> pendingTxnOpt = transactionRepository
+                .findByBooking_IdAndTypeAndState(booking.getId(), request.getPaymentType(), BaseConstant.TRANSACTION_STATE_PENDING);
 
-        if (transactionRepository.existsByBooking_IdAndTypeAndState(
-                booking.getId(), request.getPaymentType(), BaseConstant.TRANSACTION_STATE_PENDING)) {
-            throw new BadRequestException(
-                    "A pending transaction already exists for this booking",
-                    ErrorCode.PAYMENT_ERROR_DUPLICATE_PENDING
-            );
+        if (pendingTxnOpt.isPresent()) {
+            Transaction pendingTxn = pendingTxnOpt.get();
+
+            if (pendingTxn.getExpiredAt().after(new Date())) {
+                String paymentUrl = vnPayConfig.buildPaymentUrl(
+                        pendingTxn.getGatewayTxnRef(), pendingTxn.getAmount(), clientIp, pendingTxn.getGatewayOrderInfo());
+
+                return PaymentInitDto.builder()
+                        .gatewayTxnRef(pendingTxn.getGatewayTxnRef())
+                        .paymentUrl(paymentUrl)
+                        .amount(pendingTxn.getAmount())
+                        .paymentType(pendingTxn.getType())
+                        .expiredAt(pendingTxn.getExpiredAt())
+                        .build();
+            }
+
+            else {
+                pendingTxn.setState(BaseConstant.TRANSACTION_STATE_FAILED);
+                pendingTxn.setGatewayRawCallback("System expired before completion");
+                transactionRepository.save(pendingTxn);
+            }
         }
 
         String gatewayTxnRef = booking.getId() + "_" + System.currentTimeMillis();

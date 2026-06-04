@@ -18,6 +18,8 @@ public interface TransactionRepository
 
     List<Transaction> findByBooking_IdAndState(Long bookingId, Integer state);
 
+    Optional<Transaction> findByBooking_IdAndTypeAndState(Long bookingId, Integer type, Integer state);
+
     @Query("""
         SELECT COALESCE(SUM(t.amount), 0)
         FROM Transaction t
