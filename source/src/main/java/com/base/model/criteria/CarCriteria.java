@@ -1,5 +1,7 @@
 package com.base.model.criteria;
 
+import com.base.constant.BaseConstant;
+import com.base.model.Booking;
 import com.base.model.Car;
 import com.base.model.CarCalendarException;
 import com.base.model.CarPricing;
@@ -164,56 +166,39 @@ public class CarCriteria implements Serializable {
             }
 
             // ── Khoảng giá ───────────────────────────────────────────────────
-            // Ưu tiên: pricing khớp khoảng ngày [startDate, endDate]
-            // Fallback: pricing mặc định (isDefault = true) nếu không có pricing theo ngày
+            // Tồn tại ít nhất 1 CarPricing ACTIVE có dailyRate nằm trong khoảng
+            // [minPrice, maxPrice] VÀ overlap với khoảng ngày tìm kiếm
+            // (nếu có startDate/endDate). Nếu không truyền ngày, lấy tất cả
+            // pricing active của xe.
             if (getMinPrice() != null || getMaxPrice() != null) {
                 Subquery<Long> pricingSub = query.subquery(Long.class);
                 Root<CarPricing> pricingRoot = pricingSub.from(CarPricing.class);
 
-                List<Predicate> priceRange = new ArrayList<>();
-                priceRange.add(cb.equal(pricingRoot.get("car").get("id"), root.get("id")));
+                List<Predicate> pricePreds = new ArrayList<>();
+                pricePreds.add(cb.equal(pricingRoot.get("car").get("id"), root.get("id")));
+                pricePreds.add(cb.equal(pricingRoot.get("status"), BaseConstant.STATUS_ACTIVE));
                 if (getMinPrice() != null) {
-                    priceRange.add(cb.greaterThanOrEqualTo(pricingRoot.get("dailyRate"), getMinPrice()));
+                    pricePreds.add(cb.greaterThanOrEqualTo(pricingRoot.get("dailyRate"), getMinPrice()));
                 }
                 if (getMaxPrice() != null) {
-                    priceRange.add(cb.lessThanOrEqualTo(pricingRoot.get("dailyRate"), getMaxPrice()));
+                    pricePreds.add(cb.lessThanOrEqualTo(pricingRoot.get("dailyRate"), getMaxPrice()));
                 }
 
-                // Nhánh 1: pricing khớp với khoảng ngày được truyền vào
-                Predicate byDateRange = (getStartDate() != null && getEndDate() != null)
-                        ? cb.and(
-                        cb.lessThanOrEqualTo(pricingRoot.get("startDate"), getStartDate()),
-                        cb.greaterThanOrEqualTo(pricingRoot.get("endDate"), getEndDate()))
-                        : cb.disjunction(); // không có ngày → bỏ nhánh này
-
-                // Nhánh 2: pricing mặc định, chỉ dùng khi không tồn tại pricing theo ngày
-                Subquery<Long> hasDatePricingSub = query.subquery(Long.class);
-                Root<CarPricing> hasDatePricingRoot = hasDatePricingSub.from(CarPricing.class);
-                Predicate datePricingExists = (getStartDate() != null && getEndDate() != null)
-                        ? cb.and(
-                        cb.lessThanOrEqualTo(hasDatePricingRoot.get("startDate"), getStartDate()),
-                        cb.greaterThanOrEqualTo(hasDatePricingRoot.get("endDate"), getEndDate()))
-                        : cb.disjunction();
-
-                hasDatePricingSub.select(hasDatePricingRoot.get("id"))
-                        .where(
-                                cb.equal(hasDatePricingRoot.get("car").get("id"), root.get("id")),
-                                datePricingExists);
-
-                Predicate byDefault = cb.and(
-                        cb.equal(pricingRoot.get("isDefault"), true),
-                        cb.not(cb.exists(hasDatePricingSub)));
+                // Nếu có khoảng ngày, pricing chỉ cần overlap với BẤT KỲ ngày nào
+                // trong khoảng [startDate, endDate] là đủ (strict boundary, đồng
+                // nhất với logic của BookingRepository).
+                if (getStartDate() != null && getEndDate() != null) {
+                    pricePreds.add(cb.lessThan(pricingRoot.get("startDate"), getEndDate()));
+                    pricePreds.add(cb.greaterThan(pricingRoot.get("endDate"), getStartDate()));
+                }
 
                 pricingSub.select(pricingRoot.get("id"))
-                        .where(
-                                cb.and(priceRange.toArray(new Predicate[0])),
-                                cb.or(byDateRange, byDefault));
+                        .where(pricePreds.toArray(new Predicate[0]));
 
                 predicates.add(cb.exists(pricingSub));
             }
 
             // ── Loại trừ xe không available trong khoảng ngày ─────────────────
-            // Xe bị loại nếu có CalendarException giao với [startDate, endDate]
             if (getStartDate() != null && getEndDate() != null) {
                 Subquery<Long> calSub = query.subquery(Long.class);
                 Root<CarCalendarException> ex = calSub.from(CarCalendarException.class);
@@ -221,10 +206,23 @@ public class CarCriteria implements Serializable {
                 calSub.select(ex.get("id"))
                         .where(
                                 cb.equal(ex.get("car").get("id"), root.get("id")),
-                                cb.lessThanOrEqualTo(ex.get("startDate"), getEndDate()),
-                                cb.greaterThanOrEqualTo(ex.get("endDate"), getStartDate()));
+                                cb.lessThan(ex.get("startDate"), getEndDate()),
+                                cb.greaterThan(ex.get("endDate"), getStartDate()));
 
                 predicates.add(cb.not(cb.exists(calSub)));
+
+                Subquery<Long> bookSub = query.subquery(Long.class);
+                Root<Booking> b = bookSub.from(Booking.class);
+
+                bookSub.select(b.get("id"))
+                        .where(
+                                cb.equal(b.get("car").get("id"), root.get("id")),
+                                cb.equal(b.get("status"), BaseConstant.STATUS_ACTIVE),
+                                cb.notEqual(b.get("state"), BaseConstant.BOOKING_STATE_CANCELLED),
+                                cb.lessThan(b.get("startDate"), getEndDate()),
+                                cb.greaterThan(b.get("endDate"), getStartDate()));
+
+                predicates.add(cb.not(cb.exists(bookSub)));
             }
 
             return cb.and(predicates.toArray(new Predicate[0]));

@@ -17,6 +17,7 @@ import com.base.repository.UserRepository;
 import com.base.request.coupon.CollectCouponRequest;
 import com.base.service.ABasicService;
 import com.base.service.CouponService;
+import com.base.util.DateUtils;
 import com.base.util.StringUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -57,7 +58,7 @@ public class CouponServiceImpl extends ABasicService implements CouponService {
             throw new BadRequestException(ErrorCode.PROMOTION_ERROR_INACTIVE, "Promotion is not active");
         }
 
-        Date today = new Date();
+        Date today = DateUtils.todayUTC();
         if (today.before(promotion.getStartDate()) || today.after(promotion.getEndDate())) {
             throw new BadRequestException(ErrorCode.PROMOTION_ERROR_EXPIRED, "Promotion is not in valid date range");
         }

@@ -14,6 +14,7 @@ import com.base.request.promotion.CreatePromotionRequest;
 import com.base.request.promotion.UpdatePromotionRequest;
 import com.base.service.ABasicService;
 import com.base.service.PromotionService;
+import com.base.util.DateUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -148,7 +149,7 @@ public class PromotionServiceImpl extends ABasicService implements PromotionServ
     public ResponseListDto<List<PromotionDto>> publicList(PromotionCriteria criteria, Pageable pageable) {
         criteria.setState(BaseConstant.PROMOTION_STATE_ACTIVE);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
-        criteria.setCurrentDate(new Date()); // Set current date to filter promotions within date range
+        criteria.setCurrentDate(DateUtils.todayUTC()); // Set current date to filter promotions within date range
         Page<Promotion> promotions = promotionRepository.findAll(criteria.getCriteria(), pageable);
 
         return ResponseListDto.<List<PromotionDto>>builder()
