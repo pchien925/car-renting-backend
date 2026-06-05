@@ -16,5 +16,6 @@
     <include file="db.changelog-1.0.11.xml" relativeToChangelogFile="true"/>
     <include file="db.changelog-1.0.12.xml" relativeToChangelogFile="true"/>
     <include file="db.changelog-1.0.13.xml" relativeToChangelogFile="true"/>
+    <include file="db.changelog-1.0.14.xml" relativeToChangelogFile="true"/>
     <include file="db.changelog-seed.xml" relativeToChangelogFile="true"/>
 </databaseChangeLog>

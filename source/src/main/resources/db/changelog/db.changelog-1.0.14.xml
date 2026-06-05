@@ -1,0 +1,93 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260605-001-user-favorite-car">
+        <createTable tableName="db_base_user_favorite_car">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_user_favorite_carPK"/>
+            </column>
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="car_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addUniqueConstraint columnNames="user_id, car_id"
+                             constraintName="UC_user_favorite_car_user_car"
+                             tableName="db_base_user_favorite_car"/>
+
+        <addForeignKeyConstraint baseColumnNames="user_id"
+                                 baseTableName="db_base_user_favorite_car"
+                                 constraintName="FK_user_favorite_car_user"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_user"/>
+
+        <addForeignKeyConstraint baseColumnNames="car_id"
+                                 baseTableName="db_base_user_favorite_car"
+                                 constraintName="FK_user_favorite_car_car"
+                                 referencedColumnNames="id"
+                                 referencedTableName="db_base_car"/>
+
+        <createIndex indexName="IDX_user_favorite_car_user_id"
+                     tableName="db_base_user_favorite_car">
+            <column name="user_id"/>
+        </createIndex>
+
+        <createIndex indexName="IDX_user_favorite_car_car_id"
+                     tableName="db_base_user_favorite_car">
+            <column name="car_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet author="base" id="20260605-002-permissions">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9800000000000001"/>
+            <column name="name" value="Create User Favorite Car"/>
+            <column name="action" value="/v1/user-favorite-car/create"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Add a car to the user's favorite list"/>
+            <column name="name_group" value="UserFavoriteCar"/>
+            <column name="p_code" value="FAV_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-05T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-05T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9800000000000002"/>
+            <column name="name" value="Delete User Favorite Car"/>
+            <column name="action" value="/v1/user-favorite-car/delete"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="Remove a car from the user's favorite list"/>
+            <column name="name_group" value="UserFavoriteCar"/>
+            <column name="p_code" value="FAV_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-05T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-05T00:00:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

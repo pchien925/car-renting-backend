@@ -167,4 +167,11 @@ public class ErrorCode {
      public static final String HANDOVER_REPORT_ERROR_NOT_FOUND = "ERROR-HANDOVER-REPORT-0000";
      public static final String HANDOVER_REPORT_ERROR_CANNOT_UPDATE_CONFIRMED = "ERROR-HANDOVER-REPORT-0001";
      public static final String HANDOVER_REPORT_ERROR_CANNOT_DELETE_CONFIRMED = "ERROR-HANDOVER-REPORT-0002";
+
+     /**
+      * Starting error code USER FAVORITE CAR
+      */
+     public static final String USER_FAVORITE_CAR_ERROR_NOT_FOUND = "ERROR-USER-FAVORITE-CAR-0000";
+     public static final String USER_FAVORITE_CAR_ERROR_ALREADY_FAVORITED = "ERROR-USER-FAVORITE-CAR-0001";
+     public static final String USER_FAVORITE_CAR_ERROR_ONLY_RENTER = "ERROR-USER-FAVORITE-CAR-0002";
 }
