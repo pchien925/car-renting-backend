@@ -2,16 +2,16 @@ package com.base.validation.impl;
 
 
 import com.base.constant.BaseConstant;
-import com.base.validation.LocationKind;
+import com.base.validation.AdministrativeAreaKind;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class LocationKindValidation implements ConstraintValidator<LocationKind,Integer> {
+public class AdministrativeAreaKindValidation implements ConstraintValidator<AdministrativeAreaKind,Integer> {
 
-    private final List<Integer> validLocationKinds = Arrays.asList(
+    private final List<Integer> validAdministrativeAreaKinds = Arrays.asList(
             BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE,
             BaseConstant.ADMINISTRATIVE_AREA_KIND_WARD
     );
@@ -21,6 +21,6 @@ public class LocationKindValidation implements ConstraintValidator<LocationKind,
         if (value == null) {
             return true;
         }
-        return validLocationKinds.contains(value);
+        return validAdministrativeAreaKinds.contains(value);
     }
 }

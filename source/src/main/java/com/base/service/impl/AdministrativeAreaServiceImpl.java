@@ -37,42 +37,42 @@ public class AdministrativeAreaServiceImpl extends ABasicService implements Admi
         if (request.getPostalCode() != null && administrativeAreaRepository.findFirstByPostalCode(request.getPostalCode()).isPresent()) {
             throw new BadRequestException("Administrative area code already exists", ErrorCode.ADMINISTRATIVE_AREA_ERROR_EXISTED);
         }
-        validateLocationHierarchy(request.getKind(), request.getParentId());
-        AdministrativeArea location = administrativeAreaMapper.fromCreateAdministrativeAreaRequestToEntity(request);
+        validateAdministrativeAreaHierarchy(request.getKind(), request.getParentId());
+        AdministrativeArea administrativeArea = administrativeAreaMapper.fromCreateAdministrativeAreaRequestToEntity(request);
 
         if (request.getParentId() != null) {
             AdministrativeArea parent = administrativeAreaRepository.findById(request.getParentId())
                     .orElseThrow(() -> new NotFoundException("Administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
-            location.setParent(parent);
+            administrativeArea.setParent(parent);
         }
-        return administrativeAreaMapper.fromEntityToAdministrativeAreaDto(administrativeAreaRepository.save(location));
+        return administrativeAreaMapper.fromEntityToAdministrativeAreaDto(administrativeAreaRepository.save(administrativeArea));
     }
 
     @Transactional
     @Override
     public AdministrativeAreaDto update(UpdateAdministrativeAreaRequest request) {
-        AdministrativeArea location = administrativeAreaRepository.findById(request.getId())
+        AdministrativeArea administrativeArea = administrativeAreaRepository.findById(request.getId())
                 .orElseThrow(() -> new NotFoundException("Administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
 
         if (request.getParentId() != null) {
-            if (request.getParentId().equals(location.getId())) {
+            if (request.getParentId().equals(administrativeArea.getId())) {
                 throw new BadRequestException("Administrative area cannot be its own parent", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
             }
         }
 
-        validateLocationHierarchy(location.getKind(), request.getParentId());
+        validateAdministrativeAreaHierarchy(administrativeArea.getKind(), request.getParentId());
 
-        administrativeAreaMapper.fromUpdateAdministrativeAreaRequestToEntity(request, location);
+        administrativeAreaMapper.fromUpdateAdministrativeAreaRequestToEntity(request, administrativeArea);
 
         if (request.getParentId() != null) {
             AdministrativeArea parent = administrativeAreaRepository.findById(request.getParentId())
-                    .orElseThrow(() -> new NotFoundException("Parent location not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
-            location.setParent(parent);
+                    .orElseThrow(() -> new NotFoundException("Parent administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
+            administrativeArea.setParent(parent);
         } else {
-            location.setParent(null);
+            administrativeArea.setParent(null);
         }
 
-        return administrativeAreaMapper.fromEntityToAdministrativeAreaDto(administrativeAreaRepository.save(location));
+        return administrativeAreaMapper.fromEntityToAdministrativeAreaDto(administrativeAreaRepository.save(administrativeArea));
     }
 
     @Override
@@ -85,7 +85,7 @@ public class AdministrativeAreaServiceImpl extends ABasicService implements Admi
     @Transactional
     @Override
     public void delete(Long id) {
-        AdministrativeArea location = administrativeAreaRepository.findById(id)
+        AdministrativeArea administrativeArea = administrativeAreaRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Administrative area not found", ErrorCode.ADMINISTRATIVE_AREA_ERROR_NOT_FOUND));
 
         boolean hasChildren = administrativeAreaRepository.existsByParentId(id);
@@ -96,7 +96,7 @@ public class AdministrativeAreaServiceImpl extends ABasicService implements Admi
             );
         }
 
-        administrativeAreaRepository.delete(location);
+        administrativeAreaRepository.delete(administrativeArea);
     }
 
     @Override
@@ -174,7 +174,7 @@ public class AdministrativeAreaServiceImpl extends ABasicService implements Admi
                 });
     }
 
-    private void validateLocationHierarchy(Integer currentKind, Long parentId) {
+    private void validateAdministrativeAreaHierarchy(Integer currentKind, Long parentId) {
         if (currentKind == BaseConstant.ADMINISTRATIVE_AREA_KIND_PROVINCE) {
             if (parentId != null) {
                 throw new BadRequestException("Province cannot have a parent administrative area", ErrorCode.ADMINISTRATIVE_AREA_ERROR_INVALID);
