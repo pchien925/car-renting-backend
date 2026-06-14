@@ -25,7 +25,6 @@ public interface CarPricingMapper {
     @Mapping(source = "securityDeposit", target = "securityDeposit")
     @Mapping(source = "startDate", target = "startDate")
     @Mapping(source = "endDate", target = "endDate")
-    @Mapping(source = "isDefault", target = "isDefault")
     @Named("fromCreateForCarRequestToEntity")
     CarPricing fromCreateForCarRequestToEntity(CreateCarPricingForCarRequest request);
 
@@ -35,7 +34,6 @@ public interface CarPricingMapper {
     @Mapping(source = "securityDeposit", target = "securityDeposit")
     @Mapping(source = "startDate", target = "startDate")
     @Mapping(source = "endDate", target = "endDate")
-    @Mapping(source = "isDefault", target = "isDefault")
     @Mapping(target = "car", ignore = true)
     CarPricing fromCreateApiRequestToEntity(CreateCarPricingRequest request);
 
@@ -45,8 +43,6 @@ public interface CarPricingMapper {
     @Mapping(source = "securityDeposit", target = "securityDeposit")
     @Mapping(source = "startDate", target = "startDate")
     @Mapping(source = "endDate", target = "endDate")
-    @Mapping(source = "isDefault", target = "isDefault")
-    @Mapping(source = "status", target = "status")
     @Mapping(target = "car", ignore = true)
     void fromUpdateApiRequestToEntity(UpdateCarPricingRequest request, @MappingTarget CarPricing entity);
 }

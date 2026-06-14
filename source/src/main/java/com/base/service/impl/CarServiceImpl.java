@@ -343,6 +343,7 @@ public class CarServiceImpl extends ABasicService implements CarService {
     private void replacePricing(Car car, CreateCarPricingForCarRequest pricingRequest) {
         car.getCarPricing().clear();
         CarPricing pricing = carPricingMapper.fromCreateForCarRequestToEntity(pricingRequest);
+        pricing.setIsDefault(true);
         pricing.setCar(car);
         car.getCarPricing().add(pricing);
     }

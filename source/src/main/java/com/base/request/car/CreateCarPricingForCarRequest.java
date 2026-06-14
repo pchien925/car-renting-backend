@@ -26,7 +26,4 @@ public class CreateCarPricingForCarRequest {
 
     @NotNull(message = "End date cannot be null")
     private Date endDate;
-
-    @NotNull(message = "Default flag cannot be null")
-    private Boolean isDefault;
 }

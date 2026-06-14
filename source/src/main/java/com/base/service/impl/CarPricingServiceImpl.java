@@ -41,18 +41,9 @@ public class CarPricingServiceImpl extends ABasicService implements CarPricingSe
         Car car = carRepository.findById(request.getCarId())
                 .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
 
-        // If new pricing is default, unset existing default pricing for this car
-        if (Boolean.TRUE.equals(request.getIsDefault())) {
-            carPricingRepository.findByCarIdAndIsDefaultTrue(request.getCarId())
-                    .ifPresent(existingPricing -> {
-                        existingPricing.setIsDefault(false);
-                        carPricingRepository.save(existingPricing);
-                    });
-        }
-
         CarPricing carPricing = carPricingMapper.fromCreateApiRequestToEntity(request);
         carPricing.setCar(car);
-
+        carPricing.setIsDefault(false);
         return carPricingMapper.fromEntityToDto(carPricingRepository.save(carPricing));
     }
 
@@ -64,17 +55,6 @@ public class CarPricingServiceImpl extends ABasicService implements CarPricingSe
 
         Car car = carRepository.findById(request.getCarId())
                 .orElseThrow(() -> new NotFoundException("Car not found", ErrorCode.CAR_NOT_FOUND));
-
-        // If updating to default, unset other default pricing for this car
-        if (Boolean.TRUE.equals(request.getIsDefault())) {
-            carPricingRepository.findByCarIdAndIsDefaultTrue(request.getCarId())
-                    .ifPresent(existingPricing -> {
-                        if (!existingPricing.getId().equals(request.getId())) {
-                            existingPricing.setIsDefault(false);
-                            carPricingRepository.save(existingPricing);
-                        }
-                    });
-        }
 
         carPricingMapper.fromUpdateApiRequestToEntity(request, carPricing);
         carPricing.setCar(car);

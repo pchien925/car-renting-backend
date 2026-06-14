@@ -32,9 +32,4 @@ public class UpdateCarPricingRequest {
 
     @NotNull(message = "Car id cannot be null")
     private Long carId;
-
-    @NotNull(message = "Default flag cannot be null")
-    private Boolean isDefault;
-
-    private Integer status;
 }
