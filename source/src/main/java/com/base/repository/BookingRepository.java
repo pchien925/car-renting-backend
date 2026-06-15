@@ -46,5 +46,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpec
             @Param("date") Date date,
             @Param("cancelledState") Integer cancelledState
     );
+
+    List<Booking> findByPaymentStatusAndState(Integer paymentStatus, Integer state);
 }
 

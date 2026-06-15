@@ -17,6 +17,7 @@ import com.base.model.criteria.BookingCriteria;
 import com.base.model.criteria.BookingHistoryCriteria;
 import com.base.model.criteria.HandoverReportCriteria;
 import com.base.repository.*;
+import com.base.model.Setting;
 import com.base.request.booking.*;
 import com.base.request.handoverReport.CreateHandoverImageRequest;
 import com.base.request.handoverReport.CreateHandoverReportRequest;
@@ -50,7 +51,9 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
     private final CarPricingService carPricingService;
     private final CarCalendarExceptionRepository carCalendarExceptionRepository;
     private final UserRepository userRepository;
+    private final TransactionRepository transactionRepository;
     private final CouponRepository couponRepository;
+    private final SettingRepository settingRepository;
     private final BookingMapper bookingMapper;
     private final BookingHistoryMapper bookingHistoryMapper;
     private final HandoverReportMapper handoverReportMapper;
@@ -204,14 +207,50 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
             throw new BadRequestException("Booking cannot be cancelled in current state", ErrorCode.BOOKING_ERROR_INVALID_STATE);
         }
 
+        // Check booking cancellation deadline from system settings
+        validateCancelDeadline(booking);
+
         booking.setState(BaseConstant.BOOKING_STATE_CANCELLED);
-        if (!BaseConstant.BOOKING_PAYMENT_STATUS_UNPAID.equals(booking.getPaymentStatus())) {
-            booking.setPaymentStatus(BaseConstant.BOOKING_PAYMENT_STATUS_REFUNDED);
+
+        String reason = (request.getReason() != null && !request.getReason().isBlank()) ? request.getReason() : "Người dùng hủy";
+
+        Integer currentPaymentStatus = booking.getPaymentStatus();
+
+        // If payment was already made, create a refund request (pending approval)
+        if (BaseConstant.BOOKING_PAYMENT_STATUS_DEPOSIT_PAID.equals(currentPaymentStatus)
+                || BaseConstant.BOOKING_PAYMENT_STATUS_FULLY_PAID.equals(currentPaymentStatus)) {
+
+            booking.setPaymentStatus(BaseConstant.BOOKING_PAYMENT_STATUS_REFUND_PENDING);
+
+            // Create REFUND transaction in PENDING state
+            BigDecimal refundAmount = BaseConstant.BOOKING_PAYMENT_STATUS_DEPOSIT_PAID.equals(currentPaymentStatus)
+                    ? booking.getDepositAmount()
+                    : booking.getTotalAmount().subtract(booking.getDiscountAmount());
+
+            Transaction refundTxn = Transaction.builder()
+                    .booking(booking)
+                    .type(BaseConstant.TRANSACTION_TYPE_REFUND)
+                    .direction(BaseConstant.TRANSACTION_DIRECTION_OUTBOUND)
+                    .amount(refundAmount)
+                    .state(BaseConstant.TRANSACTION_STATE_PENDING)
+                    .gateway(BaseConstant.TRANSACTION_GATEWAY_VNPAY)
+                    .gatewayOrderInfo("Hoan tien don #" + booking.getId() + ". " + reason)
+                    .build();
+
+            transactionRepository.save(refundTxn);
+        }
+        // If no payment was made, just mark as unpaid
+        else {
+            booking.setPaymentStatus(BaseConstant.BOOKING_PAYMENT_STATUS_UNPAID);
         }
 
         Booking saved = bookingRepository.save(booking);
-        String reason = (request.getReason() != null && !request.getReason().isBlank()) ? request.getReason() : "Người dùng hủy";
+
         createHistory(saved, String.format(BaseConstant.MSG_HISTORY_CANCEL, reason), saved.getState());
+        if (BaseConstant.BOOKING_PAYMENT_STATUS_REFUND_PENDING.equals(saved.getPaymentStatus())) {
+            createHistory(saved, String.format(BaseConstant.MSG_HISTORY_REFUND_REQUEST, reason), saved.getState());
+        }
+
         return bookingMapper.fromEntityToDetailDto(saved);
     }
 
@@ -348,6 +387,42 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         if (!start.isBefore(end)) {
             throw new BadRequestException("Start date must be before end date",
                     ErrorCode.BOOKING_ERROR_DATE_INVALID);
+        }
+    }
+
+    /**
+     * Validates that the cancellation request is within the allowed deadline
+     * configured in system settings (rental_config.booking_cancel_deadline_hours).
+     * <p>
+     * Calculation: time until pickup (hours) = (startDate - now) in milliseconds / (1000 * 60 * 60)
+     * If the remaining hours are less than the configured deadline, cancellation is rejected.
+     */
+    private void validateCancelDeadline(Booking booking) {
+        // Read deadline hours from settings, default to 24 if not configured
+        long deadlineHours = 24;
+        try {
+            String val = settingRepository
+                    .findFirstByGroupNameAndKeyName(
+                            BaseConstant.SETTING_GROUP_NAME_RENTAL,
+                            BaseConstant.SETTING_KEY_CANCEL_DEADLINE_HOURS)
+                    .map(Setting::getValueData)
+                    .orElse("24");
+            deadlineHours = Long.parseLong(val);
+            if (deadlineHours < 0) {
+                deadlineHours = 0;
+            }
+        } catch (NumberFormatException e) {
+            deadlineHours = 24;
+        }
+
+        Date now = new Date();
+        long diffMs = booking.getStartDate().getTime() - now.getTime();
+        long diffHours = diffMs / (1000 * 60 * 60);
+
+        if (diffHours < deadlineHours) {
+            throw new BadRequestException(
+                    "Cannot cancel booking within " + deadlineHours + " hours prior to the scheduled pickup date.",
+                    ErrorCode.BOOKING_ERROR_INVALID_STATE);
         }
     }
 

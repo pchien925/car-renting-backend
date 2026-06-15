@@ -2,10 +2,12 @@ package com.base.controller;
 
 import com.base.dto.ApiResponse;
 import com.base.dto.payment.PaymentInitDto;
+import com.base.dto.payment.RefundRequestDto;
 import com.base.dto.ResponseListDto;
 import com.base.dto.transaction.TransactionDto;
 import com.base.model.criteria.TransactionCriteria;
 import com.base.request.payment.InitPaymentRequest;
+import com.base.request.payment.RefundActionRequest;
 import com.base.service.PaymentService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -74,6 +76,33 @@ public class PaymentController extends ABasicController {
         return makeSuccessResponse(
                 paymentService.initiateRefund(bookingId),
                 "Refund initiated successfully"
+        );
+    }
+
+    @PutMapping(value = "/refund/approve", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('PAY_REF_A')")
+    public ApiResponse<TransactionDto> approveRefund(@Valid @RequestBody RefundActionRequest request) {
+        return makeSuccessResponse(
+                paymentService.approveRefund(request),
+                "Refund approved successfully"
+        );
+    }
+
+    @PutMapping(value = "/refund/reject", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('PAY_REF_R')")
+    public ApiResponse<TransactionDto> rejectRefund(@Valid @RequestBody RefundActionRequest request) {
+        return makeSuccessResponse(
+                paymentService.rejectRefund(request),
+                "Refund rejected successfully"
+        );
+    }
+
+    @GetMapping(value = "/refund/requests", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('PAY_REF_L')")
+    public ApiResponse<ResponseListDto<List<RefundRequestDto>>> listRefundRequests(Pageable pageable) {
+        return makeSuccessResponse(
+                paymentService.listRefundRequests(pageable),
+                "Get refund requests successfully"
         );
     }
 

@@ -1,0 +1,94 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- ========== NEW PERMISSIONS FOR REFUND MANAGEMENT ========== -->
+
+    <!-- Approve Refund -->
+    <changeSet author="base" id="20260615-001-permission-refund-approve">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9911540000000001"/>
+            <column name="name" value="Approve refund"/>
+            <column name="action" value="/api/v1/payment/refund/approve"/>
+            <column name="description" value="Approve a pending refund request"/>
+            <column name="name_group" value="Payment"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PAY_REF_A"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-15T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Reject Refund -->
+    <changeSet author="base" id="20260615-002-permission-refund-reject">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9911540000000002"/>
+            <column name="name" value="Reject refund"/>
+            <column name="action" value="/api/v1/payment/refund/reject"/>
+            <column name="description" value="Reject a pending refund request"/>
+            <column name="name_group" value="Payment"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PAY_REF_R"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-15T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- List Refund Requests -->
+    <changeSet author="base" id="20260615-003-permission-refund-list">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9911540000000003"/>
+            <column name="name" value="List refund requests"/>
+            <column name="action" value="/api/v1/payment/refund/requests"/>
+            <column name="description" value="View list of pending refund requests"/>
+            <column name="name_group" value="Payment"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="PAY_REF_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-15T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <!-- Assign new refund permissions to Admin role (role_id = 15) -->
+    <changeSet author="base" id="20260615-004-assign-refund-perms-admin">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="9911540000000001"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="9911540000000002"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="9911540000000003"/></insert>
+    </changeSet>
+
+    <!-- Assign new refund permissions to Staff role (role_id = 16) -->
+    <changeSet author="base" id="20260615-005-assign-refund-perms-staff">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="16"/><column name="permission_id" valueNumeric="9911540000000001"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="16"/><column name="permission_id" valueNumeric="9911540000000002"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="16"/><column name="permission_id" valueNumeric="9911540000000003"/></insert>
+    </changeSet>
+
+    <!-- ========== BOOKING CANCEL DEADLINE SETTING ========== -->
+
+    <changeSet author="base" id="20260615-006-seed-cancel-deadline-setting">
+        <insert tableName="db_base_setting">
+            <column name="id" valueNumeric="9911540010000001"/>
+            <column name="group_name" value="rental_config"/>
+            <column name="key_name" value="booking_cancel_deadline_hours"/>
+            <column name="value_data" value="24"/>
+            <column name="data_type" value="int"/>
+            <column name="is_system" valueBoolean="true"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-15T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-15T00:00:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

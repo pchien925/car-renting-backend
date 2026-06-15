@@ -159,7 +159,10 @@ public class ErrorCode {
      public static final String PAYMENT_ERROR_INVALID_STATE = "ERROR-PAYMENT-0003";
      public static final String PAYMENT_ERROR_NOTHING_TO_REFUND = "ERROR-PAYMENT-0004";
      public static final String PAYMENT_ERROR_ALREADY_PAID = "ERROR-PAYMENT-0005";
-     public static final String PAYMENT_ERROR_INVALID_TYPE = "ERROR-PAYMENT-0006";
+      public static final String PAYMENT_ERROR_INVALID_TYPE = "ERROR-PAYMENT-0006";
+      public static final String PAYMENT_ERROR_REFUND_NOT_PENDING = "ERROR-PAYMENT-0007";
+      public static final String PAYMENT_ERROR_REFUND_ALREADY_PROCESSED = "ERROR-PAYMENT-0008";
+      public static final String PAYMENT_ERROR_REFUND_NOT_FOUND = "ERROR-PAYMENT-0009";
 
      /**
       * Starting error code HANDOVER REPORT

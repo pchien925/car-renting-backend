@@ -73,6 +73,7 @@ public class BaseConstant {
     public static final Integer BOOKING_PAYMENT_STATUS_FULLY_PAID = 3;
     public static final Integer BOOKING_PAYMENT_STATUS_REFUND_PENDING = 4;
     public static final Integer BOOKING_PAYMENT_STATUS_REFUNDED = 5;
+    public static final Integer BOOKING_PAYMENT_STATUS_REFUND_REJECTED = 6;
 
     public static final Integer BOOKING_HISTORY_STATUS_PENDING = 1;
     public static final Integer BOOKING_HISTORY_STATUS_CONFIRMED = 2;
@@ -116,6 +117,7 @@ public class BaseConstant {
     public static final Integer TRANSACTION_STATE_FAILED = 3;
     public static final Integer TRANSACTION_STATE_CANCELLED = 4;
     public static final Integer TRANSACTION_STATE_REFUNDED = 5;
+    public static final Integer TRANSACTION_STATE_REJECTED = 6;
 
     public static final String MSG_HISTORY_CREATE = "Đặt xe. %s";
     public static final String MSG_HISTORY_CANCEL = "Hủy đơn. Lý do: %s";
@@ -128,6 +130,14 @@ public class BaseConstant {
     public static final String MSG_HISTORY_RETURNED  = "Chủ xe đã nhận lại xe. Chờ thanh toán phần còn lại";
     public static final String MSG_HISTORY_COMPLETED = "Chuyến đi đã hoàn thành";
 
+    public static final String MSG_HISTORY_REFUND_REQUEST = "Yêu cầu hoàn tiền đã được tạo. Lý do: %s";
+    public static final String MSG_HISTORY_REFUND_APPROVED = "Yêu cầu hoàn tiền đã được duyệt.";
+    public static final String MSG_HISTORY_REFUND_REJECTED = "Yêu cầu hoàn tiền bị từ chối. Lý do: %s";
+    public static final String MSG_HISTORY_REFUND_COMPLETED = "Hoàn tiền thành công. Mã giao dịch: %s";
+
     public static final String UNAVAILABLE_TYPE_BOOKING = "BOOKING";
     public static final String UNAVAILABLE_TYPE_EXCEPTION = "EXCEPTION";
+
+    // Setting keys for rental_config group
+    public static final String SETTING_KEY_CANCEL_DEADLINE_HOURS = "booking_cancel_deadline_hours";
 }
