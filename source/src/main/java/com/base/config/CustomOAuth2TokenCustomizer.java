@@ -72,6 +72,7 @@ public class CustomOAuth2TokenCustomizer implements org.springframework.security
             Integer userKind = accountForTokenDto.getKind(); // kind user là admin hay là gì
             Boolean isSuperAdmin = accountForTokenDto.getIsSuperAdmin();
             additionalInfo.put("user_id", accountId);
+            additionalInfo.put("user_profile_id", accountForTokenDto.getUserId());
             additionalInfo.put("user_name", username);
             additionalInfo.put("user_kind", kind);
             additionalInfo.put("grant_type", grantType == null ? SecurityConstant.GRANT_TYPE_PASSWORD : grantType);
@@ -101,6 +102,7 @@ public class CustomOAuth2TokenCustomizer implements org.springframework.security
             Boolean isSuperAdmin = accountForTokenDto.getIsSuperAdmin();
             String username = accountForTokenDto.getUsername();
             additionalInfo.put("user_id", accountId);
+            additionalInfo.put("user_profile_id", accountForTokenDto.getUserId());
             additionalInfo.put("user_name", email);
             additionalInfo.put("email", email);
             additionalInfo.put("user_kind", kind);
@@ -127,7 +129,8 @@ public class CustomOAuth2TokenCustomizer implements org.springframework.security
                     "acc.username, " +
                     "acc.email, " +
                     "u.full_name AS fullName, " +
-                    "acc.is_super_admin AS isSuperAdmin " +
+                    "acc.is_super_admin AS isSuperAdmin, " +
+                    "u.id AS userId " +
                     "FROM " + TablePrefix.PREFIX_TABLE + "account acc " +
                     "INNER JOIN " + TablePrefix.PREFIX_TABLE + "user u ON acc.id = u.account_id " +
                     "WHERE acc.username = ? AND acc.status = 1 " +
@@ -150,7 +153,8 @@ public class CustomOAuth2TokenCustomizer implements org.springframework.security
                     "acc.username, " +
                     "acc.email, " +
                     "u.full_name AS fullName, " +
-                    "acc.is_super_admin AS isSuperAdmin " +
+                    "acc.is_super_admin AS isSuperAdmin, " +
+                    "u.id AS userId " +
                     "FROM " + TablePrefix.PREFIX_TABLE + "account acc " +
                     "INNER JOIN " + TablePrefix.PREFIX_TABLE + "user u ON acc.id = u.account_id " +
                     "WHERE acc.email = ? AND acc.status = 1 " +

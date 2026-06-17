@@ -12,4 +12,5 @@ public class AccountForTokenDto {
     private String email;
     private String fullName;
     private Boolean isSuperAdmin;
+    private Long userId;
 }
