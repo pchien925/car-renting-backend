@@ -150,9 +150,33 @@ public class ErrorCode {
 
      public static final String USER_IDENTIFICATION_LOG_ERROR_NOT_FOUND = "ERROR-USER-IDENTIFICATION-LOG-0000";
 
+      /**
+       * Starting error code SUPPORT REF TYPE CATEGORY
+       */
+     public static final String SUPPORT_REF_TYPE_CATEGORY_ERROR_NOT_FOUND = "ERROR-SUPPORT-REF-TYPE-CATEGORY-0000";
+     public static final String SUPPORT_REF_TYPE_CATEGORY_ERROR_ALREADY_EXIST = "ERROR-SUPPORT-REF-TYPE-CATEGORY-0001";
+     public static final String SUPPORT_REF_TYPE_CATEGORY_ERROR_INVALID_CATEGORY_KIND = "ERROR-SUPPORT-REF-TYPE-CATEGORY-0002";
+
      /**
-      * Starting error code PAYMENT
+      * Starting error code SUPPORT REF TYPE
       */
+     public static final String SUPPORT_REF_TYPE_ERROR_NOT_FOUND = "ERROR-SUPPORT-REF-TYPE-0000";
+     public static final String SUPPORT_REF_TYPE_ERROR_ALREADY_EXIST = "ERROR-SUPPORT-REF-TYPE-0001";
+
+     /**
+      * Starting error code SUPPORT TICKET
+      */
+     public static final String SUPPORT_TICKET_ERROR_NOT_FOUND = "ERROR-SUPPORT-TICKET-0000";
+     public static final String SUPPORT_TICKET_ERROR_INVALID_STATE = "ERROR-SUPPORT-TICKET-0001";
+     public static final String SUPPORT_TICKET_ERROR_PERMISSION_DENIED = "ERROR-SUPPORT-TICKET-0002";
+     public static final String SUPPORT_TICKET_ERROR_ALREADY_CLOSED = "ERROR-SUPPORT-TICKET-0003";
+     public static final String SUPPORT_TICKET_ERROR_NOT_OPEN = "ERROR-SUPPORT-TICKET-0004";
+     public static final String SUPPORT_TICKET_ERROR_INVALID_CATEGORY_REF_TYPE = "ERROR-SUPPORT-TICKET-0005";
+     public static final String SUPPORT_TICKET_ERROR_REF_ID_NOT_FOUND = "ERROR-SUPPORT-TICKET-0006";
+
+      /**
+       * Starting error code PAYMENT
+       */
      public static final String PAYMENT_ERROR_DUPLICATE_PENDING = "ERROR-PAYMENT-0000";
      public static final String PAYMENT_ERROR_INVALID_SIGNATURE = "ERROR-PAYMENT-0001";
      public static final String PAYMENT_ERROR_NOT_FOUND = "ERROR-PAYMENT-0002";

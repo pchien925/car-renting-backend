@@ -23,32 +23,32 @@ public class CategoryController extends ABasicController {
     private final CategoryService categoryService;
 
     @PostMapping(value = "/create", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAT_C')")
+    @PreAuthorize("hasRole('CA_C')")
     public ApiResponse<CategoryDto> create(@Valid @RequestBody CreateCategoryRequest request) {
         return makeSuccessResponse(categoryService.create(request), "Create category successfully");
     }
 
     @GetMapping(value = "/get/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAT_V')")
+    @PreAuthorize("hasRole('CA_V')")
     public ApiResponse<CategoryDto> get(@PathVariable("id") Long id) {
         return makeSuccessResponse(categoryService.getById(id), "Get category successfully");
     }
 
     @PutMapping(value = "/update", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAT_U')")
+    @PreAuthorize("hasRole('CA_U')")
     public ApiResponse<CategoryDto> update(@Valid @RequestBody UpdateCategoryRequest request) {
         return makeSuccessResponse(categoryService.update(request), "Update category successfully");
     }
 
     @DeleteMapping(value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAT_D')")
+    @PreAuthorize("hasRole('CA_D')")
     public ApiResponse<String> delete(@PathVariable("id") Long id) {
         categoryService.delete(id);
         return makeSuccessResponse("Delete category successfully");
     }
 
     @GetMapping(value = "/list", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasRole('CAT_L')")
+    @PreAuthorize("hasRole('CA_L')")
     public ApiResponse<ResponseListDto<List<CategoryDto>>> list(CategoryCriteria criteria, Pageable pageable) {
         return makeSuccessResponse(categoryService.list(criteria, pageable), "Get category list successfully");
     }

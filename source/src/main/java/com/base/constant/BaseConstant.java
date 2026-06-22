@@ -19,6 +19,8 @@ public class BaseConstant {
     public static final String SETTING_GROUP_NAME_RENTAL = "rental_config";
     public static final String SETTING_GROUP_NAME_VNPAY = "vnpay_config";
 
+    public static final Integer CATEGORY_KIND_SUPPORT_TICKET = 4;
+
     public static final int ADMINISTRATIVE_AREA_KIND_PROVINCE = 1; // Tỉnh / Thành phố
     public static final int ADMINISTRATIVE_AREA_KIND_WARD = 3;
 
@@ -81,6 +83,10 @@ public class BaseConstant {
     public static final Integer BOOKING_HISTORY_STATUS_RETURNED = 4;
     public static final Integer BOOKING_HISTORY_STATUS_CANCELLED = 5;
     public static final Integer BOOKING_HISTORY_STATUS_COMPLETED = 6;
+
+    public static final Integer SUPPORT_TICKET_STATE_OPEN = 1;
+    public static final Integer SUPPORT_TICKET_STATE_IN_PROGRESS = 2;
+    public static final Integer SUPPORT_TICKET_STATE_CLOSED = 3;
 
     public static final Integer REPORT_TYPE_PICKUP = 1;
     public static final Integer REPORT_TYPE_RETURN = 2;

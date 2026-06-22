@@ -1,7 +1,10 @@
 package com.base.model.criteria;
 
 import com.base.model.Category;
+import com.base.model.SupportRefTypeCategory;
 import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.jpa.domain.Specification;
@@ -20,6 +23,8 @@ public class CategoryCriteria implements Serializable {
     private Integer kind;
     private Integer status;
     private Integer parentId;
+    private Long supportRefTypeId;
+    private Long excludeSupportRefTypeId;
 
     public Specification<Category> getCriteria() {
         return (root, query, cb) -> {
@@ -36,6 +41,25 @@ public class CategoryCriteria implements Serializable {
             if (getParentId() != null) {
                 predicates.add(cb.equal(root.get("parent").get("id"), getParentId()));
             }
+            if (getSupportRefTypeId() != null) {
+                Subquery<Long> subquery = query.subquery(Long.class);
+                Root<SupportRefTypeCategory> subRoot = subquery.from(SupportRefTypeCategory.class);
+
+                subquery.select(subRoot.get("category").get("id"))
+                        .where(cb.equal(subRoot.get("refType").get("id"), getSupportRefTypeId()));
+
+                predicates.add(cb.in(root.get("id")).value(subquery));
+            }
+            if (getExcludeSupportRefTypeId() != null) {
+                Subquery<Long> excludeSubquery = query.subquery(Long.class);
+                Root<SupportRefTypeCategory> excludeSubRoot = excludeSubquery.from(SupportRefTypeCategory.class);
+
+                excludeSubquery.select(excludeSubRoot.get("category").get("id"))
+                        .where(cb.equal(excludeSubRoot.get("refType").get("id"), getExcludeSupportRefTypeId()));
+
+                predicates.add(cb.not(root.get("id").in(excludeSubquery)));
+            }
+
             return cb.and(predicates.toArray(new Predicate[0]));
         };
     }

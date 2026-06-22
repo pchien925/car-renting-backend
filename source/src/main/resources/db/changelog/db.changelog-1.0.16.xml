@@ -1,0 +1,375 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260622-001-create-support-ref-type">
+        <createTable tableName="db_base_support_ref_type">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="entity_name" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="display_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="INT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet author="base" id="20260622-002-create-support-ref-type-category">
+        <createTable tableName="db_base_support_ref_type_category">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="category_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ref_type_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="INT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="db_base_support_ref_type_category"
+                                 baseColumnNames="category_id"
+                                 referencedTableName="db_base_category"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_support_ref_type_category_category"
+                                 onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="db_base_support_ref_type_category"
+                                 baseColumnNames="ref_type_id"
+                                 referencedTableName="db_base_support_ref_type"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_support_ref_type_category_ref_type"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet author="base" id="20260622-003-create-support-ticket">
+        <createTable tableName="db_base_support_ticket">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="state" type="INT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category_id" type="BIGINT"/>
+            <column name="ref_type_id" type="BIGINT"/>
+            <column name="ref_id" type="BIGINT"/>
+            <column name="creator_user_id" type="BIGINT"/>
+            <column name="assigned_staff_id" type="BIGINT"/>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="INT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="db_base_support_ticket"
+                                 baseColumnNames="category_id"
+                                 referencedTableName="db_base_category"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_support_ticket_category"
+                                 onDelete="SET NULL"/>
+        <addForeignKeyConstraint baseTableName="db_base_support_ticket"
+                                 baseColumnNames="ref_type_id"
+                                 referencedTableName="db_base_support_ref_type"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_support_ticket_ref_type"
+                                 onDelete="SET NULL"/>
+        <addForeignKeyConstraint baseTableName="db_base_support_ticket"
+                                 baseColumnNames="creator_user_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_support_ticket_creator_user"
+                                 onDelete="SET NULL"/>
+        <addForeignKeyConstraint baseTableName="db_base_support_ticket"
+                                 baseColumnNames="assigned_staff_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_support_ticket_assigned_staff"
+                                 onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet author="base" id="20260622-004-permissions">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000129"/>
+            <column name="name" value="Create support ref type"/>
+            <column name="action" value="/v1/support-ref-type/create"/>
+            <column name="description" value="Create support ref type"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="SRT_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000130"/>
+            <column name="name" value="View support ref type"/>
+            <column name="action" value="/v1/support-ref-type/get"/>
+            <column name="description" value="View support ref type"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="SRT_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000131"/>
+            <column name="name" value="Update support ref type"/>
+            <column name="action" value="/v1/support-ref-type/update"/>
+            <column name="description" value="Update support ref type"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="SRT_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000132"/>
+            <column name="name" value="Delete support ref type"/>
+            <column name="action" value="/v1/support-ref-type/delete"/>
+            <column name="description" value="Delete support ref type"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="SRT_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000133"/>
+            <column name="name" value="List support ref type"/>
+            <column name="action" value="/v1/support-ref-type/list"/>
+            <column name="description" value="List support ref type"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="SRT_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260622-006-permissions">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000134"/>
+            <column name="name" value="Create support ref type category"/>
+            <column name="action" value="/v1/support-ref-type-category/create"/>
+            <column name="description" value="Create support ref type category"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="SRTC_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000135"/>
+            <column name="name" value="Delete support ref type category"/>
+            <column name="action" value="/v1/support-ref-type-category/delete"/>
+            <column name="description" value="Delete support ref type category"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="SRTC_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260622-007-role-permissions">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000134"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000135"/></insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260622-005-role-permissions">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000129"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000130"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000131"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000132"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000133"/></insert>
+    </changeSet>
+
+    <!-- ========== SUPPORT TICKET PERMISSIONS ========== -->
+    <changeSet author="base" id="20260622-008-support-ticket-permissions">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000136"/>
+            <column name="name" value="Create support ticket"/>
+            <column name="action" value="/v1/support-tickets/create"/>
+            <column name="description" value="Create support ticket"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ST_C"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000137"/>
+            <column name="name" value="Update support ticket"/>
+            <column name="action" value="/v1/support-tickets/update"/>
+            <column name="description" value="Update support ticket"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ST_U"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000138"/>
+            <column name="name" value="Assign support ticket"/>
+            <column name="action" value="/v1/support-tickets/assign"/>
+            <column name="description" value="Assign support ticket to staff"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ST_AS"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000139"/>
+            <column name="name" value="Close support ticket"/>
+            <column name="action" value="/v1/support-tickets/close"/>
+            <column name="description" value="Close support ticket"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ST_CL"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000140"/>
+            <column name="name" value="View support ticket"/>
+            <column name="action" value="/v1/support-tickets/get"/>
+            <column name="description" value="View support ticket"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ST_V"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000141"/>
+            <column name="name" value="List support ticket"/>
+            <column name="action" value="/v1/support-tickets/list"/>
+            <column name="description" value="List support ticket"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ST_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="8911540000000142"/>
+            <column name="name" value="Delete support ticket"/>
+            <column name="action" value="/v1/support-tickets/delete"/>
+            <column name="description" value="Delete support ticket"/>
+            <column name="name_group" value="Support"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="p_code" value="ST_D"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-22T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-22T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260622-009-role-permissions">
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000136"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000137"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000138"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000139"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000140"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000141"/></insert>
+        <insert tableName="db_base_role_permission"><column name="role_id" valueNumeric="15"/><column name="permission_id" valueNumeric="8911540000000142"/></insert>
+    </changeSet>
+
+</databaseChangeLog>

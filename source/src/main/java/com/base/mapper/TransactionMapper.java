@@ -31,6 +31,7 @@ public interface TransactionMapper {
     @Mapping(source = "responseCode", target = "gatewayResponseCode")
     @Mapping(source = "gatewayOrderInfo", target = "gatewayOrderInfo")
     @Mapping(source = "expiredAt", target = "expiredAt")
+    @Mapping(source = "createdDate", target = "createdAt")
     TransactionDto toDto(Transaction entity);
 
     @IterableMapping(elementTargetType = TransactionDto.class, qualifiedByName = "toDto")
