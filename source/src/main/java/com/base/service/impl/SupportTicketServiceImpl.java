@@ -17,6 +17,7 @@ import com.base.repository.SupportRefTypeCategoryRepository;
 import com.base.repository.SupportRefTypeRepository;
 import com.base.repository.SupportTicketRepository;
 import com.base.repository.UserRepository;
+import com.base.request.supportTicket.AssignSupportTicketRequest;
 import com.base.request.supportTicket.CreateSupportTicketRequest;
 import com.base.request.supportTicket.UpdateSupportTicketRequest;
 import com.base.service.ABasicService;
@@ -119,8 +120,8 @@ public class SupportTicketServiceImpl extends ABasicService implements SupportTi
 
     @Override
     @Transactional
-    public SupportTicketDto assign(Long id) {
-        SupportTicket ticket = supportTicketRepository.findById(id)
+    public SupportTicketDto assign(AssignSupportTicketRequest request) {
+        SupportTicket ticket = supportTicketRepository.findById(request.getId())
                 .orElseThrow(() -> new NotFoundException("Support ticket not found",
                         ErrorCode.SUPPORT_TICKET_ERROR_NOT_FOUND));
 
@@ -141,7 +142,23 @@ public class SupportTicketServiceImpl extends ABasicService implements SupportTi
                     ErrorCode.SUPPORT_TICKET_ERROR_PERMISSION_DENIED);
         }
 
-        ticket.setAssignedStaff(currentUser);
+        User assignedStaff;
+        if (isAdmin() || isSuperAdmin()) {
+            // Admin/SuperAdmin: assign to the specified staff
+            assignedStaff = userRepository.findById(request.getAssignedStaffId())
+                    .orElseThrow(() -> new NotFoundException("Assigned staff not found",
+                            ErrorCode.USER_ERROR_NOT_FOUND));
+
+            if (!BaseConstant.USER_KIND_STAFF.equals(assignedStaff.getKind())) {
+                throw new BadRequestException("Assigned user is not a staff member",
+                        ErrorCode.SUPPORT_TICKET_ERROR_PERMISSION_DENIED);
+            }
+        } else {
+            // Staff: self-assign
+            assignedStaff = currentUser;
+        }
+
+        ticket.setAssignedStaff(assignedStaff);
         ticket.setState(BaseConstant.SUPPORT_TICKET_STATE_IN_PROGRESS);
 
         return supportTicketMapper.fromEntityToSupportTicketDto(

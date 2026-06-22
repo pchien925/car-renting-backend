@@ -4,6 +4,7 @@ import com.base.dto.ApiResponse;
 import com.base.dto.ResponseListDto;
 import com.base.dto.supportTicket.SupportTicketDto;
 import com.base.model.criteria.SupportTicketCriteria;
+import com.base.request.supportTicket.AssignSupportTicketRequest;
 import com.base.request.supportTicket.CreateSupportTicketRequest;
 import com.base.request.supportTicket.TicketIdRequest;
 import com.base.request.supportTicket.UpdateSupportTicketRequest;
@@ -38,8 +39,8 @@ public class SupportTicketController extends ABasicController {
 
     @PutMapping(value = "/assign", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('ST_AS')")
-    public ApiResponse<SupportTicketDto> assign(@Valid @RequestBody TicketIdRequest request) {
-        return makeSuccessResponse(supportTicketService.assign(request.getId()), "Assign support ticket successfully");
+    public ApiResponse<SupportTicketDto> assign(@Valid @RequestBody AssignSupportTicketRequest request) {
+        return makeSuccessResponse(supportTicketService.assign(request), "Assign support ticket successfully");
     }
 
     @PutMapping(value = "/close", produces = MediaType.APPLICATION_JSON_VALUE)

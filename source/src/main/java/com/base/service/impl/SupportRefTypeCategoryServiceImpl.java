@@ -55,6 +55,17 @@ public class SupportRefTypeCategoryServiceImpl extends ABasicService implements 
 
     @Override
     @Transactional
+    public void deleteByCategoryIdAndRefTypeId(Long categoryId, Long refTypeId) {
+        int deletedRows = supportRefTypeCategoryRepository.deleteByCategoryIdAndRefTypeId(categoryId, refTypeId);
+
+        if (deletedRows == 0) {
+            throw new NotFoundException("Support ref type category not found for given IDs",
+                    ErrorCode.SUPPORT_REF_TYPE_CATEGORY_ERROR_NOT_FOUND);
+        }
+    }
+
+    @Override
+    @Transactional
     public void delete(Long id) {
         SupportRefTypeCategory supportRefTypeCategory = supportRefTypeCategoryRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Support ref type category not found", ErrorCode.SUPPORT_REF_TYPE_CATEGORY_ERROR_NOT_FOUND));

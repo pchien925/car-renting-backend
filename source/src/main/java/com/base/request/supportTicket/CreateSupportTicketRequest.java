@@ -13,7 +13,6 @@ public class CreateSupportTicketRequest {
 
     private String description;
 
-    @NotNull(message = "Category id cannot be empty")
     private Long categoryId;
 
     private Long refTypeId;

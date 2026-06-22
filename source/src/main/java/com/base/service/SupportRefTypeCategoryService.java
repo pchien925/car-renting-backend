@@ -6,5 +6,7 @@ import com.base.request.supportRefTypeCategory.CreateSupportRefTypeCategoryReque
 public interface SupportRefTypeCategoryService {
     SupportRefTypeCategoryDto create(CreateSupportRefTypeCategoryRequest request);
 
+    void deleteByCategoryIdAndRefTypeId(Long categoryId, Long refTypeId);
+
     void delete(Long id);
 }

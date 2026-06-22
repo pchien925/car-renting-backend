@@ -3,6 +3,7 @@ package com.base.service;
 import com.base.dto.ResponseListDto;
 import com.base.dto.supportTicket.SupportTicketDto;
 import com.base.model.criteria.SupportTicketCriteria;
+import com.base.request.supportTicket.AssignSupportTicketRequest;
 import com.base.request.supportTicket.CreateSupportTicketRequest;
 import com.base.request.supportTicket.UpdateSupportTicketRequest;
 import org.springframework.data.domain.Pageable;
@@ -14,7 +15,7 @@ public interface SupportTicketService {
 
     SupportTicketDto update(UpdateSupportTicketRequest request);
 
-    SupportTicketDto assign(Long id);
+    SupportTicketDto assign(AssignSupportTicketRequest request);
 
     SupportTicketDto close(Long id);
 

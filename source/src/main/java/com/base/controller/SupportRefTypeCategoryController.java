@@ -22,6 +22,16 @@ public class SupportRefTypeCategoryController extends ABasicController {
         return makeSuccessResponse(supportRefTypeCategoryService.create(request), "Create support ref type category successfully");
     }
 
+    @DeleteMapping(value = "/delete-by-composite", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('SRTC_D')")
+    public ApiResponse<String> deleteByComposite(
+            @RequestParam("categoryId") Long categoryId,
+            @RequestParam("refTypeId") Long refTypeId) {
+
+        supportRefTypeCategoryService.deleteByCategoryIdAndRefTypeId(categoryId, refTypeId);
+        return makeSuccessResponse("Delete support ref type category successfully");
+    }
+
     @DeleteMapping(value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('SRTC_D')")
     public ApiResponse<String> delete(@PathVariable("id") Long id) {
