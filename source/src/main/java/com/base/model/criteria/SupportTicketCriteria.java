@@ -1,5 +1,6 @@
 package com.base.model.criteria;
 
+import com.base.constant.BaseConstant;
 import com.base.model.SupportTicket;
 import jakarta.persistence.criteria.Predicate;
 import lombok.Getter;
@@ -27,9 +28,25 @@ public class SupportTicketCriteria implements Serializable {
     private Date createdDateFrom;
     private Date createdDateTo;
 
+    private Boolean isStaff;
+
     public Specification<SupportTicket> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (Boolean.TRUE.equals(getIsStaff()) && getAssignedStaffId() != null) {
+
+                Predicate openAndUnassigned = cb.and(
+                        cb.equal(root.get("state"), BaseConstant.SUPPORT_TICKET_STATE_OPEN),
+                        cb.isNull(root.get("assignedStaff"))
+                );
+
+                Predicate assignedToMe = cb.equal(root.get("assignedStaff").get("id"), getAssignedStaffId());
+
+                predicates.add(cb.or(openAndUnassigned, assignedToMe));
+            } else if (getAssignedStaffId() != null) {
+                predicates.add(cb.equal(root.get("assignedStaff").get("id"), getAssignedStaffId()));
+            }
 
             if (getId() != null) {
                 predicates.add(cb.equal(root.get("id"), getId()));
@@ -48,9 +65,6 @@ public class SupportTicketCriteria implements Serializable {
             }
             if (getCreatorUserId() != null) {
                 predicates.add(cb.equal(root.get("creatorUser").get("id"), getCreatorUserId()));
-            }
-            if (getAssignedStaffId() != null) {
-                predicates.add(cb.equal(root.get("assignedStaff").get("id"), getAssignedStaffId()));
             }
             if (getCreatedDateFrom() != null) {
                 predicates.add(cb.greaterThanOrEqualTo(root.get("createdDate"), getCreatedDateFrom()));

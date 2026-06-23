@@ -202,6 +202,12 @@ public class SupportTicketServiceImpl extends ABasicService implements SupportTi
 
     @Override
     public ResponseListDto<List<SupportTicketDto>> list(SupportTicketCriteria criteria, Pageable pageable) {
+        if (isStaff() && !isAdmin() && !isSuperAdmin()) {
+            User currentUser = getCurrentUserEntity();
+            criteria.setIsStaff(true);
+            criteria.setAssignedStaffId(currentUser.getId());
+        }
+
         Page<SupportTicket> page = supportTicketRepository.findAll(criteria.getCriteria(), pageable);
         return ResponseListDto.<List<SupportTicketDto>>builder()
                 .content(supportTicketMapper.fromEntityToSupportTicketDtoList(page.getContent()))
@@ -230,6 +236,11 @@ public class SupportTicketServiceImpl extends ABasicService implements SupportTi
                 .orElseThrow(() -> new NotFoundException("Support ticket not found",
                         ErrorCode.SUPPORT_TICKET_ERROR_NOT_FOUND));
 
+        if (isAdmin() || isSuperAdmin()) {
+            supportTicketRepository.delete(ticket);
+            return;
+        }
+
         if (!BaseConstant.SUPPORT_TICKET_STATE_OPEN.equals(ticket.getState())) {
             throw new BadRequestException("Only tickets with OPEN state can be deleted",
                     ErrorCode.SUPPORT_TICKET_ERROR_NOT_OPEN);
@@ -241,8 +252,7 @@ public class SupportTicketServiceImpl extends ABasicService implements SupportTi
                     ErrorCode.SUPPORT_TICKET_ERROR_PERMISSION_DENIED);
         }
 
-        ticket.setStatus(BaseConstant.STATUS_DELETE);
-        supportTicketRepository.save(ticket);
+        supportTicketRepository.delete(ticket);
     }
 
     private User getCurrentUserEntity() {

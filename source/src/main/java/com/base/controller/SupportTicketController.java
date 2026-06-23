@@ -66,7 +66,7 @@ public class SupportTicketController extends ABasicController {
         return makeSuccessResponse(supportTicketService.myList(criteria, pageable), "Get my support ticket list successfully");
     }
 
-    @DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @DeleteMapping(value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     @PreAuthorize("hasRole('ST_D')")
     public ApiResponse<String> delete(@PathVariable("id") Long id) {
         supportTicketService.delete(id);
