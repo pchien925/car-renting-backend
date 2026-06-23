@@ -16,5 +16,8 @@ public interface UserIdentificationRepository extends JpaRepository<UserIdentifi
 
     @Query("SELECT ui FROM UserIdentification ui JOIN FETCH ui.user WHERE ui.id = :id")
     Optional<UserIdentification> findByIdWithUser(@Param("id") Long id);
+
+    @Query("SELECT COUNT(ui) FROM UserIdentification ui WHERE ui.state = :state")
+    Long countByState(@Param("state") Integer state);
 }
 

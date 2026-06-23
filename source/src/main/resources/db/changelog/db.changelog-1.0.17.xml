@@ -1,0 +1,81 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260623-001-analytics-permissions">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9900000000000001"/>
+            <column name="name" value="View analytics overview"/>
+            <column name="action" value="/v1/analytics/overview"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="View analytics overview with revenue, commission, users, car stats"/>
+            <column name="name_group" value="Analytics"/>
+            <column name="p_code" value="ANA_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-23T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-23T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9900000000000002"/>
+            <column name="name" value="View revenue charts"/>
+            <column name="action" value="/v1/analytics/charts/revenue"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="View revenue and order volume chart data"/>
+            <column name="name_group" value="Analytics"/>
+            <column name="p_code" value="ANA_CHART_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-23T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-23T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9900000000000003"/>
+            <column name="name" value="View pending actions"/>
+            <column name="action" value="/v1/analytics/dashboard/pending-actions"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="View pending urgent tasks count"/>
+            <column name="name_group" value="Analytics"/>
+            <column name="p_code" value="ANA_DASH_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-06-23T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-06-23T00:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet author="base" id="20260623-002-analytics-role-permissions">
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="9900000000000001"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="9900000000000002"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="15"/>
+            <column name="permission_id" valueNumeric="9900000000000003"/>
+        </insert>
+
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="16"/>
+            <column name="permission_id" valueNumeric="9900000000000001"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="16"/>
+            <column name="permission_id" valueNumeric="9900000000000002"/>
+        </insert>
+        <insert tableName="db_base_role_permission">
+            <column name="role_id" valueNumeric="16"/>
+            <column name="permission_id" valueNumeric="9900000000000003"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
