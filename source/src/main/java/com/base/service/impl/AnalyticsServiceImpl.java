@@ -78,8 +78,14 @@ public class AnalyticsServiceImpl implements AnalyticsService {
     @Override
     public List<RevenueChartPointDto> getRevenueChart(String period, Date startDate, Date endDate) {
         List<Object[]> results;
-        if ("month".equalsIgnoreCase(period)) {
+        if ("MONTH".equalsIgnoreCase(period)) {
             results = bookingRepository.sumRevenueGroupByMonth(
+                    BaseConstant.BOOKING_STATE_COMPLETED, startDate, endDate);
+        } else if ("WEEK".equalsIgnoreCase(period)) {
+            results = bookingRepository.sumRevenueGroupByWeek(
+                    BaseConstant.BOOKING_STATE_COMPLETED, startDate, endDate);
+        } else if ("YEAR".equalsIgnoreCase(period)) {
+            results = bookingRepository.sumRevenueGroupByYear(
                     BaseConstant.BOOKING_STATE_COMPLETED, startDate, endDate);
         } else {
             results = bookingRepository.sumRevenueGroupByDay(

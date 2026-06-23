@@ -98,6 +98,30 @@ public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpec
             @Param("startDate") Date startDate,
             @Param("endDate") Date endDate);
 
+    @Query("SELECT FUNCTION('DATE_FORMAT', b.createdDate, '%x-W%v') AS week, " +
+            "COALESCE(SUM(b.totalAmount), 0), COUNT(b) " +
+            "FROM Booking b " +
+            "WHERE b.state = :completedState " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY FUNCTION('DATE_FORMAT', b.createdDate, '%x-W%v') " +
+            "ORDER BY week")
+    List<Object[]> sumRevenueGroupByWeek(
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT FUNCTION('DATE_FORMAT', b.createdDate, '%Y') AS year, " +
+            "COALESCE(SUM(b.totalAmount), 0), COUNT(b) " +
+            "FROM Booking b " +
+            "WHERE b.state = :completedState " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY FUNCTION('DATE_FORMAT', b.createdDate, '%Y') " +
+            "ORDER BY year")
+    List<Object[]> sumRevenueGroupByYear(
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
     @Query("SELECT b.state, COUNT(b) FROM Booking b " +
             "WHERE b.status = 1 " +
             "AND b.createdDate BETWEEN :startDate AND :endDate " +
