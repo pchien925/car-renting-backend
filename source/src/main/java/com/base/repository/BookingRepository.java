@@ -145,5 +145,166 @@ public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpec
             @Param("completedState") Integer completedState,
             @Param("startDate") Date startDate,
             @Param("endDate") Date endDate);
+
+    @Query("SELECT COALESCE(SUM(b.totalAmount), 0) FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.state = :completedState " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate")
+    BigDecimal sumRevenueByOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT COUNT(b) FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.state = :completedState " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate")
+    Long countCompletedBookingsByOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT COUNT(b) FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate")
+    Long countAllBookingsByOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT FUNCTION('DATE_FORMAT', b.createdDate, '%Y-%m-%d') AS day, " +
+            "COALESCE(SUM(b.totalAmount), 0), COUNT(b) " +
+            "FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.state = :completedState " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY FUNCTION('DATE_FORMAT', b.createdDate, '%Y-%m-%d') " +
+            "ORDER BY day")
+    List<Object[]> sumRevenueGroupByDayForOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT FUNCTION('DATE_FORMAT', b.createdDate, '%Y-%m') AS month, " +
+            "COALESCE(SUM(b.totalAmount), 0), COUNT(b) " +
+            "FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.state = :completedState " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY FUNCTION('DATE_FORMAT', b.createdDate, '%Y-%m') " +
+            "ORDER BY month")
+    List<Object[]> sumRevenueGroupByMonthForOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT FUNCTION('DATE_FORMAT', b.createdDate, '%x-W%v') AS week, " +
+            "COALESCE(SUM(b.totalAmount), 0), COUNT(b) " +
+            "FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.state = :completedState " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY FUNCTION('DATE_FORMAT', b.createdDate, '%x-W%v') " +
+            "ORDER BY week")
+    List<Object[]> sumRevenueGroupByWeekForOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT FUNCTION('DATE_FORMAT', b.createdDate, '%Y') AS year, " +
+            "COALESCE(SUM(b.totalAmount), 0), COUNT(b) " +
+            "FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.state = :completedState " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY FUNCTION('DATE_FORMAT', b.createdDate, '%Y') " +
+            "ORDER BY year")
+    List<Object[]> sumRevenueGroupByYearForOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT b.state, COUNT(b) FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY b.state")
+    List<Object[]> countByStateGroupedByOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT b.state, COUNT(b) FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.id = :carId " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY b.state")
+    List<Object[]> countByStateForCar(
+            @Param("carId") Long carId,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT car.id, car.model.brand.name || ' ' || car.model.name, car.plateNumber, " +
+            "COALESCE(SUM(b.totalAmount), 0), COUNT(b), car.ratingAverage, car.ratingCount " +
+            "FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.state = :completedState " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY car.id, car.model.brand.name, car.model.name, car.plateNumber, car.ratingAverage, car.ratingCount " +
+            "ORDER BY SUM(b.totalAmount) DESC")
+    List<Object[]> findTopCarsByRevenueForOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT car.id, car.model.brand.name || ' ' || car.model.name, car.plateNumber, " +
+            "COALESCE(SUM(b.totalAmount), 0), COUNT(b), car.ratingAverage, car.ratingCount " +
+            "FROM Booking b " +
+            "JOIN b.car car " +
+            "WHERE car.owner.id = :ownerId " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate " +
+            "GROUP BY car.id, car.model.brand.name, car.model.name, car.plateNumber, car.ratingAverage, car.ratingCount " +
+            "ORDER BY COUNT(b) DESC")
+    List<Object[]> findTopCarsByBookingsForOwner(
+            @Param("ownerId") Long ownerId,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
+
+    @Query("SELECT COALESCE(SUM(b.totalAmount), 0) FROM Booking b " +
+            "WHERE b.car.id = :carId " +
+            "AND b.state = :completedState " +
+            "AND b.status = 1 " +
+            "AND b.createdDate BETWEEN :startDate AND :endDate")
+    BigDecimal sumRevenueByCarId(
+            @Param("carId") Long carId,
+            @Param("completedState") Integer completedState,
+            @Param("startDate") Date startDate,
+            @Param("endDate") Date endDate);
 }
 

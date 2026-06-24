@@ -50,22 +50,28 @@ public class SupportTicketServiceImpl extends ABasicService implements SupportTi
     public SupportTicketDto create(CreateSupportTicketRequest request) {
         User creatorUser = getCurrentUserEntity();
 
-        Category category = categoryRepository.findById(request.getCategoryId())
-                .orElseThrow(() -> new NotFoundException("Category not found", ErrorCode.CATEGORY_ERROR_NOT_FOUND));
+        Category category = null;
+        if (request.getCategoryId() != null) {
+            category = categoryRepository.findById(request.getCategoryId())
+                    .orElseThrow(() -> new NotFoundException("Category not found", ErrorCode.CATEGORY_ERROR_NOT_FOUND));
 
-        if (!BaseConstant.CATEGORY_KIND_SUPPORT_TICKET.equals(category.getKind())) {
-            throw new BadRequestException("Category kind must be SUPPORT_TICKET",
-                    ErrorCode.SUPPORT_REF_TYPE_CATEGORY_ERROR_INVALID_CATEGORY_KIND);
+            if (!BaseConstant.CATEGORY_KIND_SUPPORT_TICKET.equals(category.getKind())) {
+                throw new BadRequestException("Category kind must be SUPPORT_TICKET",
+                        ErrorCode.SUPPORT_REF_TYPE_CATEGORY_ERROR_INVALID_CATEGORY_KIND);
+            }
         }
 
         SupportRefType refType = null;
         if (request.getRefTypeId() != null) {
-            // Validate refType exists
             refType = supportRefTypeRepository.findById(request.getRefTypeId())
                     .orElseThrow(() -> new NotFoundException("Support ref type not found",
                             ErrorCode.SUPPORT_REF_TYPE_ERROR_NOT_FOUND));
 
-            // Validate category + refType pair exists in support_ref_type_category
+            if (request.getCategoryId() == null) {
+                throw new BadRequestException("Category ID is required when Reference Type is specified",
+                        ErrorCode.SUPPORT_TICKET_ERROR_INVALID_CATEGORY_REF_TYPE);
+            }
+
             boolean pairExists = supportRefTypeCategoryRepository.existsByCategoryIdAndRefTypeId(
                     request.getCategoryId(), request.getRefTypeId());
             if (!pairExists) {
@@ -73,7 +79,6 @@ public class SupportTicketServiceImpl extends ABasicService implements SupportTi
                         ErrorCode.SUPPORT_TICKET_ERROR_INVALID_CATEGORY_REF_TYPE);
             }
 
-            // Validate refId exists in the target entity (by entityName)
             if (request.getRefId() != null) {
                 validateRefIdExists(refType.getEntityName(), request.getRefId());
             }
