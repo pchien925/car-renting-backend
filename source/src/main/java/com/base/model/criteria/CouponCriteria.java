@@ -1,6 +1,8 @@
 package com.base.model.criteria;
 
+import com.base.constant.BaseConstant;
 import com.base.model.Coupon;
+import com.base.util.DateUtils;
 import jakarta.persistence.criteria.Predicate;
 import lombok.Getter;
 import lombok.Setter;
@@ -8,6 +10,7 @@ import org.springframework.data.jpa.domain.Specification;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 @Getter
@@ -20,6 +23,7 @@ public class CouponCriteria implements Serializable {
     private Long promotionId;
     private Long userId;
     private Boolean isUsed;
+    private Boolean isValid;
     private Integer status;
 
     public Specification<Coupon> getCriteria() {
@@ -42,6 +46,13 @@ public class CouponCriteria implements Serializable {
             }
             if (getStatus() != null) {
                 predicates.add(cb.equal(root.get("status"), getStatus()));
+            }
+            if (getIsValid() != null && getIsValid()) {
+                Date now = DateUtils.todayUTC();
+                predicates.add(cb.isFalse(root.get("isUsed")));
+                predicates.add(cb.equal(root.get("promotion").get("state"), BaseConstant.PROMOTION_STATE_ACTIVE));
+                predicates.add(cb.lessThanOrEqualTo(root.get("promotion").get("startDate"), now));
+                predicates.add(cb.greaterThanOrEqualTo(root.get("promotion").get("endDate"), now));
             }
             return cb.and(predicates.toArray(new Predicate[0]));
         };
