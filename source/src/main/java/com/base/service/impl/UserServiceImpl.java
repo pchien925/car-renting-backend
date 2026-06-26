@@ -6,6 +6,7 @@ import com.base.dto.user.UserDto;
 import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
+import com.base.exception.UnauthorizationException;
 import com.base.mapper.AccountMapper;
 import com.base.mapper.AddressMapper;
 import com.base.mapper.UserMapper;
@@ -137,6 +138,9 @@ public class UserServiceImpl extends ABasicService implements UserService {
 
     @Override
     public ResponseListDto<List<UserDto>> list(UserCriteria criteria, Pageable pageable) {
+        if (BaseConstant.USER_KIND_ADMIN.equals(criteria.getKind()) && !isSuperAdmin()) {
+            throw new UnauthorizationException("Not allowed to list.");
+        }
         Page<User> userPage = userRepository.findAll(criteria.getCriteria(), pageable);
         return ResponseListDto.<List<UserDto>>builder()
                 .content(userMapper.fromEntityToUserDtoList(userPage.getContent()))

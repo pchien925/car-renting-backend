@@ -88,6 +88,7 @@ public class SupportTicketServiceImpl extends ABasicService implements SupportTi
         supportTicket.setState(BaseConstant.SUPPORT_TICKET_STATE_OPEN);
         supportTicket.setCategory(category);
         supportTicket.setRefType(refType);
+        supportTicket.setRefId(request.getRefId());
         supportTicket.setCreatorUser(creatorUser);
         // assigned_staff_id is null by default for OPEN state
 
