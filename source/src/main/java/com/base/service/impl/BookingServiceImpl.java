@@ -256,6 +256,32 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
 
     @Override
     @Transactional
+    public void cancelExpiredBookings() {
+        Calendar cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+        cal.add(Calendar.MINUTE, -15);
+        Date threshold = cal.getTime();
+
+        List<Booking> expiredBookings = bookingRepository.findExpiredUnpaidBookings(
+                BaseConstant.BOOKING_PAYMENT_STATUS_UNPAID,
+                BaseConstant.BOOKING_STATE_PENDING,
+                threshold,
+                BaseConstant.STATUS_ACTIVE
+        );
+
+        for (Booking booking : expiredBookings) {
+            booking.setState(BaseConstant.BOOKING_STATE_CANCELLED);
+            bookingRepository.save(booking);
+
+            BookingHistory history = new BookingHistory();
+            history.setBooking(booking);
+            history.setState(BaseConstant.BOOKING_STATE_CANCELLED);
+            history.setReason("Tự động hủy do quá hạn thanh toán");
+            bookingHistoryRepository.save(history);
+        }
+    }
+
+    @Override
+    @Transactional
     public BookingDto confirm(BookingActionRequest request) {
         Booking booking = getBookingOrThrow(request.getId());
         ensureOwnerAction(booking);

@@ -37,5 +37,7 @@ public interface BookingService {
     BookingDto complete(CompleteBookingRequest request);
 
     CalculatePriceDto calculatePrice(CalculatePriceRequest request);
+
+    void cancelExpiredBookings();
 }
 

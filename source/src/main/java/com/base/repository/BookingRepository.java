@@ -50,6 +50,15 @@ public interface BookingRepository extends JpaRepository<Booking, Long>, JpaSpec
 
     List<Booking> findByPaymentStatusAndState(Integer paymentStatus, Integer state);
 
+    @Query("SELECT b FROM Booking b WHERE b.paymentStatus = :unpaid " +
+            "AND b.state = :pending " +
+            "AND b.createdDate < :threshold " +
+            "AND b.status = :active")
+    List<Booking> findExpiredUnpaidBookings(@Param("unpaid") Integer unpaid,
+                                            @Param("pending") Integer pending,
+                                            @Param("threshold") Date threshold,
+                                            @Param("active") Integer active);
+
     @Query("SELECT COALESCE(SUM(b.totalAmount), 0) FROM Booking b " +
             "WHERE b.state = :completedState " +
             "AND b.createdDate BETWEEN :startDate AND :endDate")
