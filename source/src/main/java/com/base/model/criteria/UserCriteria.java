@@ -19,6 +19,7 @@ import java.util.List;
 public class UserCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private String fullName;
     private String phone;
     private Integer kind;
@@ -32,6 +33,10 @@ public class UserCriteria implements Serializable {
     public Specification<User> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
 
             Join<User, Account> accountJoin = root.join("account", JoinType.INNER);
 

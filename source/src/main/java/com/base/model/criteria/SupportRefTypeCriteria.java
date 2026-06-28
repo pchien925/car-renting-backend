@@ -16,6 +16,7 @@ import java.util.List;
 public class SupportRefTypeCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private String entityName;
     private String displayName;
     private Integer status;
@@ -23,6 +24,9 @@ public class SupportRefTypeCriteria implements Serializable {
     public Specification<SupportRefType> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
             if (StringUtils.hasText(getEntityName())) {
                 predicates.add(cb.like(cb.lower(root.get("entityName")), "%" + getEntityName().toLowerCase() + "%"));
             }

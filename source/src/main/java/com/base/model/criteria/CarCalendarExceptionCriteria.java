@@ -17,6 +17,7 @@ import java.util.List;
 public class CarCalendarExceptionCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private Long carId;
     private Date startDateFrom;
     private Date endDateTo;
@@ -25,6 +26,10 @@ public class CarCalendarExceptionCriteria implements Serializable {
     public Specification<CarCalendarException> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
 
             if (getCarId() != null) {
                 predicates.add(cb.equal(root.get("car").get("id"), getCarId()));

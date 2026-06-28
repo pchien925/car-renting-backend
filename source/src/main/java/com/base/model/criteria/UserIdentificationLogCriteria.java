@@ -15,6 +15,7 @@ import java.util.List;
 public class UserIdentificationLogCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private Long licenseId;
     private Long changeById;
     private Integer state;
@@ -23,6 +24,9 @@ public class UserIdentificationLogCriteria implements Serializable {
     public Specification<UserIdentificationLog> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
             if (getLicenseId() != null) {
                 predicates.add(cb.equal(root.get("userIdentification").get("id"), getLicenseId()));
             }

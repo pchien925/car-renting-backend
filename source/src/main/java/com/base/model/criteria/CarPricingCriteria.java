@@ -15,6 +15,7 @@ import java.util.List;
 public class CarPricingCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private Long carId;
     private Boolean isDefault;
     private Integer status;
@@ -22,6 +23,10 @@ public class CarPricingCriteria implements Serializable {
     public Specification<CarPricing> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
 
             if (getCarId() != null) {
                 predicates.add(cb.equal(root.get("car").get("id"), getCarId()));

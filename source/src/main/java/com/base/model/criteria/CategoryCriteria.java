@@ -19,6 +19,7 @@ import java.util.List;
 public class CategoryCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private String name;
     private Integer kind;
     private Integer status;
@@ -29,6 +30,9 @@ public class CategoryCriteria implements Serializable {
     public Specification<Category> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
             if (StringUtils.hasText(getName())) {
                 predicates.add(cb.like(cb.lower(root.get("name")), "%" + getName().toLowerCase() + "%"));
             }

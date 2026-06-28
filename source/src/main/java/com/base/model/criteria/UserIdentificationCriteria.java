@@ -16,6 +16,7 @@ import java.util.List;
 public class UserIdentificationCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private String number;
     private Integer type;
     private String fullName;
@@ -26,6 +27,9 @@ public class UserIdentificationCriteria implements Serializable {
     public Specification<UserIdentification> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
             if (StringUtils.hasText(getNumber())) {
                 predicates.add(cb.like(cb.lower(root.get("number")), "%" + getNumber().toLowerCase() + "%"));
             }

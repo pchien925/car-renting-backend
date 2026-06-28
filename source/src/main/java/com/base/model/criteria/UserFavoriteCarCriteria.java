@@ -19,6 +19,7 @@ public class UserFavoriteCarCriteria implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private Long userId;
     private Long carId;
     private Integer status;
@@ -28,6 +29,10 @@ public class UserFavoriteCarCriteria implements Serializable {
     public Specification<UserFavoriteCar> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
 
             if (getUserId() != null) {
                 predicates.add(cb.equal(root.get("user").get("id"), getUserId()));

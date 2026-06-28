@@ -19,6 +19,7 @@ import java.util.Objects;
 @Getter
 @Setter
 public class UserVerificationCriteria implements Serializable {
+    private Long id;
     private String fullName;
     private String phone;
     private Integer state;
@@ -27,6 +28,10 @@ public class UserVerificationCriteria implements Serializable {
     public Specification<User> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (id != null) {
+                predicates.add(cb.equal(root.get("id"), id));
+            }
 
             Join<User, UserIdentification> uiJoin = root.join("identifications", JoinType.INNER);
 

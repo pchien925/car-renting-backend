@@ -18,6 +18,7 @@ public class ReviewCriteria implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private Long bookingId;
     private Long carId;
     private Long ownerId;
@@ -30,6 +31,10 @@ public class ReviewCriteria implements Serializable {
     public Specification<Review> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (id != null) {
+                predicates.add(cb.equal(root.get("id"), id));
+            }
 
             if (bookingId != null) {
                 predicates.add(cb.equal(root.get("booking").get("id"), bookingId));

@@ -11,6 +11,7 @@ import java.util.List;
 @Data
 public class TransactionCriteria {
 
+    private Long id;
     private Long bookingId;
     private Integer status;
     private Integer type;
@@ -20,6 +21,10 @@ public class TransactionCriteria {
     public Specification<Transaction> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (id != null) {
+                predicates.add(cb.equal(root.get("id"), id));
+            }
 
             if (bookingId != null) {
                 predicates.add(cb.equal(root.get("booking").get("id"), bookingId));

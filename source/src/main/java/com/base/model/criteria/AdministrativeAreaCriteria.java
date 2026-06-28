@@ -16,6 +16,7 @@ import java.util.List;
 public class AdministrativeAreaCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private String name;
     private String code;
     private Long parentId;
@@ -25,6 +26,9 @@ public class AdministrativeAreaCriteria implements Serializable {
     public Specification<AdministrativeArea> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
             if (StringUtils.hasText(getName())) {
                 predicates.add(cb.like(cb.lower(root.get("name")), "%" + getName().toLowerCase() + "%"));
             }

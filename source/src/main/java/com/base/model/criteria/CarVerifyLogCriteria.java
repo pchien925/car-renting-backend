@@ -15,6 +15,7 @@ import java.util.List;
 public class CarVerifyLogCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private Long carId;
     private Long changeById;
     private Integer state;
@@ -23,6 +24,10 @@ public class CarVerifyLogCriteria implements Serializable {
     public Specification<CarVerifyLog> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
 
             if (getCarId() != null) {
                 predicates.add(cb.equal(root.get("car").get("id"), getCarId()));

@@ -16,6 +16,7 @@ import java.util.List;
 public class CarModelCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private String name;
     private Integer seatCount;
     private Long brandId;
@@ -24,6 +25,9 @@ public class CarModelCriteria implements Serializable {
     public Specification<CarModel> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
             if (StringUtils.hasText(getName())) {
                 predicates.add(cb.like(cb.lower(root.get("name")), "%" + getName().toLowerCase() + "%"));
             }

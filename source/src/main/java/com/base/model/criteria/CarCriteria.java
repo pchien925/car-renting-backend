@@ -26,6 +26,7 @@ public class CarCriteria implements Serializable {
     private static final long serialVersionUID = 1L;
 
     // ── Existing ──────────────────────────────────────────────────────────────
+    private Long id;
     private String plateNumber;
     private String color;
     private Integer fuelType;
@@ -77,6 +78,10 @@ public class CarCriteria implements Serializable {
 
             assert query != null;
             query.distinct(true);
+
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
 
             // ── Thông tin cơ bản ──────────────────────────────────────────────
             if (StringUtils.hasText(getPlateNumber())) {

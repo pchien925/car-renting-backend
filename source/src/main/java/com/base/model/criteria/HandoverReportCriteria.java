@@ -17,6 +17,7 @@ public class HandoverReportCriteria implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    private Long id;
     private Long bookingId;
     private Integer reportType;  // 1: PICK_UP, 2: RETURN
     private Integer status;
@@ -27,6 +28,10 @@ public class HandoverReportCriteria implements Serializable {
     public Specification<HandoverReport> getCriteria() {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
+
+            if (getId() != null) {
+                predicates.add(cb.equal(root.get("id"), getId()));
+            }
 
             if (getBookingId() != null) {
                 predicates.add(cb.equal(root.get("booking").get("id"), getBookingId()));
