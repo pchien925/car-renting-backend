@@ -18,7 +18,7 @@ public interface SupportTicketMapper {
     @Mapping(source = "description", target = "description")
     @Mapping(source = "state", target = "state")
     @Mapping(source = "category", target = "category", qualifiedByName = "fromEntityToCategoryDto")
-    @Mapping(source = "refType", target = "refType", qualifiedByName = "fromEntityToSimpleSupportRefTypeDto")
+    @Mapping(source = "refType", target = "refType", qualifiedByName = "fromEntityToSupportRefTypeDto")
     @Mapping(source = "refId", target = "refId")
     @Mapping(source = "creatorUser", target = "creatorUser", qualifiedByName = "fromUserToPublicDto")
     @Mapping(source = "assignedStaff", target = "assignedStaff", qualifiedByName = "fromUserToPublicDto")
