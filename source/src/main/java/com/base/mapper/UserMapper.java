@@ -15,6 +15,8 @@ import java.util.List;
 public interface UserMapper {
     @Mapping(source = "id", target = "id")
     @Mapping(source = "fullName", target = "fullName")
+    @Mapping(source = "account.username", target = "username")
+    @Mapping(source = "account.email", target = "email")
     @Mapping(source = "phone", target = "phone")
     @Mapping(source = "avatarUrl", target = "avatarUrl")
     @Mapping(source = "kind", target = "kind")
