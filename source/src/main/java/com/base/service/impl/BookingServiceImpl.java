@@ -98,6 +98,7 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         booking.setStartDate(startDate);
         booking.setEndDate(endDate);
         booking.setCar(car);
+        booking.setOwner(car.getOwner());
         booking.setRenter(getCurrentSessionUser());
         booking.setState(BaseConstant.BOOKING_STATE_PENDING);
         booking.setPaymentStatus(BaseConstant.BOOKING_PAYMENT_STATUS_UNPAID);

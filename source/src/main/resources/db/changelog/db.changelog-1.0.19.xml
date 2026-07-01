@@ -1,0 +1,16 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="add-owner-id-to-booking">
+        <addColumn tableName="db_base_booking">
+            <column name="owner_id" type="BIGINT"/>
+        </addColumn>
+        <addForeignKeyConstraint baseTableName="db_base_booking"
+                                 baseColumnNames="owner_id"
+                                 referencedTableName="db_base_user"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_booking_owner"/>
+    </changeSet>
+</databaseChangeLog>

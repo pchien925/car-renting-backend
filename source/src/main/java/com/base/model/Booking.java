@@ -63,5 +63,8 @@ public class Booking extends Auditable<String>{
     @JoinColumn(name = "car_id")
     Car car;
 
+    @ManyToOne
+    @JoinColumn(name = "owner_id")
+    User owner;
 
 }
