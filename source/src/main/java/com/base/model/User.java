@@ -43,6 +43,10 @@ public class User extends Auditable<String>{
     @Column(name = "rating_count")
     private Integer ratingCount = 0;
 
+    @ColumnDefault("0")
+    @Column(name = "total_booking")
+    private Integer totalBooking = 0;
+
     @ColumnDefault("{\"1\":0,\"2\":0,\"3\":0,\"4\":0,\"5\":0}")
     @Column(name = "rating_distribution", columnDefinition = "VARCHAR(255)")
     private String ratingDistribution = "{\"1\":0,\"2\":0,\"3\":0,\"4\":0,\"5\":0}";

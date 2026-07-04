@@ -23,6 +23,7 @@ public interface UserMapper {
     @Mapping(source = "ratingAverage", target = "ratingAverage")
     @Mapping(source = "ratingCount", target = "ratingCount")
     @Mapping(source = "ratingDistribution", target = "ratingDistribution")
+    @Mapping(source = "totalBooking", target = "totalBooking")
     @BeanMapping(ignoreByDefault = true)
     @Named("fromUserToPublicDto")
     UserDto fromUserToPublicDto(User user);
@@ -43,6 +44,7 @@ public interface UserMapper {
     @Mapping(source = "ratingAverage", target = "ratingAverage")
     @Mapping(source = "ratingCount", target = "ratingCount")
     @Mapping(source = "ratingDistribution", target = "ratingDistribution")
+    @Mapping(source = "totalBooking", target = "totalBooking")
     @BeanMapping(ignoreByDefault = true)
     @Named("fromUserToSimpleDto")
     UserDto fromUserToSimpleDto(User user);
@@ -63,6 +65,7 @@ public interface UserMapper {
     @Mapping(source = "ratingAverage", target = "ratingAverage")
     @Mapping(source = "ratingCount", target = "ratingCount")
     @Mapping(source = "ratingDistribution", target = "ratingDistribution")
+    @Mapping(source = "totalBooking", target = "totalBooking")
     @Mapping(source = "account.role", target = "role", qualifiedByName = "fromEntityToRoleDto")
     @BeanMapping(ignoreByDefault = true)
     @Named("fromUserToDto")
@@ -118,6 +121,7 @@ public interface UserMapper {
     @Mapping(source = "ratingAverage", target = "ratingAverage")
     @Mapping(source = "ratingCount", target = "ratingCount")
     @Mapping(source = "ratingDistribution", target = "ratingDistribution")
+    @Mapping(source = "totalBooking", target = "totalBooking")
     @Mapping(source = "account.role", target = "role", qualifiedByName = "fromEntityToDetailRoleDto")
     @BeanMapping(ignoreByDefault = true)
     @Named("fromUserToDetailDto")

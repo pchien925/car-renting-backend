@@ -150,7 +150,7 @@ public class CarCriteria implements Serializable {
                 // ── Tìm theo bán kính (Bounding Box) ──────────────────────────
                 // Dùng xấp xỉ bounding box: nhanh, không cần hàm DB đặc biệt.
                 // Sai số chấp nhận được ở khoảng cách < 50km.
-                if (getLat() != null && getLon() != null && getMaxDistanceKm() != null) {
+                if (getLat() != null && getLon() != null && getMaxDistanceKm() != null && getMaxDistanceKm() > 0) {
                     double km       = getMaxDistanceKm();
                     double centerLat = getLat().doubleValue();
                     double centerLon = getLon().doubleValue();

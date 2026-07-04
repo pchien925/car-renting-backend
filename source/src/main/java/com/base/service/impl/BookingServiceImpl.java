@@ -320,6 +320,10 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         booking.setState(BaseConstant.BOOKING_STATE_COMPLETED);
         booking.setPaymentStatus(BaseConstant.BOOKING_PAYMENT_STATUS_FULLY_PAID);
 
+        User owner = booking.getOwner();
+        owner.setTotalBooking(owner.getTotalBooking() == null ? 1 : owner.getTotalBooking() + 1);
+        userRepository.save(owner);
+
         Booking saved = bookingRepository.save(booking);
         String reason = (request.getReason() != null) ? request.getReason() : "Thanh toán xong";
         createHistory(saved, String.format(BaseConstant.MSG_HISTORY_COMPLETE, extra, reason), saved.getState());

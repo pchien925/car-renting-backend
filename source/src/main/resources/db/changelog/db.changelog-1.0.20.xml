@@ -1,0 +1,24 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="add-total-booking-to-user">
+        <addColumn tableName="db_base_user">
+            <column name="total_booking" type="INT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+
+        <sql>
+            UPDATE db_base_user u
+            SET u.total_booking = (
+                SELECT COUNT(*)
+                FROM db_base_booking b
+                WHERE b.owner_id = u.id
+                  AND b.state = 5
+                  AND b.status = 1
+            )
+        </sql>
+    </changeSet>
+</databaseChangeLog>

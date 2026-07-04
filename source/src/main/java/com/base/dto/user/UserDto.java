@@ -31,6 +31,7 @@ public class UserDto {
     private Double ratingAverage;
     private Integer ratingCount;
     private String ratingDistribution;
+    private Integer totalBooking;
 
     private Integer status;
 }
