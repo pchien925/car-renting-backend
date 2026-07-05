@@ -30,7 +30,7 @@ public class HandoverFee extends Auditable<String> {
     @JoinColumn(name = "report_id", nullable = false)
     HandoverReport report;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "category_id")
     Category category;
 }

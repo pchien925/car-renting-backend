@@ -5,6 +5,7 @@ import com.base.dto.HandoverReportDto;
 import com.base.dto.ResponseListDto;
 import com.base.dto.booking.BookingDto;
 import com.base.dto.booking.CalculatePriceDto;
+import com.base.dto.booking.CalculateRemainingDto;
 import com.base.dto.bookingHistory.BookingHistoryDto;
 import com.base.exception.BadRequestException;
 import com.base.exception.ErrorCode;
@@ -54,6 +55,7 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
     private final TransactionRepository transactionRepository;
     private final CouponRepository couponRepository;
     private final SettingRepository settingRepository;
+    private final HandoverFeeRepository handoverFeeRepository;
     private final BookingMapper bookingMapper;
     private final BookingHistoryMapper bookingHistoryMapper;
     private final HandoverReportMapper handoverReportMapper;
@@ -253,6 +255,47 @@ public class BookingServiceImpl extends ABasicService implements BookingService 
         }
 
         return bookingMapper.fromEntityToDetailDto(saved);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public CalculateRemainingDto calculateRemaining(Long bookingId) {
+        Booking booking = getBookingOrThrow(bookingId);
+
+        BigDecimal totalPaid = transactionRepository.sumAmountByBookingAndStateAndDirection(
+                bookingId,
+                BaseConstant.TRANSACTION_STATE_SUCCESS,
+                BaseConstant.TRANSACTION_DIRECTION_INBOUND);
+
+        BigDecimal additionalFees = handoverFeeRepository.sumFeesByBookingIdAndReportType(
+                bookingId,
+                BaseConstant.REPORT_TYPE_RETURN);
+
+        List<HandoverReport> reports = handoverReportRepository.findByBookingIdWithFees(bookingId);
+        HandoverReport returnReport = reports.stream()
+                .filter(r -> BaseConstant.REPORT_TYPE_RETURN.equals(r.getReportType()))
+                .reduce((first, second) -> second)
+                .orElse(null);
+
+        HandoverReportDto returnReportDto = returnReport != null
+                ? handoverReportMapper.fromEntityToDto(returnReport)
+                : null;
+
+        BigDecimal discount = booking.getDiscountAmount() != null ? booking.getDiscountAmount() : BigDecimal.ZERO;
+        BigDecimal totalAmount = booking.getTotalAmount().subtract(discount).add(additionalFees);
+        BigDecimal remainingAmount = totalAmount.subtract(totalPaid);
+
+        return CalculateRemainingDto.builder()
+                .bookingId(booking.getId())
+                .bookingTotal(booking.getTotalAmount())
+                .discountAmount(discount)
+                .additionalFees(additionalFees)
+                .totalAmount(totalAmount)
+                .totalPaid(totalPaid)
+                .remainingAmount(remainingAmount)
+                .returnHandoverReport(returnReportDto)
+                .paymentStatus(booking.getPaymentStatus())
+                .build();
     }
 
     @Override

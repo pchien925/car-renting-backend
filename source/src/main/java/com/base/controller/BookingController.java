@@ -5,6 +5,7 @@ import com.base.dto.HandoverReportDto;
 import com.base.dto.ResponseListDto;
 import com.base.dto.booking.BookingDto;
 import com.base.dto.booking.CalculatePriceDto;
+import com.base.dto.booking.CalculateRemainingDto;
 import com.base.dto.bookingHistory.BookingHistoryDto;
 import com.base.model.criteria.BookingCriteria;
 import com.base.model.criteria.BookingHistoryCriteria;
@@ -95,6 +96,12 @@ public class BookingController extends ABasicController {
     @PostMapping(value = "/calculate-price", produces = MediaType.APPLICATION_JSON_VALUE)
     public ApiResponse<CalculatePriceDto> calculatePrice(@Valid @RequestBody CalculatePriceRequest request) {
         return makeSuccessResponse(bookingService.calculatePrice(request), "Calculate price successfully");
+    }
+
+    @GetMapping(value = "/calculate-remaining/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasRole('BOOK_R')")
+    public ApiResponse<CalculateRemainingDto> calculateRemaining(@PathVariable("id") Long id) {
+        return makeSuccessResponse(bookingService.calculateRemaining(id), "Calculate remaining amount successfully");
     }
 }
 

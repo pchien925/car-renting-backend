@@ -15,6 +15,8 @@ import com.base.request.booking.CreateBookingRequest;
 import com.base.request.handoverReport.CreateHandoverReportRequest;
 import org.springframework.data.domain.Pageable;
 
+import com.base.dto.booking.CalculateRemainingDto;
+
 import java.util.List;
 
 public interface BookingService {
@@ -37,6 +39,8 @@ public interface BookingService {
     BookingDto complete(CompleteBookingRequest request);
 
     CalculatePriceDto calculatePrice(CalculatePriceRequest request);
+
+    CalculateRemainingDto calculateRemaining(Long bookingId);
 
     void cancelExpiredBookings();
 }

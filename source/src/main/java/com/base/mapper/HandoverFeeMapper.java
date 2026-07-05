@@ -21,7 +21,7 @@ public interface HandoverFeeMapper {
     @Mapping(source = "id", target = "id")
     @Mapping(source = "amount", target = "amount")
     @Mapping(source = "description", target = "description")
-    @Mapping(source = "category", target = "category")
+    @Mapping(source = "category", target = "category", qualifiedByName = "fromEntityToCategoryDto")
     @Mapping(source = "createdDate", target = "createdDate")
     @Named("fromEntityToDto")
     HandoverFeeDto fromEntityToDto(HandoverFee entity);
