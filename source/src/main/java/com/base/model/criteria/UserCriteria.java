@@ -29,6 +29,7 @@ public class UserCriteria implements Serializable {
     private String email;
     private Boolean isSuperAdmin;
     private Integer status;
+    private Integer size;
 
     public Specification<User> getCriteria() {
         return (root, query, cb) -> {

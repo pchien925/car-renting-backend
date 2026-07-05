@@ -20,6 +20,7 @@ public class SupportRefTypeCriteria implements Serializable {
     private String entityName;
     private String displayName;
     private Integer status;
+    private Integer size;
 
     public Specification<SupportRefType> getCriteria() {
         return (root, query, cb) -> {

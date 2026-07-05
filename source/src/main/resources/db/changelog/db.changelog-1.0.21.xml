@@ -1,0 +1,81 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet author="base" id="20260705-001-create-handover-fee-table">
+        <createTable tableName="db_base_handover_fee">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="db_base_handover_feePK"/>
+            </column>
+            <column name="report_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category_id" type="BIGINT"/>
+            <column name="amount" type="DECIMAL(19,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="status" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modified_date" type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="db_base_handover_fee"
+                                 baseColumnNames="report_id"
+                                 referencedTableName="db_base_handover_report"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_handover_fee_report"/>
+
+        <addForeignKeyConstraint baseTableName="db_base_handover_fee"
+                                 baseColumnNames="category_id"
+                                 referencedTableName="db_base_category"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_handover_fee_category"/>
+    </changeSet>
+
+    <changeSet author="base" id="20260705-002-handover-fee-permissions">
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9700000000000006"/>
+            <column name="name" value="Read Handover Fee"/>
+            <column name="action" value="/v1/handover-fees/get"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="View handover fee details"/>
+            <column name="name_group" value="HandoverFee"/>
+            <column name="p_code" value="HAN_FEE_R"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-07-05T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-07-05T00:00:00"/>
+        </insert>
+
+        <insert tableName="db_base_permission">
+            <column name="id" valueNumeric="9700000000000007"/>
+            <column name="name" value="List Handover Fees"/>
+            <column name="action" value="/v1/handover-fees/list"/>
+            <column name="show_menu" valueBoolean="false"/>
+            <column name="description" value="List handover fees"/>
+            <column name="name_group" value="HandoverFee"/>
+            <column name="p_code" value="HAN_FEE_L"/>
+            <column name="status" valueNumeric="1"/>
+            <column name="created_by" value="Admin"/>
+            <column name="created_date" valueDate="2026-07-05T00:00:00"/>
+            <column name="modified_by" value="Admin"/>
+            <column name="modified_date" valueDate="2026-07-05T00:00:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

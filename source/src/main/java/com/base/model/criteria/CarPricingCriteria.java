@@ -19,6 +19,7 @@ public class CarPricingCriteria implements Serializable {
     private Long carId;
     private Boolean isDefault;
     private Integer status;
+    private Integer size;
 
     public Specification<CarPricing> getCriteria() {
         return (root, query, cb) -> {

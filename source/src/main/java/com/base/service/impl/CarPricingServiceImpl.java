@@ -92,7 +92,8 @@ public class CarPricingServiceImpl extends ABasicService implements CarPricingSe
 
     @Override
     public ResponseListDto<List<CarPricingDto>> autoComplete(CarPricingCriteria criteria) {
-        Pageable pageable = PageRequest.of(0, 10);
+        Integer size = criteria.getSize() != null ? criteria.getSize() : 10;
+        Pageable pageable = PageRequest.of(0, size);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
         Page<CarPricing> page = carPricingRepository.findAll(criteria.getCriteria(), pageable);
 

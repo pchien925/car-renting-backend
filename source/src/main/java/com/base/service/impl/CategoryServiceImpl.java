@@ -102,7 +102,8 @@ public class CategoryServiceImpl extends ABasicService implements CategoryServic
 
     @Override
     public ResponseListDto<List<CategoryDto>> autoComplete(CategoryCriteria criteria) {
-        Pageable pageable = PageRequest.of(0, 10);
+        Integer size = criteria.getSize() != null ? criteria.getSize() : 10;
+        Pageable pageable = PageRequest.of(0, size);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
 
         Page<Category> page = categoryRepository.findAll(criteria.getCriteria(), pageable);

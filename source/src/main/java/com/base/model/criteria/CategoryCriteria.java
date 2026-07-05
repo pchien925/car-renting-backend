@@ -26,6 +26,7 @@ public class CategoryCriteria implements Serializable {
     private Integer parentId;
     private Long supportRefTypeId;
     private Long excludeSupportRefTypeId;
+    private Integer size;
 
     public Specification<Category> getCriteria() {
         return (root, query, cb) -> {

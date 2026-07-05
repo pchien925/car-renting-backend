@@ -83,7 +83,8 @@ public class CarFeatureServiceImpl extends ABasicService implements CarFeatureSe
 
     @Override
     public ResponseListDto<List<CarFeatureDto>> autoComplete(CarFeatureCriteria criteria) {
-        Pageable pageable = PageRequest.of(0, 10);
+        Integer size = criteria.getSize() != null ? criteria.getSize() : 10;
+        Pageable pageable = PageRequest.of(0, size);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
 
         Page<CarFeature> page = carFeatureRepository.findAll(criteria.getCriteria(), pageable);

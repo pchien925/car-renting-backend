@@ -78,7 +78,8 @@ public class SupportRefTypeServiceImpl extends ABasicService implements SupportR
 
     @Override
     public ResponseListDto<List<SupportRefTypeDto>> autoComplete(SupportRefTypeCriteria criteria) {
-        Pageable pageable = PageRequest.of(0, 10);
+        Integer size = criteria.getSize() != null ? criteria.getSize() : 10;
+        Pageable pageable = PageRequest.of(0, size);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
 
         Page<SupportRefType> page = supportRefTypeRepository.findAll(criteria.getCriteria(), pageable);

@@ -111,7 +111,8 @@ public class AdministrativeAreaServiceImpl extends ABasicService implements Admi
 
     @Override
     public ResponseListDto<List<AdministrativeAreaDto>> autoComplete(AdministrativeAreaCriteria criteria) {
-        Pageable pageable = PageRequest.of(0, 10);
+        Integer size = criteria.getSize() != null ? criteria.getSize() : 10;
+        Pageable pageable = PageRequest.of(0, size);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
 
         Page<AdministrativeArea> page = administrativeAreaRepository.findAll(criteria.getCriteria(), pageable);

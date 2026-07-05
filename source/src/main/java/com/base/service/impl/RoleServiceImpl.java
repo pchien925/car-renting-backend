@@ -129,7 +129,8 @@ public class RoleServiceImpl extends ABasicService implements RoleService {
 
     @Override
     public ResponseListDto<List<RoleDto>> autoComplete(RoleCriteria criteria) {
-        Pageable pageable = PageRequest.of(0, 10);
+        Integer size = criteria.getSize() != null ? criteria.getSize() : 10;
+        Pageable pageable = PageRequest.of(0, size);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
         Page<Role> roles = roleRepository.findAll(criteria.getCriteria(), pageable);
 

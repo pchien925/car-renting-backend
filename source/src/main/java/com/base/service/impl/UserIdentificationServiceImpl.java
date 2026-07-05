@@ -132,7 +132,8 @@ public class UserIdentificationServiceImpl extends ABasicService implements User
 
     @Override
     public ResponseListDto<List<UserIdentificationDto>> autoComplete(UserIdentificationCriteria criteria) {
-        Pageable pageable = PageRequest.of(0, 10);
+        Integer size = criteria.getSize() != null ? criteria.getSize() : 10;
+        Pageable pageable = PageRequest.of(0, size);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
         Page<UserIdentification> page = userIdentificationRepository.findAll(criteria.getCriteria(), pageable);
 

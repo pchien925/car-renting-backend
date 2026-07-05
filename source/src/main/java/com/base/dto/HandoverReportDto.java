@@ -4,6 +4,7 @@ import com.base.validation.JsonWebString;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -24,6 +25,8 @@ public class HandoverReportDto {
     private Integer state;
 
     private List<HandoverImageDto> images;
+
+    private List<HandoverFeeDto> fees;
 
     @JsonWebString
     private Long bookingId;

@@ -23,6 +23,7 @@ public class UserIdentificationCriteria implements Serializable {
     private Integer state;
     private Long userId;
     private Integer status;
+    private Integer size;
 
     public Specification<UserIdentification> getCriteria() {
         return (root, query, cb) -> {

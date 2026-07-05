@@ -20,6 +20,7 @@ public class BaseConstant {
     public static final String SETTING_GROUP_NAME_VNPAY = "vnpay_config";
 
     public static final Integer CATEGORY_KIND_SUPPORT_TICKET = 4;
+    public static final Integer CATEGORY_KIND_HANDOVER_FEE = 5;
 
     public static final int ADMINISTRATIVE_AREA_KIND_PROVINCE = 1; // Tỉnh / Thành phố
     public static final int ADMINISTRATIVE_AREA_KIND_WARD = 3;

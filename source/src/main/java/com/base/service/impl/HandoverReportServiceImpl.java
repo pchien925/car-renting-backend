@@ -8,15 +8,19 @@ import com.base.exception.ErrorCode;
 import com.base.exception.NotFoundException;
 import com.base.mapper.HandoverReportMapper;
 import com.base.model.Booking;
+import com.base.model.Category;
+import com.base.model.HandoverFee;
 import com.base.model.HandoverImage;
 import com.base.model.HandoverReport;
 import com.base.model.User;
 import com.base.model.criteria.HandoverReportCriteria;
 import com.base.repository.BookingHistoryRepository;
 import com.base.repository.BookingRepository;
+import com.base.repository.CategoryRepository;
 import com.base.repository.HandoverReportRepository;
 import com.base.repository.UserRepository;
 import com.base.request.handoverReport.ConfirmHandoverReportRequest;
+import com.base.request.handoverReport.CreateHandoverFeeRequest;
 import com.base.request.handoverReport.CreateHandoverImageRequest;
 import com.base.request.handoverReport.CreateHandoverReportRequest;
 import com.base.service.ABasicService;
@@ -37,6 +41,7 @@ public class HandoverReportServiceImpl extends ABasicService implements Handover
     private final BookingRepository bookingRepository;
     private final BookingHistoryRepository bookingHistoryRepository;
     private final UserRepository userRepository;
+    private final CategoryRepository categoryRepository;
     private final HandoverReportMapper handoverReportMapper;
 
     @Override
@@ -91,6 +96,23 @@ public class HandoverReportServiceImpl extends ABasicService implements Handover
             }
         }
         report.setImages(images);
+
+        // Handle fees (only for RETURN reports)
+        if (BaseConstant.REPORT_TYPE_RETURN.equals(reportType) && request.getFees() != null) {
+            List<HandoverFee> fees = new ArrayList<>();
+            for (CreateHandoverFeeRequest feeRequest : request.getFees()) {
+                HandoverFee fee = new HandoverFee();
+                fee.setAmount(feeRequest.getAmount());
+                fee.setDescription(feeRequest.getDescription());
+                if (feeRequest.getCategoryId() != null) {
+                    Category category = categoryRepository.findById(feeRequest.getCategoryId())
+                            .orElseThrow(() -> new NotFoundException("Category not found", ErrorCode.CATEGORY_ERROR_NOT_FOUND));
+                    fee.setCategory(category);
+                }
+                fees.add(fee);
+            }
+            report.setFees(fees);
+        }
 
         HandoverReport saved = handoverReportRepository.save(report);
 

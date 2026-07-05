@@ -21,6 +21,7 @@ public class CarModelCriteria implements Serializable {
     private Integer seatCount;
     private Long brandId;
     private Integer status;
+    private Integer size;
 
     public Specification<CarModel> getCriteria() {
         return (root, query, cb) -> {

@@ -258,7 +258,8 @@ public class CarServiceImpl extends ABasicService implements CarService {
     @Override
     @Transactional(readOnly = true)
     public ResponseListDto<List<CarDto>> autoComplete(CarCriteria criteria) {
-        Pageable pageable = PageRequest.of(0, 10);
+        Integer size = criteria.getSize() != null ? criteria.getSize() : 10;
+        Pageable pageable = PageRequest.of(0, size);
         criteria.setStatus(BaseConstant.STATUS_ACTIVE);
         Page<Car> page = carRepository.findAll(criteria.getCriteria(), pageable);
 

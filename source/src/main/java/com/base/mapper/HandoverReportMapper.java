@@ -16,7 +16,8 @@ import org.mapstruct.ReportingPolicy;
 import java.util.List;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE,
-        nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE, uses = HandoverImageMapper.class)
+        nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
+        uses = {HandoverImageMapper.class, HandoverFeeMapper.class})
 public interface HandoverReportMapper {
 
     @BeanMapping(ignoreByDefault = true)
@@ -27,6 +28,7 @@ public interface HandoverReportMapper {
     @Mapping(source = "note", target = "note")
     @Mapping(source = "state", target = "state")
     @Mapping(source = "images", target = "images", qualifiedByName = "fromEntityToDtoList")
+    @Mapping(source = "fees", target = "fees", qualifiedByName = "fromEntityToDtoList")
     @Mapping(source = "booking.id", target = "bookingId")
     @Mapping(source = "createdDate", target = "createdDate")
     HandoverReportDto fromEntityToDto(HandoverReport entity);

@@ -22,6 +22,7 @@ public class AdministrativeAreaCriteria implements Serializable {
     private Long parentId;
     private Integer kind;
     private Integer status;
+    private Integer size;
 
     public Specification<AdministrativeArea> getCriteria() {
         return (root, query, cb) -> {

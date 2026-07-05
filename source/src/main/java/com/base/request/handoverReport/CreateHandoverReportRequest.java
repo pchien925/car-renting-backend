@@ -1,6 +1,7 @@
 package com.base.request.handoverReport;
 
 import com.base.validation.ReportType;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,4 +27,7 @@ public class CreateHandoverReportRequest {
     private Long bookingId;
 
     private List<CreateHandoverImageRequest> images;
+
+    @Valid
+    private List<CreateHandoverFeeRequest> fees;
 }

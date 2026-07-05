@@ -19,6 +19,7 @@ public class CarBrandCriteria implements Serializable {
     private Long id;
     private String name;
     private Integer status;
+    private Integer size;
 
     public Specification<CarBrand> getCriteria() {
         return (root, query, cb) -> {

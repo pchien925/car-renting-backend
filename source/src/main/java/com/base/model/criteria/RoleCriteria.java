@@ -20,6 +20,7 @@ public class RoleCriteria implements Serializable {
     private Integer kind;
     private Integer status;
     private Boolean isSystemRole;
+    private Integer size;
 
     public Specification<Role> getCriteria() {
         return (root, query, cb) -> {

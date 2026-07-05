@@ -62,6 +62,7 @@ public class CarCriteria implements Serializable {
     private BigDecimal lat;
     private BigDecimal lon;
     private Double maxDistanceKm;
+    private Integer size;
 
     // ─────────────────────────────────────────────────────────────────────────
 

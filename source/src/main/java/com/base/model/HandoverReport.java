@@ -5,6 +5,7 @@ import java.util.List;
 import com.base.service.id.SnowFlakeIdGenerator;
 
 import jakarta.persistence.CascadeType;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -12,7 +13,6 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.FetchType;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
@@ -45,7 +45,11 @@ public class HandoverReport extends Auditable<String> {
     @JoinColumn(name = "report_id")
     List<HandoverImage> images;
 
-    @ManyToOne()
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "report_id")
+    List<HandoverFee> fees;
+
+    @ManyToOne
     @JoinColumn(name = "booking_id")
     Booking booking;
 
