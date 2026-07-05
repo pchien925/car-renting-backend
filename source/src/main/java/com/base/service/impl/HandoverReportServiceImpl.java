@@ -109,6 +109,7 @@ public class HandoverReportServiceImpl extends ABasicService implements Handover
                             .orElseThrow(() -> new NotFoundException("Category not found", ErrorCode.CATEGORY_ERROR_NOT_FOUND));
                     fee.setCategory(category);
                 }
+                fee.setReport(report);
                 fees.add(fee);
             }
             report.setFees(fees);
