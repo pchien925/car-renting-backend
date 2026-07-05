@@ -18,6 +18,7 @@ import com.base.model.User;
 import com.base.model.criteria.TransactionCriteria;
 import com.base.repository.BookingHistoryRepository;
 import com.base.repository.BookingRepository;
+import com.base.repository.HandoverFeeRepository;
 import com.base.repository.TransactionRepository;
 import com.base.repository.UserRepository;
 import com.base.request.payment.InitPaymentRequest;
@@ -44,6 +45,7 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
     private final BookingHistoryRepository bookingHistoryRepository;
     private final UserRepository userRepository;
     private final VNPayConfig vnPayConfig;
+    private final HandoverFeeRepository handoverFeeRepository;
     private final BookingMapper bookingMapper;
     private final TransactionMapper transactionMapper;
 
@@ -436,12 +438,28 @@ public class PaymentServiceImpl extends ABasicService implements PaymentService 
             }
             return booking.getDepositAmount();
         } else if (BaseConstant.TRANSACTION_TYPE_REMAINING.equals(paymentType)) {
-            if (!BaseConstant.BOOKING_PAYMENT_STATUS_DEPOSIT_PAID.equals(booking.getPaymentStatus())) {
+            if (!BaseConstant.BOOKING_PAYMENT_STATUS_DEPOSIT_PAID.equals(booking.getPaymentStatus())
+                    && !BaseConstant.BOOKING_PAYMENT_STATUS_FULLY_PAID.equals(booking.getPaymentStatus())) {
                 throw new BadRequestException("Deposit must be paid first", ErrorCode.PAYMENT_ERROR_INVALID_STATE);
             }
-            return booking.getTotalAmount()
-                    .subtract(booking.getDiscountAmount())
-                    .subtract(booking.getDepositAmount());
+
+            BigDecimal totalPaid = transactionRepository.sumAmountByBookingAndStateAndDirection(
+                    booking.getId(),
+                    BaseConstant.TRANSACTION_STATE_SUCCESS,
+                    BaseConstant.TRANSACTION_DIRECTION_INBOUND);
+            BigDecimal additionalFees = handoverFeeRepository.sumFeesByBookingIdAndReportType(
+                    booking.getId(),
+                    BaseConstant.REPORT_TYPE_RETURN);
+
+            BigDecimal discount = booking.getDiscountAmount() != null ? booking.getDiscountAmount() : BigDecimal.ZERO;
+            if (additionalFees == null) additionalFees = BigDecimal.ZERO;
+            if (totalPaid == null) totalPaid = BigDecimal.ZERO;
+
+            BigDecimal effectiveTotal = booking.getTotalAmount()
+                    .subtract(discount)
+                    .add(additionalFees);
+
+            return effectiveTotal.subtract(totalPaid);
         } else if (BaseConstant.TRANSACTION_TYPE_FULL.equals(paymentType)) {
             if (!BaseConstant.BOOKING_PAYMENT_STATUS_UNPAID.equals(booking.getPaymentStatus())) {
                 throw new BadRequestException("Payment already made", ErrorCode.PAYMENT_ERROR_ALREADY_PAID);

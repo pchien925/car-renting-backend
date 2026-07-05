@@ -17,6 +17,7 @@ import com.base.model.criteria.HandoverReportCriteria;
 import com.base.repository.BookingHistoryRepository;
 import com.base.repository.BookingRepository;
 import com.base.repository.CategoryRepository;
+import com.base.repository.HandoverFeeRepository;
 import com.base.repository.HandoverReportRepository;
 import com.base.repository.UserRepository;
 import com.base.request.handoverReport.ConfirmHandoverReportRequest;
@@ -31,6 +32,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,6 +44,7 @@ public class HandoverReportServiceImpl extends ABasicService implements Handover
     private final BookingHistoryRepository bookingHistoryRepository;
     private final UserRepository userRepository;
     private final CategoryRepository categoryRepository;
+    private final HandoverFeeRepository handoverFeeRepository;
     private final HandoverReportMapper handoverReportMapper;
 
     @Override
@@ -163,7 +166,12 @@ public class HandoverReportServiceImpl extends ABasicService implements Handover
             booking.setState(BaseConstant.BOOKING_STATE_PICKED_UP);
             createHistory(booking, BaseConstant.MSG_HISTORY_PICKED_UP, booking.getState());
         } else if (BaseConstant.REPORT_TYPE_RETURN.equals(report.getReportType())) {
-            if (BaseConstant.BOOKING_PAYMENT_STATUS_FULLY_PAID.equals(booking.getPaymentStatus())) {
+            BigDecimal additionalFees = handoverFeeRepository.sumFeesByBookingIdAndReportType(
+                    booking.getId(), BaseConstant.REPORT_TYPE_RETURN);
+            if (additionalFees == null) additionalFees = BigDecimal.ZERO;
+
+            if (BaseConstant.BOOKING_PAYMENT_STATUS_FULLY_PAID.equals(booking.getPaymentStatus())
+                    && additionalFees.compareTo(BigDecimal.ZERO) == 0) {
                 booking.setState(BaseConstant.BOOKING_STATE_COMPLETED);
                 createHistory(booking, BaseConstant.MSG_HISTORY_COMPLETED, booking.getState());
             } else {
